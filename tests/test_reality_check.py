@@ -213,3 +213,22 @@ def test_response_carries_matching_haptic():
 def test_press_endpoint_returns_listening_tick(client):
     r = client.post("/api/press")
     assert r.status_code == 200 and r.json()["haptic"]["pattern"] == "listening"
+
+
+def test_legend_covers_every_pattern_with_safe_words():
+    rows = haptics.legend()
+    assert [r["pattern"] for r in rows] == list(haptics.PATTERNS)
+    for r in rows:
+        assert r["feel"] and r["meaning"] and r["ms"] == haptics.PATTERNS[r["pattern"]]
+        assert not any(b in r["meaning"].lower() for b in wording.BANNED)
+
+
+def test_haptics_endpoint_lists_the_legend(client):
+    r = client.get("/api/haptics")
+    assert r.status_code == 200 and r.json()["patterns"] == haptics.legend()
+
+
+def test_practice_endpoint(client):
+    r = client.post("/api/practice", json={"pattern": "yes"})
+    assert r.status_code == 200 and r.json()["haptic"]["ms"] == haptics.PATTERNS["yes"]
+    assert client.post("/api/practice", json={"pattern": "hallucinating"}).status_code == 400

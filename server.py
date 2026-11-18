@@ -8,7 +8,7 @@ Run:
     USE_FAKE_MODELS=1 uvicorn server:app --port 8000   # practice mode, no models needed
 Then start the tunnel:  ngrok http 8000   (or)   cloudflared tunnel --url http://localhost:8000
 
-With the Raspberry Pi badge (badge = eyes and ears, phone = button, screen, and voice):
+With the Raspberry Pi badge (badge = eyes, ears, and vibration; phone = button, screen, optional voice):
     BADGE_URL=http://raspberrypi.local:8001 BADGE_TOKEN=same-secret-as-the-badge uvicorn server:app --port 8000
 The server takes the photo and room sound from the badge. If the badge can't be reached, it falls back
 to the photo and sound the phone sent, so the demo keeps working.
@@ -17,7 +17,7 @@ import os
 import threading
 from pathlib import Path
 
-from fastapi import FastAPI, File, Form, UploadFile
+from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 
 from reality_check import RealityChecker, Settings, haptics
@@ -69,6 +69,22 @@ def press():
     """The phone calls this the moment the button is pressed: the badge gives a tiny 'listening' tick."""
     buzz_badge(haptics.PATTERNS["listening"])
     return {"ok": True, "haptic": {"pattern": "listening", "ms": haptics.PATTERNS["listening"]}}
+
+
+@app.get("/api/haptics")
+def haptic_legend():
+    """The vibration legend (feel, meaning, pattern) for the app's 'Learn the buzzes' screen."""
+    return {"patterns": haptics.legend()}
+
+
+@app.post("/api/practice")
+def practice(pattern: str = Body(..., embed=True)):
+    """Plays one named pattern on the badge so the user can learn the buzzes (also used for the blind feel test).
+    It runs no checks and gives no answer."""
+    if pattern not in haptics.PATTERNS:
+        raise HTTPException(status_code=400, detail=f"unknown pattern; use one of {list(haptics.PATTERNS)}")
+    buzz_badge(haptics.PATTERNS[pattern])
+    return {"ok": True, "haptic": {"pattern": pattern, "ms": haptics.PATTERNS[pattern]}}
 
 
 @app.post("/api/check")

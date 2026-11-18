@@ -20,6 +20,34 @@ PATTERNS = {
 
 MAX_TOTAL_MS = 2000   # no pattern may run longer than this
 
+# What the user feels, and what it means. The app shows this in its "Learn the buzzes" screen.
+FEEL = {
+    "listening":   "One tiny tick",
+    "yes":         "Two short",
+    "no":          "One long",
+    "cant_tell":   "Three short",
+    "tv_or_music": "Long + short",
+    "unavailable": "Short + long",
+    "crisis":      "Two long",
+}
+MEANING = {
+    "listening":   "Got your question",
+    "yes":         "Yes, I detect it",
+    "no":          "I don't detect it",
+    "cant_tell":   "I can't tell",
+    "tv_or_music": "It's a TV or music, not a person",
+    "unavailable": "I can't check right now",
+    "crisis":      "Look at your phone for support",
+}
+
+# The device only checks when the user asks (button press or, later, a wake phrase).
+# It never listens on its own and never decides by itself that someone is hallucinating.
+
+
+def legend():
+    """Every pattern in a fixed order, for the app's legend and practice screen."""
+    return [{"pattern": n, "feel": FEEL[n], "meaning": MEANING[n], "ms": PATTERNS[n]} for n in PATTERNS]
+
 
 def pattern_for(answer, crisis=False):
     """Name of the pattern for an answer from RealityChecker.check()."""

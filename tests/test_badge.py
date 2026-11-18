@@ -222,3 +222,12 @@ def test_server_press_ticks_the_badge(server_module, monkeypatch):
     monkeypatch.setattr(server_module, "badge", fake)
     TestClient(server_module.app).post("/api/press")
     assert fake.buzz_event.wait(2) and fake.buzzed[-1] == haptics.PATTERNS["listening"]
+
+
+def test_server_practice_buzzes_the_badge(server_module, monkeypatch):
+    from fastapi.testclient import TestClient
+    from reality_check import haptics
+    fake = FakeBadge(works=True)
+    monkeypatch.setattr(server_module, "badge", fake)
+    TestClient(server_module.app).post("/api/practice", json={"pattern": "cant_tell"})
+    assert fake.buzz_event.wait(2) and fake.buzzed[-1] == haptics.PATTERNS["cant_tell"]

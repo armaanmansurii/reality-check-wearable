@@ -1,4 +1,5 @@
-"""The exact sentences the app shows and speaks. Matches the App Build Guide.
+"""The exact sentences the app shows on screen (and speaks through earbuds only if the user turns voice on).
+Matches the App Build Guide.
 
 Rule: never say "hallucinating", "not real", "imagining", "in your head", or "nothing is there".
 Change wording here only; the app displays whatever `spoken` the server sends.
