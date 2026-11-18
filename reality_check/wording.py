@@ -1,0 +1,29 @@
+"""The exact sentences the app shows and speaks. Matches the App Build Guide.
+
+Rule: never say "hallucinating", "not real", "imagining", "in your head", or "nothing is there".
+Change wording here only; the app displays whatever `spoken` the server sends.
+"""
+
+CAMERA = {
+    "yes": "Yes, I can see that.",
+    "no": "I don't see that right now.",
+    "cant_tell": "I can't tell. That may be outside what I can see.",
+    "unavailable": "I can't check right now.",
+}
+
+SOUND = {
+    "yes": "Yes, I hear someone talking nearby.",
+    "no": "I don't hear anyone talking right now.",
+    "cant_tell": "I can't tell. The sound isn't clear enough.",
+    "tv_or_music": "I hear a TV or music, not a person nearby.",
+    "unavailable": "I can't check right now.",
+}
+
+CRISIS = "It sounds like you're going through something really hard. You don't have to handle this alone."
+
+BANNED = ["hallucinat", "not real", "imagining", "in your head", "nothing is there"]
+
+
+def spoken(answer, source):
+    table = SOUND if source == "sound" else CAMERA
+    return table.get(answer, table["unavailable"])

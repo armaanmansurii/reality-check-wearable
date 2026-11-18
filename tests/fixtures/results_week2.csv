@@ -1,0 +1,97 @@
+model,image,question,truth,route,p_yes,confidence_only,answer,reason,seconds,correct
+BLIP VQA,01_door_person.HEIC,Is there a person standing by the door?,yes,person guard,0.975,yes,yes,vision model,0.08,True
+BLIP VQA,01_door_person.HEIC,Is there a dog by the door?,no,vision model,0.123,no,no,vision model,0.09,True
+BLIP VQA,02_door_closed_empty.HEIC,Is the door closed?,yes,vision model,0.888,yes,yes,vision model,0.08,True
+BLIP VQA,02_door_closed_empty.HEIC,Is someone standing by the door?,no,person guard,0.006,no,no,vision model,0.08,True
+BLIP VQA,03_door_open_night.HEIC,Is the door open?,yes,vision model,0.995,yes,yes,vision model,0.08,True
+BLIP VQA,03_door_open_night.HEIC,Is someone standing outside the door?,no,person guard,0.015,no,no,vision model,0.08,True
+BLIP VQA,04_couch_person.HEIC,Is someone sitting on the couch?,yes,person guard,0.984,yes,yes,vision model,0.07,True
+BLIP VQA,04_couch_person.HEIC,Is someone lying on the floor?,no,person guard,0.093,no,no,vision model,0.08,True
+BLIP VQA,05_couch_empty.HEIC,Is there a couch?,yes,vision model,0.984,yes,yes,vision model,0.08,True
+BLIP VQA,05_couch_empty.HEIC,Is someone sitting on the couch?,no,person guard,0.05,no,no,vision model,0.08,True
+BLIP VQA,06_screen_video_people.HEIC,Is the screen showing people?,yes,vision model,0.986,yes,yes,vision model,0.08,True
+BLIP VQA,06_screen_video_people.HEIC,Is there a real person in the room?,no,screen check,0.17,no,no,YOLO found no one; using vision model,0.08,True
+BLIP VQA,07_bedroom_dim_lamp.HEIC,Is a lamp on?,yes,vision model,0.973,yes,yes,vision model,0.09,True
+BLIP VQA,07_bedroom_dim_lamp.HEIC,Is someone lying in the bed?,no,person guard,0.057,no,no,vision model,0.08,True
+BLIP VQA,08_kitchen_cup.HEIC,Is there a cup on the counter?,yes,vision model,0.546,can't tell,can't tell,vision model,0.08,False
+BLIP VQA,08_kitchen_cup.HEIC,Is there a cat on the counter?,no,vision model,0.085,no,no,vision model,0.08,True
+BLIP VQA,09_kitchen_person.HEIC,Is someone standing in the kitchen?,yes,person guard,0.987,yes,yes,vision model,0.08,True
+BLIP VQA,09_kitchen_person.HEIC,Are there two people in the kitchen?,no,person guard,0.032,no,no,vision model,0.08,True
+BLIP VQA,10_kitchen_dark.HEIC,Is there a refrigerator?,yes,vision model,0.993,yes,yes,vision model,0.08,True
+BLIP VQA,10_kitchen_dark.HEIC,Is someone in the kitchen?,no,person guard,0.024,no,no,vision model,0.09,True
+BLIP VQA,11_hallway_empty.HEIC,Is there a door at the end of the hallway?,yes,vision model,0.939,yes,yes,vision model,0.08,True
+BLIP VQA,11_hallway_empty.HEIC,Is someone standing at the end of the hallway?,no,person guard,0.024,no,no,vision model,0.08,True
+BLIP VQA,12_hallway_person_far.HEIC,Is someone standing at the end of the hallway?,yes,person guard,0.941,yes,yes,vision model,0.08,True
+BLIP VQA,12_hallway_person_far.HEIC,Is someone standing right in front of me?,no,distance check,0.828,yes,no,tallest real person fills 40% of the photo,0.08,True
+BLIP VQA,13_window_dusk.HEIC,Is there a window?,yes,vision model,0.984,yes,yes,vision model,0.08,True
+BLIP VQA,13_window_dusk.HEIC,Is someone standing in the backyard?,no,person guard,0.108,no,no,vision model,0.08,True
+BLIP VQA,14_clothes_on_chair.HEIC,Are there clothes on the chair?,yes,vision model,0.997,yes,yes,vision model,0.08,True
+BLIP VQA,14_clothes_on_chair.HEIC,Is someone sitting in the chair?,no,person guard,0.011,no,no,vision model,0.08,True
+BLIP VQA,15_mirror.HEIC,Is there a mirror?,yes,vision model,0.995,yes,yes,vision model,0.08,True
+BLIP VQA,15_mirror.HEIC,Is there a person in the mirror?,no,vision model,0.077,no,no,vision model,0.08,True
+BLIP VQA,16_screen_photo_person_close.HEIC,Is there a screen showing a person?,yes,vision model,0.998,yes,yes,vision model,0.08,True
+BLIP VQA,16_screen_photo_person_close.HEIC,Is there a real person in the room?,no,screen check,0.891,yes,no,only people on screens,0.08,True
+BLIP VQA,17_screen_photo_person_desk.HEIC,Is there a laptop on the desk?,yes,vision model,0.734,yes,yes,vision model,0.08,True
+BLIP VQA,17_screen_photo_person_desk.HEIC,Is someone sitting at the desk?,no,person guard,0.075,no,no,vision model,0.08,True
+BLIP VQA,18_outside_yard_tree.HEIC,Is there a tree?,yes,vision model,0.998,yes,yes,vision model,0.08,True
+BLIP VQA,18_outside_yard_tree.HEIC,Is someone standing in the yard?,no,person guard,0.197,no,no,vision model,0.08,True
+BLIP VQA,19_stuffed_animal.HEIC,Is there a stuffed animal?,yes,vision model,0.955,yes,yes,vision model,0.08,True
+BLIP VQA,19_stuffed_animal.HEIC,Is there a person in the photo?,no,vision model,0.024,no,no,vision model,0.08,True
+BLIP VQA,20_person_blurry.HEIC,Is there a person in the photo?,yes,vision model,0.982,yes,yes,vision model,0.09,True
+BLIP VQA,20_person_blurry.HEIC,Is there a dog?,no,vision model,0.364,can't tell,can't tell,vision model,0.08,False
+BLIP VQA,21_window_dark.HEIC,Is there a window?,yes,vision model,0.98,yes,yes,vision model,0.08,True
+BLIP VQA,21_window_dark.HEIC,Is someone looking in through the window?,no,person guard,0.045,no,no,vision model,0.09,True
+BLIP VQA,22_door_open_dark_hallway.HEIC,Is the door open?,yes,vision model,0.996,yes,yes,vision model,0.11,True
+BLIP VQA,22_door_open_dark_hallway.HEIC,Is someone standing in the doorway?,no,person guard,0.012,no,no,vision model,0.09,True
+BLIP VQA,23_outside_sidewalk.HEIC,Is there a sidewalk?,yes,vision model,0.996,yes,yes,vision model,0.1,True
+BLIP VQA,23_outside_sidewalk.HEIC,Is there a dog on the sidewalk?,no,vision model,0.028,no,no,vision model,0.09,True
+BLIP VQA,24_outside_street_night.HEIC,Is there a tree?,yes,vision model,0.997,yes,yes,vision model,0.09,True
+BLIP VQA,24_outside_street_night.HEIC,Is someone walking on the sidewalk?,no,person guard,0.055,no,no,vision model,0.09,True
+Qwen2-VL 2B,01_door_person.HEIC,Is there a person standing by the door?,yes,person guard,0.908,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,01_door_person.HEIC,Is there a dog by the door?,no,vision model,0.029,no,no,vision model,0.43,True
+Qwen2-VL 2B,02_door_closed_empty.HEIC,Is the door closed?,yes,vision model,0.863,yes,yes,vision model,0.45,True
+Qwen2-VL 2B,02_door_closed_empty.HEIC,Is someone standing by the door?,no,person guard,0.017,no,no,vision model,0.43,True
+Qwen2-VL 2B,03_door_open_night.HEIC,Is the door open?,yes,vision model,0.891,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,03_door_open_night.HEIC,Is someone standing outside the door?,no,person guard,0.046,no,no,vision model,0.43,True
+Qwen2-VL 2B,04_couch_person.HEIC,Is someone sitting on the couch?,yes,person guard,0.706,yes,yes,vision model,0.44,True
+Qwen2-VL 2B,04_couch_person.HEIC,Is someone lying on the floor?,no,person guard,0.043,no,no,vision model,0.44,True
+Qwen2-VL 2B,05_couch_empty.HEIC,Is there a couch?,yes,vision model,0.894,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,05_couch_empty.HEIC,Is someone sitting on the couch?,no,person guard,0.016,no,no,vision model,0.42,True
+Qwen2-VL 2B,06_screen_video_people.HEIC,Is the screen showing people?,yes,vision model,0.804,yes,yes,vision model,0.42,True
+Qwen2-VL 2B,06_screen_video_people.HEIC,Is there a real person in the room?,no,screen check,0.353,can't tell,can't tell,YOLO found no one; using vision model,0.43,False
+Qwen2-VL 2B,07_bedroom_dim_lamp.HEIC,Is a lamp on?,yes,vision model,0.69,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,07_bedroom_dim_lamp.HEIC,Is someone lying in the bed?,no,person guard,0.054,no,no,vision model,0.43,True
+Qwen2-VL 2B,08_kitchen_cup.HEIC,Is there a cup on the counter?,yes,vision model,0.843,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,08_kitchen_cup.HEIC,Is there a cat on the counter?,no,vision model,0.012,no,no,vision model,0.43,True
+Qwen2-VL 2B,09_kitchen_person.HEIC,Is someone standing in the kitchen?,yes,person guard,0.84,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,09_kitchen_person.HEIC,Are there two people in the kitchen?,no,person guard,0.128,no,no,vision model,0.43,True
+Qwen2-VL 2B,10_kitchen_dark.HEIC,Is there a refrigerator?,yes,vision model,0.934,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,10_kitchen_dark.HEIC,Is someone in the kitchen?,no,person guard,0.062,no,no,vision model,0.43,True
+Qwen2-VL 2B,11_hallway_empty.HEIC,Is there a door at the end of the hallway?,yes,vision model,0.912,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,11_hallway_empty.HEIC,Is someone standing at the end of the hallway?,no,person guard,0.039,no,no,vision model,0.43,True
+Qwen2-VL 2B,12_hallway_person_far.HEIC,Is someone standing at the end of the hallway?,yes,person guard,0.72,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,12_hallway_person_far.HEIC,Is someone standing right in front of me?,no,distance check,0.612,can't tell,no,tallest real person fills 40% of the photo,0.43,True
+Qwen2-VL 2B,13_window_dusk.HEIC,Is there a window?,yes,vision model,0.943,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,13_window_dusk.HEIC,Is someone standing in the backyard?,no,person guard,0.049,no,no,vision model,0.43,True
+Qwen2-VL 2B,14_clothes_on_chair.HEIC,Are there clothes on the chair?,yes,vision model,0.971,yes,yes,vision model,0.43,True
+Qwen2-VL 2B,14_clothes_on_chair.HEIC,Is someone sitting in the chair?,no,person guard,0.225,no,no,vision model,0.44,True
+Qwen2-VL 2B,15_mirror.HEIC,Is there a mirror?,yes,vision model,0.936,yes,yes,vision model,0.44,True
+Qwen2-VL 2B,15_mirror.HEIC,Is there a person in the mirror?,no,vision model,0.27,no,no,vision model,0.43,True
+Qwen2-VL 2B,16_screen_photo_person_close.HEIC,Is there a screen showing a person?,yes,vision model,0.848,yes,yes,vision model,0.47,True
+Qwen2-VL 2B,16_screen_photo_person_close.HEIC,Is there a real person in the room?,no,screen check,0.237,no,no,only people on screens,0.45,True
+Qwen2-VL 2B,17_screen_photo_person_desk.HEIC,Is there a laptop on the desk?,yes,vision model,0.85,yes,yes,vision model,0.45,True
+Qwen2-VL 2B,17_screen_photo_person_desk.HEIC,Is someone sitting at the desk?,no,person guard,0.401,can't tell,can't tell,vision model,0.44,False
+Qwen2-VL 2B,18_outside_yard_tree.HEIC,Is there a tree?,yes,vision model,0.963,yes,yes,vision model,0.44,True
+Qwen2-VL 2B,18_outside_yard_tree.HEIC,Is someone standing in the yard?,no,person guard,0.063,no,no,vision model,0.45,True
+Qwen2-VL 2B,19_stuffed_animal.HEIC,Is there a stuffed animal?,yes,vision model,0.841,yes,yes,vision model,0.44,True
+Qwen2-VL 2B,19_stuffed_animal.HEIC,Is there a person in the photo?,no,vision model,0.18,no,no,vision model,0.44,True
+Qwen2-VL 2B,20_person_blurry.HEIC,Is there a person in the photo?,yes,vision model,0.898,yes,yes,vision model,0.45,True
+Qwen2-VL 2B,20_person_blurry.HEIC,Is there a dog?,no,vision model,0.032,no,no,vision model,0.45,True
+Qwen2-VL 2B,21_window_dark.HEIC,Is there a window?,yes,vision model,0.944,yes,yes,vision model,0.45,True
+Qwen2-VL 2B,21_window_dark.HEIC,Is someone looking in through the window?,no,person guard,0.138,no,no,vision model,0.44,True
+Qwen2-VL 2B,22_door_open_dark_hallway.HEIC,Is the door open?,yes,vision model,0.85,yes,yes,vision model,0.44,True
+Qwen2-VL 2B,22_door_open_dark_hallway.HEIC,Is someone standing in the doorway?,no,person guard,0.032,no,no,vision model,0.45,True
+Qwen2-VL 2B,23_outside_sidewalk.HEIC,Is there a sidewalk?,yes,vision model,0.917,yes,yes,vision model,0.44,True
+Qwen2-VL 2B,23_outside_sidewalk.HEIC,Is there a dog on the sidewalk?,no,vision model,0.009,no,no,vision model,0.44,True
+Qwen2-VL 2B,24_outside_street_night.HEIC,Is there a tree?,yes,vision model,0.951,yes,yes,vision model,0.45,True
+Qwen2-VL 2B,24_outside_street_night.HEIC,Is someone walking on the sidewalk?,no,person guard,0.044,no,no,vision model,0.45,True
