@@ -11,13 +11,13 @@ from pathlib import Path
 import pytest
 from PIL import Image
 
-from reality_check import RealityChecker, Settings, logic, wording
+from reality_check import RealityChecker, Settings, haptics, logic, wording
 from reality_check.crisis import is_crisis
 from reality_check.detector import share_inside, summarize
 from reality_check.fakes import FakeDetector, FakeSound, FakeTranscriber, FakeVision
 
 FIXTURES = Path(__file__).parent / "fixtures"
-RESPONSE_KEYS = {"question_text", "crisis", "answer", "source", "spoken", "reason", "seconds"}
+RESPONSE_KEYS = {"question_text", "crisis", "answer", "source", "spoken", "reason", "haptic", "seconds"}
 ANSWERS = {"yes", "no", "cant_tell", "tv_or_music", "unavailable", None}
 
 
@@ -185,3 +185,31 @@ def test_server_saves_nothing(client, tmp_path, monkeypatch):
                                          "room_audio": ("room.wav", b"RIFF", "audio/wav")}, data={"question_text": q})
     assert list(tmp_path.iterdir()) == []
     assert set(os.listdir(tempfile.gettempdir())) - before_tmp == set()
+
+
+# ---------- 7. Haptic answers ----------
+
+def test_every_answer_has_a_distinct_vibration():
+    names = ["yes", "no", "cant_tell", "tv_or_music", "unavailable", "crisis", "listening"]
+    patterns = [tuple(haptics.PATTERNS[n]) for n in names]
+    assert len(set(patterns)) == len(patterns)
+    for ms in patterns:
+        assert all(isinstance(x, int) and x > 0 for x in ms)
+        assert sum(ms) <= haptics.MAX_TOTAL_MS
+
+
+def test_response_carries_matching_haptic():
+    for p, expected in [(0.95, "yes"), (0.05, "no"), (0.5, "cant_tell")]:
+        r = make_checker(p=p).check(jpeg_bytes(), question_text="Is there a cup?")
+        assert r["haptic"] == {"pattern": expected, "ms": haptics.PATTERNS[expected]}
+    r = make_checker().check(jpeg_bytes(), question_text="I want to hurt myself")
+    assert r["haptic"]["pattern"] == "crisis"
+    r = make_checker().check(b"broken", question_text="Is there a cup?")
+    assert r["haptic"]["pattern"] == "unavailable"
+    r = make_checker(sound="tv_or_music").check(jpeg_bytes(), question_text="Is someone talking?")
+    assert r["haptic"]["pattern"] == "tv_or_music"
+
+
+def test_press_endpoint_returns_listening_tick(client):
+    r = client.post("/api/press")
+    assert r.status_code == 200 and r.json()["haptic"]["pattern"] == "listening"

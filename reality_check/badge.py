@@ -3,6 +3,7 @@
 The badge runs badge/badge_server.py. Set BADGE_URL (for example http://raspberrypi.local:8001)
 and the same BADGE_TOKEN on the laptop and the badge.
 """
+import json
 import urllib.request
 
 
@@ -27,3 +28,15 @@ class BadgeClient:
     def capture(self):
         """Returns (jpeg_bytes, wav_bytes). Raises BadgeUnavailable if the badge can't be reached."""
         return self._get("/frame"), self._get("/room_audio")
+
+    def buzz(self, ms):
+        """Plays a vibration pattern on the badge's motor. Returns True if the badge accepted it.
+        Never raises: a missed buzz must not stop the answer reaching the phone."""
+        body = json.dumps({"ms": list(ms)}).encode()
+        req = urllib.request.Request(self.url + "/haptic", data=body, method="POST",
+                                     headers={"X-Badge-Token": self.token, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                return r.status == 200
+        except Exception:
+            return False

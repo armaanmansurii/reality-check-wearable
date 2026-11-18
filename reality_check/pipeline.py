@@ -5,7 +5,7 @@ Its return value is exactly the JSON the App Build Guide promises the app.
 """
 import time
 
-from . import logic, wording
+from . import haptics, logic, wording
 from .config import DEFAULT_SETTINGS
 from .crisis import is_crisis
 from .images import load_image
@@ -72,6 +72,8 @@ class RealityChecker:
         start = time.perf_counter()
 
         def done(**fields):
+            name = haptics.pattern_for(fields["answer"], fields["crisis"])
+            fields["haptic"] = {"pattern": name, "ms": list(haptics.PATTERNS[name])}
             fields["seconds"] = round(time.perf_counter() - start, 2)
             return fields
 

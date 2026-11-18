@@ -52,11 +52,19 @@ def test_rolling_audio_empty_is_valid_wav():
 
 # ---------- the badge's web server ----------
 
-def make_badge_app(monkeypatch, token="secret"):
+class RecordingMotor:
+    def __init__(self):
+        self.played = []
+
+    def play(self, ms):
+        self.played.append(ms)
+
+
+def make_badge_app(monkeypatch, token="secret", motor=None):
     monkeypatch.setattr(badge_server, "TOKEN", token)
     audio = badge_server.RollingAudio()
     audio.add(np.zeros(16000, dtype=np.int16))
-    return badge_server.create_app(jpeg_bytes, audio)
+    return badge_server.create_app(jpeg_bytes, audio, motor)
 
 
 def test_badge_requires_token(monkeypatch):
@@ -101,11 +109,18 @@ def test_client_unreachable_badge_is_unavailable():
 class FakeBadge:
     def __init__(self, works=True):
         self.works = works
+        self.buzzed = []
+        self.buzz_event = threading.Event()
 
     def capture(self):
         if not self.works:
             raise BadgeUnavailable("off")
         return jpeg_bytes(), b"RIFF"
+
+    def buzz(self, ms):
+        self.buzzed.append(ms)
+        self.buzz_event.set()
+        return self.works
 
 
 @pytest.fixture
@@ -138,3 +153,72 @@ def test_server_with_badge_off_and_no_phone_photo(server_module, monkeypatch):
     monkeypatch.setattr(server_module, "badge", FakeBadge(works=False))
     r = TestClient(server_module.app).post("/api/check", data={"question_text": "Is there a cup?"})
     assert r.json()["answer"] == "unavailable"
+
+
+# ---------- vibration motor ----------
+
+def test_pattern_validation():
+    assert badge_server.valid_pattern([150, 120, 150])
+    assert not badge_server.valid_pattern([])
+    assert not badge_server.valid_pattern([5000])
+    assert not badge_server.valid_pattern([1500, 100, 1500])
+    assert not badge_server.valid_pattern("buzz")
+    assert not badge_server.valid_pattern([1.5])
+
+
+def test_haptic_endpoint(monkeypatch):
+    motor = RecordingMotor()
+    c = make_badge_app(monkeypatch, motor=motor).test_client()
+    assert c.post("/haptic", json={"ms": [150]}).status_code == 403
+    h = {"X-Badge-Token": "secret"}
+    assert c.post("/haptic", json={"ms": [9999]}, headers=h).status_code == 400
+    assert c.post("/haptic", json={"ms": [150, 120, 150]}, headers=h).status_code == 200
+    assert motor.played == [[150, 120, 150]]
+
+
+def test_motor_plays_pattern_and_ends_off():
+    events, done = [], threading.Event()
+    def off():
+        events.append("off")
+        if len(events) >= 4:
+            done.set()
+    motor = badge_server.HapticMotor(lambda: events.append("on"), off, sleep=lambda s: None)
+    motor.play([150, 120, 150])
+    assert done.wait(2)
+    assert events == ["on", "off", "on", "off"]
+
+
+def test_client_buzz(running_badge_with_motor):
+    url, motor = running_badge_with_motor
+    assert BadgeClient(url, token="secret").buzz([500]) is True
+    assert motor.played == [[500]]
+    assert BadgeClient("http://127.0.0.1:9", timeout=0.5).buzz([500]) is False
+
+
+@pytest.fixture
+def running_badge_with_motor(monkeypatch):
+    from werkzeug.serving import make_server
+    motor = RecordingMotor()
+    srv = make_server("127.0.0.1", 0, make_badge_app(monkeypatch, motor=motor))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield f"http://127.0.0.1:{srv.server_port}", motor
+    srv.shutdown()
+
+
+def test_server_buzzes_badge_with_the_answer(server_module, monkeypatch):
+    from fastapi.testclient import TestClient
+    from reality_check import haptics
+    fake = FakeBadge(works=True)
+    monkeypatch.setattr(server_module, "badge", fake)
+    r = TestClient(server_module.app).post("/api/check", data={"question_text": "I want to hurt myself"})
+    assert fake.buzz_event.wait(2)
+    assert fake.buzzed[-1] == haptics.PATTERNS["crisis"] == r.json()["haptic"]["ms"]
+
+
+def test_server_press_ticks_the_badge(server_module, monkeypatch):
+    from fastapi.testclient import TestClient
+    from reality_check import haptics
+    fake = FakeBadge(works=True)
+    monkeypatch.setattr(server_module, "badge", fake)
+    TestClient(server_module.app).post("/api/press")
+    assert fake.buzz_event.wait(2) and fake.buzzed[-1] == haptics.PATTERNS["listening"]

@@ -13,6 +13,7 @@ reality_check/
   sound.py      sound check (audio lead fills this in; placeholder says "can't tell")
   crisis.py     crisis phrase list (runs before any answer)
   wording.py    the exact sentences the app shows and speaks
+  haptics.py    the vibration patterns (the main way users get answers)
   images.py     opens JPEG, PNG, and iPhone HEIC the same way everywhere
   fakes.py      stand-in parts for tests and practice mode
   badge.py      laptop side of the badge connection (asks the badge for a photo + sound)
@@ -27,7 +28,7 @@ tests/          run `pytest -q`; must pass before every merge
 1. **New AI code goes in `reality_check/`, not in a notebook.** Notebooks only import and measure.
 2. **Settings live in `config.py`.** Change the "can't tell" band there, not in a notebook cell.
 3. **Don't change the response fields** (`question_text`, `crisis`, `answer`, `source`, `spoken`, `reason`, `seconds`) without telling the app lead. The tests check them.
-4. **Run `pytest -q` before pushing.** (32 tests.) One test feeds the real Week 2 results back through the package and must match all 96 answers.
+4. **Run `pytest -q` before pushing.** (41 tests.) One test feeds the real Week 2 results back through the package and must match all 96 answers.
 
 ## Using it in a Colab notebook
 
@@ -57,7 +58,7 @@ Open the tunnel's `https://` link on the phone. On a Mac, the models run on the 
 
 | Part | Job |
 | --- | --- |
-| **Badge** (Raspberry Pi Zero 2 W) | Eyes and ears only: camera + last 10 s of room sound, kept in memory, sent only when the laptop asks |
+| **Badge** (Raspberry Pi Zero 2 W) | Eyes, ears, and vibration: camera + last 10 s of room sound (kept in memory, sent only when the laptop asks) + a vibration motor the user feels |
 | **Phone** (web page in `app/`) | The button, the screen, the voice, and the crisis screen (call or text 988, call support person) |
 | **Laptop** (`server.py`) | Runs all the AI |
 
@@ -78,6 +79,24 @@ BADGE_URL=http://raspberrypi.local:8001 BADGE_TOKEN=pick-a-long-secret uvicorn s
 ```
 
 The token stops anyone else on the Wi-Fi from asking the badge for a photo. Use the same one on both.
+
+## Feeling the answer (haptics)
+
+Answers are felt, not heard, so nobody nearby knows. Every response includes a `haptic` field, and the laptop sends the same pattern to the badge's motor. Android phones can also vibrate it with `navigator.vibrate(ms)`. **iPhones can't vibrate from a web page**, which is why the badge's motor is the main channel.
+
+| Feel | Meaning |
+| --- | --- |
+| One tiny tick | Button press registered; ask your question |
+| Two short | Yes, I detect it |
+| One long | I don't detect it |
+| Three short | I can't tell |
+| Long + short | It's a TV or music, not a person |
+| Short + long | I can't check right now |
+| Two long | Look at your phone (crisis support screen) |
+
+Patterns live only in `reality_check/haptics.py`. Run the blind feel test in the Hardware Guide before changing them.
+
+Badge wiring for a vibration motor module with a built-in driver: VCC → pin 1 (3.3 V), GND → pin 6, IN → pin 12 (GPIO 18).
 
 ## Running the tests
 

@@ -14,12 +14,13 @@ The server takes the photo and room sound from the badge. If the badge can't be 
 to the photo and sound the phone sent, so the demo keeps working.
 """
 import os
+import threading
 from pathlib import Path
 
 from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 
-from reality_check import RealityChecker, Settings
+from reality_check import RealityChecker, Settings, haptics
 
 
 def build_checker():
@@ -57,6 +58,19 @@ def health():
     return {"ok": True}
 
 
+def buzz_badge(ms):
+    """Send a vibration pattern to the badge in the background, so a slow or missing badge never delays the phone."""
+    if badge is not None:
+        threading.Thread(target=badge.buzz, args=(ms,), daemon=True).start()
+
+
+@app.post("/api/press")
+def press():
+    """The phone calls this the moment the button is pressed: the badge gives a tiny 'listening' tick."""
+    buzz_badge(haptics.PATTERNS["listening"])
+    return {"ok": True, "haptic": {"pattern": "listening", "ms": haptics.PATTERNS["listening"]}}
+
+
 @app.post("/api/check")
 async def check(
     frame: UploadFile = File(None),
@@ -77,5 +91,7 @@ async def check(
             pass                                        # fall back to whatever the phone sent
 
     # With no photo at all, the crisis check still runs first; camera questions then answer "I can't check right now".
-    return checker.check(frame_bytes, question_text=question_text,
-                         question_audio=question_bytes, room_audio=room_bytes)
+    result = checker.check(frame_bytes, question_text=question_text,
+                           question_audio=question_bytes, room_audio=room_bytes)
+    buzz_badge(result["haptic"]["ms"])   # the user feels the answer on the badge
+    return result

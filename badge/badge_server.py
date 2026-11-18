@@ -2,6 +2,11 @@
 
 It keeps the last 10 seconds of room sound in memory (never on disk) and hands the laptop
 one camera frame plus that sound when the laptop asks. Nothing is recorded or saved.
+It also drives a small vibration motor, so the user can feel the answer without anyone noticing.
+
+Wiring the vibration motor module (one with a built-in driver: pins VCC, GND, IN or SIG):
+    VCC -> Pi pin 1 (3.3 V)    GND -> Pi pin 6 (GND)    IN -> Pi pin 12 (GPIO 18)
+Change the pin with HAPTIC_PIN if you wire it elsewhere.
 
 Setup on the Pi (Raspberry Pi OS Lite, 64-bit):
     sudo apt install -y python3-picamera2 python3-flask python3-numpy portaudio19-dev
@@ -21,6 +26,43 @@ SAMPLE_RATE = 16000
 SECONDS = 10
 PORT = int(os.environ.get("BADGE_PORT", "8001"))
 TOKEN = os.environ.get("BADGE_TOKEN", "")
+HAPTIC_PIN = int(os.environ.get("HAPTIC_PIN", "18"))
+MAX_PATTERN_MS = 2000   # matches reality_check/haptics.py
+
+
+def valid_pattern(ms):
+    """A pattern is a short list of whole milliseconds: [buzz, pause, buzz, ...]."""
+    return (isinstance(ms, list) and 0 < len(ms) <= 20
+            and all(isinstance(x, int) and 0 <= x <= MAX_PATTERN_MS for x in ms)
+            and sum(ms) <= MAX_PATTERN_MS)
+
+
+class HapticMotor:
+    """Plays vibration patterns on a motor in the background. A new pattern replaces one still playing."""
+
+    def __init__(self, on, off, sleep=None):
+        import time
+        self.on, self.off = on, off
+        self.sleep = sleep or time.sleep
+        self.lock = threading.Lock()
+        self.generation = 0
+
+    def play(self, ms):
+        with self.lock:
+            self.generation += 1
+            gen = self.generation
+        threading.Thread(target=self._run, args=(ms, gen), daemon=True).start()
+
+    def _run(self, ms, gen):
+        try:
+            for i, duration in enumerate(ms):
+                if gen != self.generation:
+                    return
+                (self.on if i % 2 == 0 else self.off)()
+                self.sleep(duration / 1000)
+        finally:
+            if gen == self.generation:
+                self.off()
 
 
 class RollingAudio:
@@ -55,8 +97,8 @@ class RollingAudio:
         return out.getvalue()
 
 
-def create_app(camera_jpeg, audio):
-    """camera_jpeg: function returning one JPEG frame as bytes. audio: a RollingAudio."""
+def create_app(camera_jpeg, audio, motor=None):
+    """camera_jpeg: function returning one JPEG frame as bytes. audio: a RollingAudio. motor: a HapticMotor or None."""
     from flask import Flask, Response, abort, request
 
     app = Flask(__name__)
@@ -79,6 +121,17 @@ def create_app(camera_jpeg, audio):
         check_token()
         return Response(audio.wav_bytes(), mimetype="audio/wav")
 
+    @app.post("/haptic")
+    def haptic():
+        check_token()
+        ms = (request.get_json(silent=True) or {}).get("ms")
+        if not valid_pattern(ms):
+            abort(400)
+        if motor is None:
+            abort(503)
+        motor.play(ms)
+        return {"ok": True}
+
     return app
 
 
@@ -100,9 +153,14 @@ def main():
                             callback=lambda indata, frames, t, status: audio.add(indata[:, 0]))
     stream.start()
 
+    from gpiozero import DigitalOutputDevice
+    pin = DigitalOutputDevice(HAPTIC_PIN)
+    motor = HapticMotor(pin.on, pin.off)
+    motor.play([40, 100, 40])     # two tiny ticks: the badge is ready
+
     if not TOKEN:
         print("WARNING: no BADGE_TOKEN set; anyone on this Wi-Fi could request a photo.")
-    create_app(camera_jpeg, audio).run(host="0.0.0.0", port=PORT)
+    create_app(camera_jpeg, audio, motor).run(host="0.0.0.0", port=PORT)
 
 
 if __name__ == "__main__":
