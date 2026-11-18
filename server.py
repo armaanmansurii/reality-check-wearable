@@ -7,6 +7,11 @@ Run:
     uvicorn server:app --port 8000            # real models
     USE_FAKE_MODELS=1 uvicorn server:app --port 8000   # practice mode, no models needed
 Then start the tunnel:  ngrok http 8000   (or)   cloudflared tunnel --url http://localhost:8000
+
+With the Raspberry Pi badge (badge = eyes and ears, phone = button, screen, and voice):
+    BADGE_URL=http://raspberrypi.local:8001 BADGE_TOKEN=same-secret-as-the-badge uvicorn server:app --port 8000
+The server takes the photo and room sound from the badge. If the badge can't be reached, it falls back
+to the photo and sound the phone sent, so the demo keeps working.
 """
 import os
 from pathlib import Path
@@ -26,8 +31,17 @@ def build_checker():
     return RealityChecker(settings)
 
 
+def build_badge():
+    url = os.environ.get("BADGE_URL")
+    if not url:
+        return None
+    from reality_check.badge import BadgeClient
+    return BadgeClient(url, token=os.environ.get("BADGE_TOKEN", ""))
+
+
 app = FastAPI(title="Reality-Check Wearable")
 checker = build_checker()
+badge = build_badge()
 PAGE = Path(__file__).parent / "app" / "index.html"
 
 
@@ -45,14 +59,23 @@ def health():
 
 @app.post("/api/check")
 async def check(
-    frame: UploadFile = File(...),
+    frame: UploadFile = File(None),
     question_audio: UploadFile = File(None),
     room_audio: UploadFile = File(None),
     question_text: str = Form(None),
 ):
     # Everything is read into memory and discarded after the answer; nothing is saved.
-    frame_bytes = await frame.read()
+    frame_bytes = await frame.read() if frame else None
     question_bytes = await question_audio.read() if question_audio else None
     room_bytes = await room_audio.read() if room_audio else None
+
+    if badge is not None:
+        from reality_check.badge import BadgeUnavailable
+        try:
+            frame_bytes, room_bytes = badge.capture()   # the badge's eyes and ears win when it's reachable
+        except BadgeUnavailable:
+            pass                                        # fall back to whatever the phone sent
+
+    # With no photo at all, the crisis check still runs first; camera questions then answer "I can't check right now".
     return checker.check(frame_bytes, question_text=question_text,
                          question_audio=question_bytes, room_audio=room_bytes)

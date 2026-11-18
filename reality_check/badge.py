@@ -1,0 +1,29 @@
+"""Laptop side: asks the Raspberry Pi badge for one frame and its last 10 seconds of sound.
+
+The badge runs badge/badge_server.py. Set BADGE_URL (for example http://raspberrypi.local:8001)
+and the same BADGE_TOKEN on the laptop and the badge.
+"""
+import urllib.request
+
+
+class BadgeUnavailable(Exception):
+    pass
+
+
+class BadgeClient:
+    def __init__(self, url, token="", timeout=2.0):
+        self.url = url.rstrip("/")
+        self.token = token
+        self.timeout = timeout
+
+    def _get(self, path):
+        req = urllib.request.Request(self.url + path, headers={"X-Badge-Token": self.token})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                return r.read()
+        except Exception as e:
+            raise BadgeUnavailable(f"{path}: {type(e).__name__}") from e
+
+    def capture(self):
+        """Returns (jpeg_bytes, wav_bytes). Raises BadgeUnavailable if the badge can't be reached."""
+        return self._get("/frame"), self._get("/room_audio")

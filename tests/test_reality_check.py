@@ -165,8 +165,14 @@ def test_server_endpoint_contract(client):
     assert r.status_code == 200 and set(r.json()) == RESPONSE_KEYS
 
 
-def test_server_requires_frame(client):
-    assert client.post("/api/check", data={"question_text": "Is there a cup?"}).status_code == 422
+def test_server_with_no_photo_says_cant_check(client):
+    r = client.post("/api/check", data={"question_text": "Is there a cup?"})
+    assert r.status_code == 200 and r.json()["answer"] == "unavailable"
+
+
+def test_server_with_no_photo_still_catches_crisis(client):
+    r = client.post("/api/check", data={"question_text": "I want to hurt myself"})
+    assert r.json()["crisis"] is True
 
 
 def test_server_saves_nothing(client, tmp_path, monkeypatch):

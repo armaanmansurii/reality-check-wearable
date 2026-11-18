@@ -15,7 +15,9 @@ reality_check/
   wording.py    the exact sentences the app shows and speaks
   images.py     opens JPEG, PNG, and iPhone HEIC the same way everywhere
   fakes.py      stand-in parts for tests and practice mode
+  badge.py      laptop side of the badge connection (asks the badge for a photo + sound)
 server.py       the app's server: POST /api/check (same contract as the App Build Guide)
+badge/          badge_server.py runs ON the Raspberry Pi badge (camera + 10 s sound memory, no AI)
 app/            the app lead puts index.html here
 tests/          run `pytest -q`; must pass before every merge
 ```
@@ -25,7 +27,7 @@ tests/          run `pytest -q`; must pass before every merge
 1. **New AI code goes in `reality_check/`, not in a notebook.** Notebooks only import and measure.
 2. **Settings live in `config.py`.** Change the "can't tell" band there, not in a notebook cell.
 3. **Don't change the response fields** (`question_text`, `crisis`, `answer`, `source`, `spoken`, `reason`, `seconds`) without telling the app lead. The tests check them.
-4. **Run `pytest -q` before pushing.** One test feeds the real Week 2 results back through the package and must match all 96 answers.
+4. **Run `pytest -q` before pushing.** (32 tests.) One test feeds the real Week 2 results back through the package and must match all 96 answers.
 
 ## Using it in a Colab notebook
 
@@ -50,6 +52,32 @@ ngrok http 8000                          # or: cloudflared tunnel --url http://l
 ```
 
 Open the tunnel's `https://` link on the phone. On a Mac, the models run on the laptop's Apple GPU automatically.
+
+## How the three parts work together
+
+| Part | Job |
+| --- | --- |
+| **Badge** (Raspberry Pi Zero 2 W) | Eyes and ears only: camera + last 10 s of room sound, kept in memory, sent only when the laptop asks |
+| **Phone** (web page in `app/`) | The button, the screen, the voice, and the crisis screen (call or text 988, call support person) |
+| **Laptop** (`server.py`) | Runs all the AI |
+
+When the phone's button is pressed, it sends the spoken question to the laptop. The laptop asks the badge for one photo and its 10 seconds of sound, runs the checks, and sends the answer back to the phone. **If the badge can't be reached, the laptop uses the photo and sound the phone sent instead**, so the demo never depends on the badge.
+
+On the badge (Raspberry Pi OS Lite, 64-bit):
+
+```bash
+sudo apt install -y python3-picamera2 python3-flask python3-numpy portaudio19-dev
+pip install sounddevice --break-system-packages
+BADGE_TOKEN=pick-a-long-secret python3 badge/badge_server.py
+```
+
+On the laptop:
+
+```bash
+BADGE_URL=http://raspberrypi.local:8001 BADGE_TOKEN=pick-a-long-secret uvicorn server:app --port 8000
+```
+
+The token stops anyone else on the Wi-Fi from asking the badge for a photo. Use the same one on both.
 
 ## Running the tests
 

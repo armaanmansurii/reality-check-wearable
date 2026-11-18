@@ -12,7 +12,7 @@ dependencies = ["pillow", "pillow-heif"]
 [project.optional-dependencies]
 models = ["torch", "transformers", "accelerate", "ultralytics", "openai-whisper"]
 server = ["fastapi", "uvicorn", "python-multipart"]
-dev = ["pytest", "httpx", "fastapi", "python-multipart"]
+dev = ["pytest", "httpx", "fastapi", "python-multipart", "flask", "numpy"]
 
 [tool.setuptools]
 packages = ["reality_check"]
