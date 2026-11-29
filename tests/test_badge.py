@@ -122,11 +122,18 @@ class FakeBadge:
         self.buzz_event.set()
         return self.works
 
+    def breathe(self, inhale_ms, exhale_ms, cycles):
+        return self.works
+
+    def stop(self):
+        return self.works
+
 
 @pytest.fixture
-def server_module(monkeypatch):
+def server_module(monkeypatch, tmp_path):
     pytest.importorskip("fastapi")
     monkeypatch.setenv("USE_FAKE_MODELS", "1")
+    monkeypatch.setenv("VERA_DATA_DIR", str(tmp_path / "vera"))
     import importlib
     import server
     importlib.reload(server)
@@ -231,3 +238,53 @@ def test_server_practice_buzzes_the_badge(server_module, monkeypatch):
     monkeypatch.setattr(server_module, "badge", fake)
     TestClient(server_module.app).post("/api/practice", json={"pattern": "cant_tell"})
     assert fake.buzz_event.wait(2) and fake.buzzed[-1] == haptics.PATTERNS["cant_tell"]
+
+
+def test_breathe_and_stop_endpoints(monkeypatch):
+    motor = RecordingMotor()
+    c = make_badge_app(monkeypatch, motor=motor).test_client()
+    h = {"X-Badge-Token": "secret"}
+    body = {"inhale_ms": 4000, "exhale_ms": 6000, "cycles": 6}
+    assert c.post("/breathe", json=body).status_code == 403
+    assert c.post("/breathe", json={**body, "cycles": 99}, headers=h).status_code == 400    # never more than 2 min
+    assert c.post("/breathe", json={**body, "inhale_ms": 500}, headers=h).status_code == 400
+    r = c.post("/breathe", json=body, headers=h)
+    assert r.status_code == 200 and r.json["seconds"] == 60
+    assert motor.played[-1] == badge_server.breathing_pattern(4000, 6000, 6)
+    assert c.post("/stop", headers=h).status_code == 200 and motor.played[-1] == [0]
+
+
+def test_badge_breathing_matches_package():
+    from reality_check import haptics
+    assert badge_server.breathing_pattern(4000, 6000, 1) == haptics.breathing_cycle(4000, 6000)
+    assert sum(haptics.breathing_cycle(4000, 6000)) == 10000
+
+
+def test_server_breathes_after_answer(server_module, monkeypatch):
+    from fastapi.testclient import TestClient
+    fake = FakeBadge(works=True)
+    fake.breathed = []
+    fake.breathe = lambda i, e, c: fake.breathed.append((i, e, c)) or True  # noqa: E731
+    monkeypatch.setattr(server_module, "badge", fake)
+    monkeypatch.setattr(server_module.time, "sleep", lambda s: None)
+    r = TestClient(server_module.app).post("/api/check", files={"frame": ("f.jpg", jpeg_bytes(), "image/jpeg")})
+    assert r.json()["coach"]["breathing"]["cycles"] == 6
+    for _ in range(100):
+        if fake.breathed:
+            break
+        threading.Event().wait(0.02)
+    assert fake.breathed == [(4000, 6000, 6)]
+
+
+def test_no_breathing_or_coping_during_crisis(server_module, monkeypatch):
+    from fastapi.testclient import TestClient
+    fake = FakeBadge(works=True)
+    fake.breathed = []
+    fake.breathe = lambda i, e, c: fake.breathed.append((i, e, c)) or True  # noqa: E731
+    monkeypatch.setattr(server_module, "badge", fake)
+    monkeypatch.setattr(server_module.time, "sleep", lambda s: None)
+    r = TestClient(server_module.app).post("/api/check", data={"question_text": "I want to hurt myself"})
+    assert r.json()["crisis"] is True and r.json()["coach"] is None
+    assert fake.buzz_event.wait(2)
+    threading.Event().wait(0.1)
+    assert fake.breathed == []

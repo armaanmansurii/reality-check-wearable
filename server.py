@@ -12,15 +12,24 @@ With the Raspberry Pi badge (badge = eyes, ears, and vibration; phone = button, 
     BADGE_URL=http://raspberrypi.local:8001 BADGE_TOKEN=same-secret-as-the-badge uvicorn server:app --port 8000
 The server takes the photo and room sound from the badge. If the badge can't be reached, it falls back
 to the photo and sound the phone sent, so the demo keeps working.
+
+Vera (Check -> Calm -> Cope): every check that isn't a crisis also returns a `coach` step: the breathing
+guide (played on the badge) and one approved coping strategy. The phone later sends "did it help?" to
+/api/rate, which teaches the recommender. The personal log lives in VERA_DATA_DIR (default ~/.vera)
+and never contains photos or audio. Clinician endpoints need the CLINICIAN_TOKEN header.
 """
 import os
 import threading
+import time
+from datetime import datetime
 from pathlib import Path
 
-from fastapi import Body, FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import Body, FastAPI, File, Form, Header, HTTPException, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 
 from reality_check import RealityChecker, Settings, haptics
+from reality_check.coach.coach import Coach
+from reality_check.coach.meds import MedSchedule
 
 
 def build_checker():
@@ -40,9 +49,12 @@ def build_badge():
     return BadgeClient(url, token=os.environ.get("BADGE_TOKEN", ""))
 
 
-app = FastAPI(title="Reality-Check Wearable")
+app = FastAPI(title="Vera (Reality-Check Wearable)")
 checker = build_checker()
 badge = build_badge()
+coach = Coach(Path(os.environ.get("VERA_DATA_DIR", Path.home() / ".vera")).expanduser())
+meds = MedSchedule([t for t in os.environ.get("MED_TIMES", "08:00,20:00").split(",") if t])
+CLINICIAN_TOKEN = os.environ.get("CLINICIAN_TOKEN", "")
 PAGE = Path(__file__).parent / "app" / "index.html"
 
 
@@ -62,6 +74,25 @@ def buzz_badge(ms):
     """Send a vibration pattern to the badge in the background, so a slow or missing badge never delays the phone."""
     if badge is not None:
         threading.Thread(target=badge.buzz, args=(ms,), daemon=True).start()
+
+
+def answer_then_breathe(answer_ms, breathing):
+    """Badge: play the answer, pause, then start the breathing guide. Runs in the background."""
+    b = badge      # keep this badge even if the setting changes while the thread runs
+    if b is None:
+        return
+
+    def run():
+        b.buzz(answer_ms)
+        time.sleep(sum(answer_ms) / 1000 + 1.0)
+        if breathing:
+            b.breathe(breathing["inhale_ms"], breathing["exhale_ms"], breathing["cycles"])
+    threading.Thread(target=run, daemon=True).start()
+
+
+def require_clinician(token):
+    if not CLINICIAN_TOKEN or token != CLINICIAN_TOKEN:
+        raise HTTPException(status_code=403, detail="clinician token required")
 
 
 @app.post("/api/press")
@@ -93,6 +124,8 @@ async def check(
     question_audio: UploadFile = File(None),
     room_audio: UploadFile = File(None),
     question_text: str = Form(None),
+    at_home: bool = Form(False),
+    earbuds: bool = Form(False),
 ):
     # Everything is read into memory and discarded after the answer; nothing is saved.
     frame_bytes = await frame.read() if frame else None
@@ -109,5 +142,80 @@ async def check(
     # With no photo at all, the crisis check still runs first; camera questions then answer "I can't check right now".
     result = checker.check(frame_bytes, question_text=question_text,
                            question_audio=question_bytes, room_audio=room_bytes)
-    buzz_badge(result["haptic"]["ms"])   # the user feels the answer on the badge
+    # Calm + Cope: never during a crisis (the phone shows the 988 screen instead)
+    result["coach"] = None if result["crisis"] else coach.start(result["answer"], at_home=at_home, earbuds=earbuds)
+    answer_then_breathe(result["haptic"]["ms"], result["coach"] and result["coach"]["breathing"])
     return result
+
+
+@app.post("/api/rate")
+def rate(episode_id: str = Body(...), rating: str = Body(...)):
+    """The phone asks "Did that help?" a few minutes later: helped / a_little / no."""
+    try:
+        ep = coach.rate(episode_id, rating)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except KeyError:
+        raise HTTPException(status_code=404, detail="unknown episode")
+    return {"ok": True, "rating": ep["rating"]}
+
+
+@app.post("/api/stop")
+def stop():
+    """The user tapped "Stop": ends the breathing guide."""
+    if badge is not None:
+        threading.Thread(target=badge.stop, daemon=True).start()
+    return {"ok": True}
+
+
+@app.post("/api/day")
+def day(sleep_hours: float = Body(None), date: str = Body(None)):
+    """Morning check-in: hours slept (optional). Used as context and for possible patterns."""
+    return coach.log_day(date or datetime.now().date().isoformat(), sleep_hours=sleep_hours)
+
+
+@app.get("/api/meds")
+def meds_due():
+    today = datetime.now().date().isoformat()
+    confirmed = set(coach.store.days().get(today, {}).get("doses", []))
+    return {"due": meds.due(datetime.now(), confirmed), "times": meds.times}
+
+
+@app.post("/api/meds/taken")
+def meds_taken(dose: str = Body(..., embed=True)):
+    """The user tapped "Taken" for a dose time like "08:00"."""
+    now = datetime.now()
+    today = now.date().isoformat()
+    doses = sorted(set(coach.store.days().get(today, {}).get("doses", [])) | {dose})
+    coach.store.update_day(today, doses=doses)
+    coach.log_day(today, meds_taken=meds.day_status(now, set(doses)))
+    return {"ok": True, "doses": doses}
+
+
+@app.delete("/api/my-data")
+def delete_my_data():
+    """Settings > Delete my data: erases the episode log, daily entries, and the learned model."""
+    coach.delete_everything()
+    return {"ok": True}
+
+
+# ---- clinician ----
+@app.get("/api/clinician/insights")
+def insights(x_clinician_token: str = Header(None)):
+    require_clinician(x_clinician_token)
+    return coach.insights()
+
+
+@app.get("/api/clinician/toolkit")
+def toolkit(x_clinician_token: str = Header(None)):
+    require_clinician(x_clinician_token)
+    return {"strategies": coach.toolkit.to_list()}
+
+
+@app.put("/api/clinician/toolkit/{strategy_id}")
+def approve(strategy_id: str, approved: bool = Body(..., embed=True), x_clinician_token: str = Header(None)):
+    require_clinician(x_clinician_token)
+    if strategy_id not in coach.toolkit.strategies:
+        raise HTTPException(status_code=404, detail="unknown strategy")
+    coach.set_approved(strategy_id, approved)
+    return {"ok": True, "strategy": strategy_id, "approved": approved}

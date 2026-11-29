@@ -20,6 +20,17 @@ SOUND = {
     "unavailable": "I can't check right now.",
 }
 
+# One press, no question: Vera checks for people nearby (camera) and other people talking (sound).
+QUICK = {
+    "yes_person": "I can see someone near you.",
+    "yes_talking": "I hear someone else talking nearby.",
+    "tv_or_music": "That seems to be a TV, music, or a screen, not a person in the room.",
+    "no": "I don't see or hear anyone else right now.",
+    "cant_tell_sound": "I don't see anyone near you. I can't tell about the sound.",
+    "cant_tell": "I can't tell right now.",
+    "unavailable": "I can't check right now.",
+}
+
 CRISIS = "It sounds like you're going through something really hard. You don't have to handle this alone."
 
 BANNED = ["hallucinat", "not real", "imagining", "in your head", "nothing is there"]

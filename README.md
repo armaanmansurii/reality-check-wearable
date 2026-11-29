@@ -1,4 +1,12 @@
-# Reality-Check Wearable: shared AI code
+# Vera: shared AI code
+
+Vera is a wearable for people who hear voices. **One press does three things in about 10 seconds:**
+
+1. **Check:** camera and sound look for other people nearby or talking (no question needed).
+2. **Calm:** the badge's motor guides slow breathing (pulses = breathe in, still = breathe out).
+3. **Cope:** the phone suggests **one** clinician-approved strategy, chosen by a recommender that learns what helps *this* person in *this* situation from their "did it help?" taps.
+
+The clinician sees which strategies are working and possible patterns, and approves or removes strategies.
 
 One Python package, `reality_check`, used by **everyone**: the ML notebooks (to measure accuracy) and the app's server (to answer users). Nothing gets copied between them, so they can't drift apart.
 
@@ -16,8 +24,19 @@ reality_check/
   haptics.py    the vibration patterns + their meanings (the main way users get answers)
   images.py     opens JPEG, PNG, and iPhone HEIC the same way everywhere
   fakes.py      stand-in parts for tests and practice mode
-  badge.py      laptop side of the badge connection (asks the badge for a photo + sound)
-server.py       the app's server: /api/check, /api/press, /api/haptics, /api/practice
+  badge.py      laptop side of the badge connection (photo + sound, buzz, breathing guide)
+  coach/        Calm + Cope + clinician insights:
+    coach.py      Coach.start() after each check, Coach.rate() for "did it help?", Coach.insights()
+    bandit.py     the coping recommender (contextual bandit, linear Thompson sampling)
+    toolkit.py    the only strategies Vera may suggest; clinician turns each on or off
+    context.py    time of day, at home, short sleep, check result -> numbers for the recommender
+    insights.py   personal trigger finder (strict: patterns must repeat), for the clinician
+    store.py      the personal log (never photos, audio, or transcripts) + delete everything
+    meds.py       medication reminders with dose confirmation
+    simulator.py  simulated voice-hearers for testing the recommender
+server.py       the app's server (endpoints listed below)
+research/       experiments on real datasets (HeartSteps, CrossCheck) + RESULTS.md
+notebooks/      Colab notebooks (week4_vera_models.ipynb reruns every experiment)
 badge/          badge_server.py runs ON the Raspberry Pi badge (camera + 10 s sound memory, no AI)
 app/            the app lead puts index.html here
 tests/          run `pytest -q`; must pass before every merge
@@ -31,8 +50,8 @@ The device checks **only when the user asks** (button press). It does not listen
 
 1. **New AI code goes in `reality_check/`, not in a notebook.** Notebooks only import and measure.
 2. **Settings live in `config.py`.** Change the "can't tell" band there, not in a notebook cell.
-3. **Don't change the response fields** (`question_text`, `crisis`, `answer`, `source`, `spoken`, `reason`, `haptic`, `seconds`) without telling the app lead. The tests check them.
-4. **Run `pytest -q` before pushing.** (45 tests.) One test feeds the real Week 2 results back through the package and must match all 96 answers.
+3. **Don't change the response fields** (`question_text`, `crisis`, `answer`, `source`, `spoken`, `reason`, `haptic`, `seconds`, `coach`) without telling the app lead. The tests check them.
+4. **Run `pytest -q` before pushing.** (75 tests.) One test feeds the real Week 2 results back through the package and must match all 96 answers.
 
 ## Using it in a Colab notebook
 
@@ -106,6 +125,44 @@ Patterns and their meanings live only in `reality_check/haptics.py`. Two endpoin
 - `POST /api/practice` with `{"pattern": "yes"}` plays that pattern on the badge. It runs no checks. Use it for practice and for the blind feel test in the Hardware Guide; run that test before changing any pattern.
 
 Badge wiring for a vibration motor module with a built-in driver: VCC → pin 1 (3.3 V), GND → pin 6, IN → pin 12 (GPIO 18).
+
+## Vera: Calm and Cope
+
+**What a press looks like to the server.** The phone sends `POST /api/check` with no question. The response has:
+- the check answer,
+- a `coach` step: `episode_id`, the chosen `strategy` (`id`, `title`, `say`, `confirm_before_acting`), and `breathing` (`inhale_ms`, `exhale_ms`, `cycles`, `cycle_ms`).
+
+The badge plays the answer buzz, then the 1-minute breathing guide. A few minutes later the phone asks **"Did that help?"** and sends `POST /api/rate {"episode_id", "rating": "helped" | "a_little" | "no"}`.
+
+| Endpoint | Who | Purpose |
+| --- | --- | --- |
+| `POST /api/check` | phone | Check, then Calm + Cope (`at_home`, `earbuds` optional form fields) |
+| `POST /api/rate` | phone | "Did that help?" (teaches the recommender) |
+| `POST /api/stop` | phone | Stop the breathing guide |
+| `POST /api/day` | phone | Morning check-in: hours slept (optional) |
+| `GET /api/meds`, `POST /api/meds/taken` | phone | Medication reminders and "Taken" |
+| `DELETE /api/my-data` | phone | Settings → Delete my data |
+| `GET /api/clinician/insights` | clinician | Strategy help rates, episodes by time of day, possible patterns |
+| `GET /api/clinician/toolkit`, `PUT /api/clinician/toolkit/{id}` | clinician | Approve or remove strategies |
+
+Clinician endpoints need the header `X-Clinician-Token` (set `CLINICIAN_TOKEN` on the laptop).
+
+**Safety rules in the code:**
+- Only approved strategies can be suggested.
+- "Text your support person" only offers; the user taps Send themselves.
+- No breathing or coping during a crisis: the 988 screen comes first.
+- 1 in 10 suggestions is a random approved strategy, so one bad day can't rule a strategy out forever.
+
+**What's stored now.** Vera keeps a small log on the laptop (`VERA_DATA_DIR`, default `~/.vera`):
+- time of each episode, its context, the strategy suggested, and the rating,
+- optional sleep hours and medication taps.
+
+It **never stores photos, audio, or transcripts**, and a test checks this. Settings → Delete my data erases everything.
+
+**Results on real data** (full write-up: `research/RESULTS.md`):
+- **HeartSteps** (a real phone-suggestion trial): starting from the population and then personalizing beat learning from scratch (+6% vs. +3% more steps than random), but one rule for everyone was best there (+19%).
+- **Simulated voice-hearers, 8 weeks:** when people differ a lot, the chance Vera's suggestion helps rose from 61% to 70% by weeks 5–8, vs. 57% for one rule for everyone.
+- **CrossCheck** (60 people with schizophrenia): phone sensors alone predicted voice days worse than chance for a new person (AUROC 0.41), while each person's own history scored 0.89. That's why Vera learns each person individually.
 
 ## Running the tests
 

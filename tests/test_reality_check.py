@@ -17,7 +17,8 @@ from reality_check.detector import share_inside, summarize
 from reality_check.fakes import FakeDetector, FakeSound, FakeTranscriber, FakeVision
 
 FIXTURES = Path(__file__).parent / "fixtures"
-RESPONSE_KEYS = {"question_text", "crisis", "answer", "source", "spoken", "reason", "haptic", "seconds"}
+RESPONSE_KEYS = {"question_text", "crisis", "answer", "source", "spoken", "reason", "haptic", "seconds", "coach"}
+CHECK_KEYS = RESPONSE_KEYS - {"coach"}   # what RealityChecker.check() returns; the server adds "coach"
 ANSWERS = {"yes", "no", "cant_tell", "tv_or_music", "unavailable", None}
 
 
@@ -61,7 +62,7 @@ def test_matches_week2_notebook_answers():
 
 def test_response_contract_camera():
     r = make_checker(p=0.9).check(jpeg_bytes(), question_text="Is there a cup on the counter?")
-    assert set(r) == RESPONSE_KEYS
+    assert set(r) == CHECK_KEYS
     assert r["answer"] in ANSWERS and r["source"] == "camera" and r["crisis"] is False
     assert isinstance(r["spoken"], str) and r["spoken"]
     assert isinstance(r["seconds"], float)
@@ -104,7 +105,9 @@ def test_ordinary_questions_do_not_trigger_crisis():
 
 
 def test_no_banned_words_in_any_answer():
-    phrases = list(wording.CAMERA.values()) + list(wording.SOUND.values()) + [wording.CRISIS]
+    from reality_check.coach.toolkit import DEFAULT_TOOLKIT
+    phrases = (list(wording.CAMERA.values()) + list(wording.SOUND.values()) + list(wording.QUICK.values())
+               + [wording.CRISIS] + [s.say for s in DEFAULT_TOOLKIT])
     for p in phrases:
         for banned in wording.BANNED:
             assert banned not in p.lower(), p
@@ -150,9 +153,11 @@ def test_sound_questions_route_to_sound(q):
 # ---------- 6. The server speaks the same contract and saves nothing ----------
 
 @pytest.fixture
-def client(monkeypatch):
+def client(monkeypatch, tmp_path):
     pytest.importorskip("fastapi")
     monkeypatch.setenv("USE_FAKE_MODELS", "1")
+    monkeypatch.setenv("VERA_DATA_DIR", str(tmp_path / "vera"))
+    monkeypatch.setenv("CLINICIAN_TOKEN", "clin")
     import importlib
     import server
     importlib.reload(server)
@@ -175,16 +180,24 @@ def test_server_with_no_photo_still_catches_crisis(client):
     assert r.json()["crisis"] is True
 
 
-def test_server_saves_nothing(client, tmp_path, monkeypatch):
+def test_server_saves_no_photos_or_audio(client, tmp_path, monkeypatch):
+    """Vera keeps a small episode log, but never a photo, audio, or transcript, and nothing outside its folder."""
     import tempfile
-    monkeypatch.chdir(tmp_path)
+    work = tmp_path / "work"
+    work.mkdir()
+    monkeypatch.chdir(work)
     before_tmp = set(os.listdir(tempfile.gettempdir()))
-    for q in ["Is there a cup?", "Is anyone talking?", "I want to hurt myself"]:
-        client.post("/api/check", files={"frame": ("frame.jpg", jpeg_bytes(), "image/jpeg"),
-                                         "question_audio": ("q.webm", b"audio", "audio/webm"),
-                                         "room_audio": ("room.wav", b"RIFF", "audio/wav")}, data={"question_text": q})
-    assert list(tmp_path.iterdir()) == []
+    frame = jpeg_bytes()
+    for q in ["Is there a cup?", "Is anyone talking?", "I want to hurt myself", None]:
+        data = {"question_text": q} if q else {}
+        client.post("/api/check", files={"frame": ("frame.jpg", frame, "image/jpeg"),
+                                         "question_audio": ("q.webm", b"audio-bytes-xyz", "audio/webm"),
+                                         "room_audio": ("room.wav", b"RIFF-room-xyz", "audio/wav")}, data=data)
+    assert list(work.iterdir()) == []
     assert set(os.listdir(tempfile.gettempdir())) - before_tmp == set()
+    saved = b"".join(f.read_bytes() for f in (tmp_path / "vera").rglob("*") if f.is_file())
+    assert frame[:200] not in saved and b"audio-bytes-xyz" not in saved and b"RIFF-room-xyz" not in saved
+    assert b"cup" not in saved and b"hurt myself" not in saved      # no question text either
 
 
 # ---------- 7. Haptic answers ----------

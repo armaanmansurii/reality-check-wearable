@@ -29,6 +29,23 @@ class BadgeClient:
         """Returns (jpeg_bytes, wav_bytes). Raises BadgeUnavailable if the badge can't be reached."""
         return self._get("/frame"), self._get("/room_audio")
 
+    def _post(self, path, payload):
+        body = json.dumps(payload).encode()
+        req = urllib.request.Request(self.url + path, data=body, method="POST",
+                                     headers={"X-Badge-Token": self.token, "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=self.timeout) as r:
+                return r.status == 200
+        except Exception:
+            return False
+
+    def breathe(self, inhale_ms, exhale_ms, cycles):
+        """Starts the breathing guide on the badge. Never raises."""
+        return self._post("/breathe", {"inhale_ms": inhale_ms, "exhale_ms": exhale_ms, "cycles": cycles})
+
+    def stop(self):
+        return self._post("/stop", {})
+
     def buzz(self, ms):
         """Plays a vibration pattern on the badge's motor. Returns True if the badge accepted it.
         Never raises: a missed buzz must not stop the answer reaching the phone."""

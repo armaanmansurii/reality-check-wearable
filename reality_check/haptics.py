@@ -44,6 +44,22 @@ MEANING = {
 # It never listens on its own and never decides by itself that someone is hallucinating.
 
 
+# Calm step: the badge guides slow breathing. Breathe IN while it pulses, OUT while it's still.
+# 4 s in, 6 s out = 6 breaths a minute; 6 cycles = 1 minute. Pulses (not one long buzz) feel gentler.
+BREATHING = {"inhale_ms": 4000, "exhale_ms": 6000, "cycles": 6, "pulse_on_ms": 200, "pulse_off_ms": 200}
+MAX_BREATH_CYCLES = 12   # never longer than 2 minutes without the user asking again
+
+
+def breathing_cycle(inhale_ms=4000, exhale_ms=6000, pulse_on_ms=200, pulse_off_ms=200):
+    """One breath as a vibration pattern: soft pulses for the in-breath, then stillness for the out-breath."""
+    pattern, t = [], 0
+    while t + pulse_on_ms <= inhale_ms:
+        pattern += [pulse_on_ms, pulse_off_ms]
+        t += pulse_on_ms + pulse_off_ms
+    pattern[-1] += exhale_ms + (inhale_ms - t)     # the last pause stretches through the out-breath
+    return pattern
+
+
 def legend():
     """Every pattern in a fixed order, for the app's legend and practice screen."""
     return [{"pattern": n, "feel": FEEL[n], "meaning": MEANING[n], "ms": PATTERNS[n]} for n in PATTERNS]

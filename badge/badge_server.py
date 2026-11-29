@@ -37,6 +37,26 @@ def valid_pattern(ms):
             and sum(ms) <= MAX_PATTERN_MS)
 
 
+def breathing_pattern(inhale_ms, exhale_ms, cycles, pulse_on_ms=200, pulse_off_ms=200):
+    """Same as reality_check.haptics.breathing_cycle, repeated. Copied here so the badge needs no other code."""
+    one, t = [], 0
+    while t + pulse_on_ms <= inhale_ms:
+        one += [pulse_on_ms, pulse_off_ms]
+        t += pulse_on_ms + pulse_off_ms
+    one[-1] += exhale_ms + (inhale_ms - t)
+    return one * cycles
+
+
+def valid_breathing(body):
+    try:
+        i, e, c = int(body["inhale_ms"]), int(body["exhale_ms"]), int(body["cycles"])
+    except (KeyError, TypeError, ValueError):
+        return None
+    if 2000 <= i <= 8000 and 2000 <= e <= 10000 and 1 <= c <= 12:
+        return i, e, c
+    return None
+
+
 class HapticMotor:
     """Plays vibration patterns on a motor in the background. A new pattern replaces one still playing."""
 
@@ -130,6 +150,27 @@ def create_app(camera_jpeg, audio, motor=None):
         if motor is None:
             abort(503)
         motor.play(ms)
+        return {"ok": True}
+
+    @app.post("/breathe")
+    def breathe():
+        """Calm step: slow breathing guide (pulses = breathe in, stillness = breathe out). Max 2 minutes."""
+        check_token()
+        parsed = valid_breathing(request.get_json(silent=True) or {})
+        if parsed is None:
+            abort(400)
+        if motor is None:
+            abort(503)
+        motor.play(breathing_pattern(*parsed))
+        return {"ok": True, "seconds": round(sum(breathing_pattern(*parsed)) / 1000)}
+
+    @app.post("/stop")
+    def stop():
+        """Stops whatever the motor is doing (the user tapped "stop" on the phone)."""
+        check_token()
+        if motor is None:
+            abort(503)
+        motor.play([0])
         return {"ok": True}
 
     return app

@@ -60,12 +60,36 @@ class RealityChecker:
         return {"answer": answer, "reason": reason, "route": kind, "p_yes": round(p, 3),
                 "confidence_only": logic.decide(p, s.cant_tell_band), "summary": summary}
 
+    # ---- one press, no question: is anyone else here or talking? ----
+    def check_quick(self, frame, room_audio):
+        """Combines the camera (real people, not people on screens) and the sound check.
+        Returns (answer, spoken_key, reason)."""
+        cam = None
+        if frame is not None:
+            summary = self.detector.summary(load_image(frame, self.settings.max_image_side))
+            cam = "yes" if summary["real_people"] else ("screen" if summary["people_on_screens"] else "no")
+        snd = self.sound.check(room_audio)["answer"] if room_audio else None
+        if cam is None and snd is None:
+            return "unavailable", "unavailable", "no photo and no sound"
+        if cam == "yes":
+            return "yes", "yes_person", "camera found a real person"
+        if snd == "yes":
+            return "yes", "yes_talking", "sound check heard someone talking"
+        if cam == "screen" or snd == "tv_or_music":
+            return "tv_or_music", "tv_or_music", f"camera={cam}, sound={snd}"
+        if cam == "no" and snd == "no":
+            return "no", "no", "no person seen, no talking heard"
+        if cam == "no":
+            return "cant_tell", "cant_tell_sound", f"no person seen; sound={snd}"
+        return "cant_tell", "cant_tell", f"camera={cam}, sound={snd}"
+
     # ---- the full check the app calls ----
     def check(self, frame, question_text=None, question_audio=None, room_audio=None):
         """
-        frame: JPEG bytes, a file path, or a PIL image (required)
+        frame: JPEG bytes, a file path, or a PIL image
         question_text: typed question (skips speech-to-text), or None
-        question_audio: bytes of the spoken question, used when question_text is None
+        question_audio: bytes of the spoken question, used when question_text is None.
+                        With no question at all, runs the quick check (anyone here or talking?).
         room_audio: WAV bytes of the 10 seconds before the button press
         Returns the API response dict described in the App Build Guide.
         """
@@ -81,9 +105,10 @@ class RealityChecker:
             text = (question_text or "").strip()
             if not text and question_audio:
                 text = self.transcriber.transcribe(question_audio)
-            if not text:
-                return done(question_text="", crisis=False, answer="unavailable", source=None,
-                            spoken=wording.CAMERA["unavailable"], reason="no question was heard")
+            if not text:   # one press, no question: the quick check
+                answer, key, reason = self.check_quick(frame, room_audio)
+                return done(question_text="", crisis=False, answer=answer, source="quick",
+                            spoken=wording.QUICK[key], reason=reason)
 
             if is_crisis(text):
                 return done(question_text=text, crisis=True, answer=None, source=None,

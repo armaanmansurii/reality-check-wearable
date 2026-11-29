@@ -4,15 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reality-check"
-version = "0.1.0"
-description = "Shared AI code for the Reality-Check Wearable (Presidential SI Challenge 2027)"
+version = "0.2.0"
+description = "Shared AI code for Vera, the reality-check and coping wearable (Presidential SI Challenge 2027)"
 requires-python = ">=3.9"
-dependencies = ["pillow", "pillow-heif"]
+dependencies = ["pillow", "pillow-heif", "numpy"]
 
 [project.optional-dependencies]
 models = ["torch", "transformers", "accelerate", "ultralytics", "openai-whisper"]
 server = ["fastapi", "uvicorn", "python-multipart"]
 dev = ["pytest", "httpx", "fastapi", "python-multipart", "flask", "numpy"]
+research = ["pandas", "scikit-learn", "matplotlib"]
 
 [tool.setuptools]
-packages = ["reality_check"]
+packages = ["reality_check", "reality_check.coach"]
