@@ -36,3 +36,13 @@ class FakeSound:
 
     def check(self, room_wav_bytes):
         return {"answer": self.answer, "reason": "fake sound check"}
+
+
+class FakeEmbedder:
+    """Stand-in voiceprint model: a 'voice' is described by its loudness and pitch-ish zero-crossing rate.
+    Good enough to tell a low hum from a high tone in tests; not a real speaker model."""
+
+    def embed(self, x16k):
+        import numpy as np
+        zc = float(np.mean(np.abs(np.diff(np.sign(x16k)))) / 2)
+        return np.array([1.0, zc * 20, float(np.sqrt(np.mean(x16k ** 2))) * 5], np.float32)

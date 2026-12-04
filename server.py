@@ -32,13 +32,26 @@ from reality_check.coach.coach import Coach
 from reality_check.coach.meds import MedSchedule
 
 
-def build_checker():
-    settings = Settings(vision_model=os.environ.get("VISION_MODEL", "blip"))
-    if os.environ.get("USE_FAKE_MODELS") == "1":
+DATA_DIR = Path(os.environ.get("VERA_DATA_DIR", Path.home() / ".vera")).expanduser()
+FAKE = os.environ.get("USE_FAKE_MODELS") == "1"
+
+
+def build_own_voice(settings):
+    from reality_check.voiceprint import OwnVoice
+    embedder = None
+    if FAKE:
+        from reality_check.fakes import FakeEmbedder
+        embedder = FakeEmbedder()
+    return OwnVoice(DATA_DIR / "voiceprint.json", embedder=embedder, threshold=settings.own_voice_similarity)
+
+
+def build_checker(settings, own_voice):
+    if FAKE:
         from reality_check.fakes import FakeDetector, FakeSound, FakeTranscriber, FakeVision
         return RealityChecker(settings, vision=FakeVision(), detector=FakeDetector(),
-                              transcriber=FakeTranscriber(), sound=FakeSound())
-    return RealityChecker(settings)
+                              transcriber=FakeTranscriber(), sound=FakeSound(), own_voice=own_voice)
+    from reality_check.screen_classifier import ScreenClassifier
+    return RealityChecker(settings, own_voice=own_voice, screen_classifier=ScreenClassifier.load())
 
 
 def build_badge():
@@ -50,9 +63,12 @@ def build_badge():
 
 
 app = FastAPI(title="Vera (Reality-Check Wearable)")
-checker = build_checker()
+settings = Settings(vision_model=os.environ.get("VISION_MODEL", "blip"),
+                    sound_checker=os.environ.get("SOUND_CHECKER", "silero_ast"))
+own_voice = build_own_voice(settings)
+checker = build_checker(settings, own_voice)
 badge = build_badge()
-coach = Coach(Path(os.environ.get("VERA_DATA_DIR", Path.home() / ".vera")).expanduser())
+coach = Coach(DATA_DIR)
 meds = MedSchedule([t for t in os.environ.get("MED_TIMES", "08:00,20:00").split(",") if t])
 CLINICIAN_TOKEN = os.environ.get("CLINICIAN_TOKEN", "")
 PAGE = Path(__file__).parent / "app" / "index.html"
@@ -194,8 +210,36 @@ def meds_taken(dose: str = Body(..., embed=True)):
 
 @app.delete("/api/my-data")
 def delete_my_data():
-    """Settings > Delete my data: erases the episode log, daily entries, and the learned model."""
+    """Settings > Delete my data: erases the episode log, daily entries, the learned model, and the voiceprint."""
     coach.delete_everything()
+    own_voice.forget()
+    return {"ok": True}
+
+
+# ---- own-voice setup (Settings > "Teach Vera my voice") ----
+@app.post("/api/voice/enroll")
+async def voice_enroll(audio: UploadFile = File(...)):
+    """~20 s of the user reading aloud (16 kHz WAV). Keeps only the 192-number voiceprint, never the audio."""
+    data = await audio.read()
+    try:
+        info = own_voice.enroll(data)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    except Exception:
+        raise HTTPException(status_code=400, detail="couldn't read that recording (send 16 kHz WAV)")
+    finally:
+        del data
+    return {"ok": True, **info}
+
+
+@app.get("/api/voice")
+def voice_status():
+    return {"enrolled": own_voice.enrolled}
+
+
+@app.delete("/api/voice")
+def voice_forget():
+    own_voice.forget()
     return {"ok": True}
 
 

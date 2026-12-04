@@ -269,3 +269,73 @@ def test_day_meds_and_delete(client):
     client.post("/api/check", data={})
     assert client.delete("/api/my-data").json()["ok"] is True
     assert client.get("/api/clinician/insights", headers={"X-Clinician-Token": "clin"}).json()["episodes"] == 0
+
+
+# ---------- camera in the quick check: distance and screen second opinion ----------
+
+def _summary(people, screens, on_screens=0, tallest=0.6):
+    return {"real_people": people, "people_on_screens": on_screens, "screens": screens, "tallest_real_person": tallest}
+
+
+def _vision_checker(summary, p, sound="no", screen_classifier=None):
+    return RealityChecker(Settings(), vision=FakeVision(p), detector=FakeDetector(summary),
+                          transcriber=FakeTranscriber(""), sound=FakeSound(sound), screen_classifier=screen_classifier)
+
+
+def test_quick_far_person_is_not_called_near():
+    r = _vision_checker(_summary(1, 0, tallest=0.2), 0.5).check(_jpeg(), room_audio=b"RIFF")
+    assert r["answer"] == "yes" and r["spoken"] == wording.QUICK["yes_person_far"]
+
+
+@pytest.mark.parametrize("p,answer,key", [(0.9, "tv_or_music", "tv_or_music"),
+                                          (0.5, "cant_tell", "cant_tell_screen"),
+                                          (0.1, "yes", "yes_person")])
+def test_quick_screen_second_opinion(p, answer, key):
+    """A person AND a screen in view: the second opinion decides (photo 06 case)."""
+    r = _vision_checker(_summary(1, 1), p).check(_jpeg(), room_audio=b"RIFF")
+    assert r["answer"] == answer and r["spoken"] == wording.QUICK[key]
+
+
+def test_quick_real_talking_beats_maybe_screen():
+    r = _vision_checker(_summary(1, 1), 0.5, sound="yes").check(_jpeg(), room_audio=b"RIFF")
+    assert r["answer"] == "yes" and r["spoken"] == wording.QUICK["yes_talking"]
+
+
+def test_trained_screen_classifier_is_used_when_present(tmp_path):
+    import json as _json
+    from reality_check.screen_classifier import ScreenClassifier
+
+    class Emb:
+        def embed(self, image):
+            return np.ones(4, np.float32) / 2
+
+    path = tmp_path / "probe.json"
+    path.write_text(_json.dumps({"coef": [4, 4, 4, 4], "intercept": -1.0}))
+    clf = ScreenClassifier.load(path, embedder=Emb())
+    assert clf.p_on_screen(None) > 0.9
+    r = _vision_checker(_summary(1, 1), 0.0, screen_classifier=clf).check(_jpeg(), room_audio=b"RIFF")
+    assert r["answer"] == "tv_or_music"              # classifier overrules the (fake) vision model
+    assert ScreenClassifier.load(tmp_path / "missing.json") is None
+
+
+def test_coco_caption_labels():
+    import sys
+    sys.path.insert(0, "research")
+    from screen_probe import label
+    assert label(["A man on a television screen talking."]) == "screen"
+    assert label(["A tv showing a woman reading the news."]) == "screen"
+    assert label(["Two men sitting on a couch.", "Men play a game on the tv"]) is None
+    assert label(["A man watching tv in the living room."]) is None
+    assert label(["A woman riding a horse in a field."]) == "real"
+    assert label(["People standing near a picture on the wall"]) is None
+
+
+def test_audioset_groups():
+    import sys
+    sys.path.insert(0, "research")
+    from audioset_eval import category
+    assert category(["Speech", "Male speech, man speaking"]) == "Speech only"
+    assert category(["Television", "Speech"]) == "TV or radio"
+    assert category(["Music", "Guitar"]) == "Music, no speech"
+    assert category(["Dog", "Bark"]) == "No speech, music, or TV"
+    assert category(["Laughter"]) is None

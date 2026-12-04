@@ -26,5 +26,23 @@ class Settings:
     # Whisper model size for speech-to-text: "tiny", "base", or "small"
     whisper_model: str = "base"
 
+    # ---- Sound check (reality_check/sound.py) ----
+    # "silero_ast": Silero VAD + AST sound labels (full); "silero": VAD only (light, runs on a Pi); "placeholder"
+    sound_checker: str = "silero_ast"
+    # Silero gives a speech chance every 32 ms; frames above this count as speech
+    # (chosen on ESC-50 folds 1-2 + 3 speakers; see research/sound_eval_results.txt)
+    vad_threshold: float = 0.4
+    # At least this much speech (seconds, out of ~10) before Vera says someone is talking
+    min_speech_seconds: float = 1.5
+    # Some speech, but less than min_speech_seconds: too little to be sure -> "can't tell"
+    unsure_speech_seconds: float = 0.4
+    # Quieter than this (RMS, 0-1 scale) is treated as silence
+    silence_rms: float = 0.002
+    # AST label scores (0-1) at or above these mean "TV or radio" / "music"
+    tv_threshold: float = 0.15
+    music_threshold: float = 0.3
+    # Own-voice filter: a speech segment this similar (cosine) to the user's enrolled voice is ignored
+    own_voice_similarity: float = 0.45
+
 
 DEFAULT_SETTINGS = Settings()

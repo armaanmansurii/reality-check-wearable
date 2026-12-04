@@ -23,6 +23,8 @@ SOUND = {
 # One press, no question: Vera checks for people nearby (camera) and other people talking (sound).
 QUICK = {
     "yes_person": "I can see someone near you.",
+    "yes_person_far": "I can see someone, but not close to you.",
+    "cant_tell_screen": "I see a person, but they might be on a screen.",
     "yes_talking": "I hear someone else talking nearby.",
     "tv_or_music": "That seems to be a TV, music, or a screen, not a person in the room.",
     "no": "I don't see or hear anyone else right now.",

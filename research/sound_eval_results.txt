@@ -1,0 +1,33 @@
+Tuning (folds 1-2, 3 speakers), best 5:
+  vad_threshold  min_speech_seconds  missed speech  false alarms  score
+           0.4                 1.5            0.0           0.0    0.0
+           0.5                 1.5            0.0           0.0    0.0
+           0.6                 1.5            0.0           0.0    0.0
+           0.7                 1.5            0.0           0.0    0.0
+           0.7                 1.0            0.0           0.0    0.0 
+
+Chosen: vad_threshold=0.4, min_speech_seconds=1.5
+
+TEST (never used for tuning), Silero VAD only:
+                                                     clips says someone is talking says no one can't tell correct
+set                                                                                                             
+ESC-50: human non-speech sounds                       144                    2.1%       79.9%      18.1%   79.9%
+ESC-50: other everyday sounds                        1056                    0.1%       97.6%       2.3%   97.6%
+Quiet speech across the room (-20 dB) + background     60                   81.7%        1.7%      16.7%   81.7%
+Speech over everyday sounds, 0 dB                      60                   88.3%        0.0%      11.7%   88.3%
+Speech over everyday sounds, 10 dB                     60                  100.0%        0.0%       0.0%  100.0%
+Speech over everyday sounds, 5 dB                      60                   96.7%        0.0%       3.3%   96.7%
+Speech, quiet room                                     60                   98.3%        0.0%       1.7%   98.3% 
+
+missed real speech (said 'no one'): 0.3%
+false alarm on no-speech sounds (said 'talking'): 0.3%
+overall correct: 95.0%
+median time per 5-10 s clip: 17 ms
+
+False alarms by sound: {'ESC-50: human non-speech sounds': 3, 'ESC-50: other everyday sounds': 1}
+
+real	0m55.224s
+user	0m52.490s
+sys	0m1.631s
+
+[exited with code 0]
