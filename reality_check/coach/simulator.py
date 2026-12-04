@@ -16,7 +16,7 @@ What is assumed (stated, adjustable):
 """
 import numpy as np
 
-from .context import features, situation
+from .context import FEATURES, features, situation
 
 CROSSCHECK_VOICE_DAY_RATES = [0.11, 0.12, 0.12, 0.13, 0.14, 0.14, 0.16, 0.17, 0.25, 0.28, 0.43,
                               0.46, 0.47, 0.48, 0.51, 0.62, 0.76, 0.84, 0.9, 0.92, 0.95, 1.0]
@@ -42,7 +42,7 @@ class SimUser:
         self.world, self.rng = world, rng
         h = HETEROGENEITY[heterogeneity] if isinstance(heterogeneity, str) else heterogeneity
         self.offset = {a: rng.normal(0, h) for a in world.arms}               # "humming just works for me"
-        self.ctx_w = {a: rng.normal(0, h / 2, size=6) for a in world.arms}    # "...but not at night"
+        self.ctx_w = {a: rng.normal(0, h / 2, size=len(FEATURES) - 1) for a in world.arms}  # "...but not at night"
         self.voice_rate = rng.choice(CROSSCHECK_VOICE_DAY_RATES)
         self.earbud_rate = rng.uniform(0.3, 0.9)
         self.answer_rate = rng.uniform(0.5, 0.9)                              # how often they rate "did it help?"
@@ -59,9 +59,13 @@ class SimUser:
             for _ in range(1 + rng.poisson(0.5)):      # some days have more than one episode
                 hour = int(rng.choice([8, 10, 13, 16, 19, 21, 23, 2], p=[.1, .1, .15, .15, .2, .15, .1, .05]))
                 home = rng.random() < 0.6
-                no_one = rng.random() < 0.8
-                x = features(hour, at_home=home, sleep_hours=sleep, no_one_detected=no_one)
-                sit = situation(hour, earbuds=rng.random() < self.earbud_rate, no_one_detected=no_one)
+                people = rng.random() < 0.3
+                talking = rng.random() < 0.2
+                noisy = rng.random() < (0.15 if home else 0.45)
+                x = features(hour, at_home=home, sleep_hours=sleep, people_nearby=people, others_talking=talking,
+                             noisy=noisy)
+                sit = situation(hour, earbuds=rng.random() < self.earbud_rate,
+                                no_one_detected=not people and not talking)
                 yield day, x, sit
 
     def p_help(self, arm, x):

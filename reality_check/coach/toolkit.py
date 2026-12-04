@@ -6,11 +6,12 @@ voice) and postponement. Each needs clinician approval for each user before Vera
 
 `needs` says when a strategy can be used right now:
   earbuds    the user has earbuds in (music)
-  no_one     the check did NOT detect anyone else talking (reminder is only true then)
+  no_one     the check did NOT detect anyone nearby or anyone else talking (reminder is only true then)
+  check_shown the user has chosen to see the check's answer (it's off by default), so a strategy may refer to it
   daytime    not between 10 p.m. and 7 a.m. (postponing to a later time, texting someone)
 """
 import json
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 
@@ -34,13 +35,14 @@ DEFAULT_TOOLKIT = [
     Strategy("postpone", "Postpone the voices", "Tell the voices you'll listen at 6 p.m., not now. "
              "I'll remind you at 6.", needs=["daytime"]),
     Strategy("check_reminder", "Reminder from the check", "The check didn't detect anyone else talking. "
-             "You can let this pass.", needs=["no_one"]),
+             "You can let this pass.", needs=["no_one", "check_shown"]),
 ]
 
 
 class Toolkit:
     def __init__(self, strategies=None):
-        self.strategies = {s.id: s for s in (strategies or DEFAULT_TOOLKIT)}
+        # copies, so a clinician's switch never changes the built-in defaults (or another user's toolkit)
+        self.strategies = {s.id: replace(s, needs=list(s.needs)) for s in (strategies or DEFAULT_TOOLKIT)}
 
     @property
     def ids(self):

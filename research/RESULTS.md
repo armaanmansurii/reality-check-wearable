@@ -1,4 +1,6 @@
-# Vera model results (Nov 29, 2026)
+# Vera model results (updated Dec 4, 2026)
+
+**Real data vs. simulation:** sections 1, 4, and 5 use real data (HeartSteps, CrossCheck, real recordings). Sections 2, 6, and 7 are simulations, used where no public dataset exists. Their base rates come from CrossCheck, and their assumptions are stated. The demo profile (`scripts/make_demo_profile.py`) is made-up data for the video only, never results.
 
 All numbers come from the scripts in this folder and can be reproduced with
 `notebooks/week4_vera_models.ipynb` in Colab. Nothing here used patient data collected by our team.
@@ -30,7 +32,7 @@ It's not about voices, but it has the same shape as Vera's problem: pick one of 
 - Starting from what worked for others makes personal learning work better (+6%, though the 95% interval still includes 0).
 - In HeartSteps, people responded similarly to each other, so one rule for everyone was best. Personalizing only pays off when people differ, which the simulation below tests.
 
-## 2. Coping recommender, simulated voice-hearers (8 weeks)
+## 2. Coping recommender, simulated voice-hearers (8 weeks) — SIMULATION
 
 **Real-data parts.**
 - How often voices bother each simulated user: copied from the 22 CrossCheck participants with voices on 10% or more of days.
@@ -50,13 +52,15 @@ Chance that the suggested strategy helps:
 
 | How different people are | Random | Same rule for everyone | Vera, all 8 weeks | Vera, weeks 5–8 | Best possible |
 | --- | --- | --- | --- | --- | --- |
-| Not at all | 55.5% | 61.3% | 60.1% | 60.0% | 64.5% |
-| Moderately | 55.1% | 60.0% | **62.8%** | **64.1%** | 76.4% |
-| A lot | 54.2% | 56.7% | **66.5%** | **69.7%** | 86.1% |
+| Not at all | 54.9% | 61.3% | 59.7% | 59.5% | 63.5% |
+| Moderately | 54.8% | 60.3% | **62.4%** | **63.6%** | 75.6% |
+| A lot | 54.1% | 57.5% | **65.6%** | **69.2%** | 85.0% |
+
+*Rerun Dec 4 with the sensor context added (people nearby, others talking, noisy); results changed by under 1 point.*
 
 **What it means.**
-- If people respond differently to strategies, Vera learns it. When people differ a lot, the chance a suggestion helps rises from 61% in weeks 1–2 to 70% by weeks 5–8; one rule for everyone stays around 57%.
-- If people don't differ, Vera costs a little (−1.2 points vs. one rule for everyone).
+- If people respond differently to strategies, Vera learns it. When people differ a lot, the chance a suggestion helps rises from 60% in weeks 1–2 to 69% by weeks 5–8; one rule for everyone stays around 58%.
+- If people don't differ, Vera costs a little (−1.6 points vs. one rule for everyone).
 - The open question is how much real voice-hearers differ. Clinical writing says coping strategies are very personal, but that hasn't been measured in this form.
 
 ## 3. Bugs and fixes found along the way (the "before → after")
@@ -100,7 +104,69 @@ Phone sensors alone do *worse* than a coin flip on a new person: the same patter
 - Vera's own data will be denser, because every button press is logged.
 - **Example:** the team's example "episodes double after short sleep" did *not* show up across this dataset (sleep length and voices: correlation about 0).
 
+## 5. Sound check on real recordings (Nov 29) — REAL DATA
+
+**Data.**
+- ESC-50: 2,000 clips of everyday sounds, no speech, including laughing, coughing, crying, and breathing.
+- Free Spoken Digit Dataset: 6 speakers, made into continuous speech.
+- Speech laid over everyday sounds at 10, 5, and 0 dB, plus quiet speech from across the room.
+
+**Method.** Settings were chosen on ESC-50 folds 1–2 and 3 speakers; results are from folds 3–5 and the other 3 speakers, which weren't used for tuning. Silero VAD only; the TV/music layer (AST) needs Colab.
+
+| Test clips | Correct |
+| --- | --- |
+| Speech in a quiet room | 98% |
+| Speech over everyday sounds (10 / 5 / 0 dB) | 100% / 97% / 88% |
+| Quiet speech across the room | 82% (the rest "can't tell", almost never "no one") |
+| Everyday sounds, no speech | 98% say "no one" |
+| Laughing, coughing, crying, breathing | 80% say "no one"; 2% false "someone's talking" |
+
+- **Overall:** 95% correct, with 0.3% missed speech and 0.3% false alarms.
+- **Speed:** 17 ms per clip on CPU.
+- **Before → after:** the sound check went from always saying "can't tell" (placeholder) to 95% correct.
+
+## 6. How long until personal triggers show up? (Dec 4) — SIMULATION
+
+**Setup.**
+- **Real-data parts:** each simulated user's voice-day rate comes from the 22 CrossCheck participants with voices on 10%+ of days; short nights match CrossCheck (about 16–18%).
+- **Assumed parts:** morning check-in on 70% of days, Vera pressed on 80% of bad days, and doses missed on 10% of days.
+- **The planted trigger:** short sleep makes voices R times as likely. Stress and missed doses have no effect, so any pattern about them is false.
+- **Size:** 300 users per setting.
+
+Vera's strict trigger finder, % of users where it finds the REAL trigger:
+
+| Risk after a short night | 4 weeks | 8 weeks | 12 weeks | 16 weeks |
+| --- | --- | --- | --- | --- |
+| 1.5x | 2% | 5% | 5% | 9% |
+| 2x | 4% | 11% | 18% | 23% |
+| 3x | 10% | 19% | 24% | 29% |
+
+% of users where it reports a FALSE pattern: 1–8% (highest when there's no real trigger at all).
+
+**A more sensitive test didn't help.** Comparing actual sleep hours (a rank test) instead of short vs. normal nights found real triggers no faster and reported more false ones.
+
+**What it means.**
+- Even a strong personal trigger takes months to show up, and for most people it won't show up at all. That's partly because half of CrossCheck's voice-hearers are bothered most days, which leaves little room to see a difference.
+- So Vera's clinician summary leads with what it can show from week one: what happened, which strategies helped, and medication and sleep check-ins.
+- Possible triggers come last, labeled as things to discuss.
+- **For the pitch:** don't promise that Vera "finds your triggers." Say it builds the record that makes patterns visible over time.
+
+## 7. Which strategy helps in which situation (Dec 4) — SIMULATION
+
+**Setup.** One simulated person over 16 weeks, in 52 runs. Humming truly helps at home (90%) but rarely away (10%); music truly helps in noisy places (90% vs. 30%); other strategies help equally everywhere.
+
+| Cutoff for reporting a pattern | Patterns reported | False ones | Runs where a real one was found |
+| --- | --- | --- | --- |
+| Lenient (FDR 0.1) | 19 | 4 (21%) | 13 of 52 |
+| **Vera's setting (FDR 0.02)** | 13 | 1 (8%) | 12 of 52 |
+
+**What it means.**
+- Even strong strategy-by-situation differences were found in only about 1 in 4 runs after 16 weeks. The recommender quickly favors what works, which leaves few ratings for anything else.
+- Vera requires at least 5 ratings on each side and uses the strict cutoff, so what it reports is mostly real. It still labels these "possible."
+
 ## Limits to tell judges
 - No real Vera users yet; the recommender is validated on a related real trial (HeartSteps) plus simulation.
 - Settings were tuned on HeartSteps and simulation worlds 0–2. HeartSteps numbers are therefore slightly optimistic; the simulation numbers on worlds 10–14 are not.
 - CrossCheck asks about voices only every 2–3 days, and its phone features are averaged over 3 days.
+- Sections 6 and 7 are simulations. They show what the method can and can't do under stated assumptions, not what real users will see.
+- The sound check's live-voice vs. TV layer (AST) is untested until the Colab notebook runs; the "noisy" cutoff for patterns (`NOISY_RMS = 0.05`) is a starting guess until set from the team's recordings.

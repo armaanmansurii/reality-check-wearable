@@ -51,7 +51,7 @@ The device checks **only when the user asks** (button press). It does not listen
 1. **New AI code goes in `reality_check/`, not in a notebook.** Notebooks only import and measure.
 2. **Settings live in `config.py`.** Change the "can't tell" band there, not in a notebook cell.
 3. **Don't change the response fields** (`question_text`, `crisis`, `answer`, `source`, `spoken`, `reason`, `haptic`, `seconds`, `coach`) without telling the app lead. The tests check them.
-4. **Run `pytest -q` before pushing.** (75 tests.) One test feeds the real Week 2 results back through the package and must match all 96 answers.
+4. **Run `pytest -q` before pushing.** (109 tests.) One test feeds the real Week 2 results back through the package and must match all 96 answers.
 
 ## Using it in a Colab notebook
 
@@ -145,7 +145,25 @@ The badge plays the answer buzz, then the 1-minute breathing guide. A few minute
 | `GET /api/clinician/insights` | clinician | Strategy help rates, episodes by time of day, possible patterns |
 | `GET /api/clinician/toolkit`, `PUT /api/clinician/toolkit/{id}` | clinician | Approve or remove strategies |
 
-Clinician endpoints need the header `X-Clinician-Token` (set `CLINICIAN_TOKEN` on the laptop).
+Clinician endpoints need the header `X-Clinician-Token` (set `CLINICIAN_TOKEN` on the laptop) **and** the user's consent.
+
+**The check's answer is optional and off by default** (`SHOW_CHECK_ANSWER=1` turns it on). When it's off:
+- the badge skips the answer buzz and goes straight to breathing,
+- the response has `"show_answer": false`, so the app doesn't show the answer,
+- crisis always shows.
+
+Every response also has `context`: what the sensors noticed, as yes/no values and one loudness number (`people_nearby`, `others_talking`, `tv_or_music`, `noise_rms`). It feeds the recommender and the patterns and is never a photo or audio.
+
+**Sharing (opt-in).** Nothing is shared until the user turns it on, separately for the clinician and the support person.
+
+| Endpoint | Who | Purpose |
+| --- | --- | --- |
+| `GET/PUT /api/sharing` | user | `{"clinician": bool, "support_person": bool}`, both false by default |
+| `GET /api/summary?audience=clinician\|support` | user | Preview exactly what would be shared |
+| `GET /api/clinician/summary` | clinician (token + consent) | Weekly summary: episodes, which strategies helped, check-ins, possible patterns |
+| `GET /api/support/summary` | support person (`SUPPORT_TOKEN` + consent) | Short version: how often Vera was used, how often strategies helped, doses confirmed |
+
+**Demo profile (for the video):** `python scripts/make_demo_profile.py ~/.vera-demo`, then run the server with `VERA_DATA_DIR=~/.vera-demo`. It holds 16 weeks of made-up history, and every summary starts with "DEMO DATA (simulated, not a real person)".
 
 **Safety rules in the code:**
 - Only approved strategies can be suggested.

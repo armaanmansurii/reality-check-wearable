@@ -17,8 +17,9 @@ from reality_check.detector import share_inside, summarize
 from reality_check.fakes import FakeDetector, FakeSound, FakeTranscriber, FakeVision
 
 FIXTURES = Path(__file__).parent / "fixtures"
-RESPONSE_KEYS = {"question_text", "crisis", "answer", "source", "spoken", "reason", "haptic", "seconds", "coach"}
-CHECK_KEYS = RESPONSE_KEYS - {"coach"}   # what RealityChecker.check() returns; the server adds "coach"
+RESPONSE_KEYS = {"question_text", "crisis", "answer", "source", "spoken", "reason", "haptic", "seconds", "context",
+                 "coach", "show_answer"}
+CHECK_KEYS = RESPONSE_KEYS - {"coach", "show_answer"}   # RealityChecker.check(); the server adds the other two
 ANSWERS = {"yes", "no", "cant_tell", "tv_or_music", "unavailable", None}
 
 

@@ -90,28 +90,51 @@ class RealityChecker:
         near = summary["tallest_real_person"] >= self.settings.near_height
         return ("near" if near else "far"), summary
 
+    def sense(self, frame, room_audio, camera_summary=None, sound_result=None):
+        """What the sensors noticed, as a few yes/no values and one loudness number. This is the context
+        Vera logs with each episode and learns from; it never contains the photo or the audio.
+        A value is None when that sensor wasn't available or couldn't tell."""
+        ctx = {"people_nearby": None, "people_far": None, "people_on_screen": None,
+               "others_talking": None, "tv_or_music": None, "noise_rms": None}
+        cam = None
+        if camera_summary is not None:
+            real, tall = camera_summary["real_people"], camera_summary["tallest_real_person"]
+            cam = "near" if real and tall >= self.settings.near_height else ("far" if real else
+                  ("screen" if camera_summary["people_on_screens"] else "none"))
+        elif frame is not None:
+            cam = self.camera_quick(frame)[0]
+        if cam is not None:
+            ctx["people_nearby"] = cam == "near"
+            ctx["people_far"] = cam == "far"
+            ctx["people_on_screen"] = cam in ("screen", "maybe_screen")
+        snd = sound_result if sound_result is not None else (self.sound.check(room_audio) if room_audio else None)
+        if snd is not None:
+            ctx["others_talking"] = None if snd["answer"] in ("cant_tell", "unavailable") else snd["answer"] == "yes"
+            ctx["tv_or_music"] = snd["answer"] == "tv_or_music"
+            ctx["noise_rms"] = snd.get("rms")
+        return cam, (snd or {}).get("answer"), ctx
+
     def check_quick(self, frame, room_audio):
         """Combines the camera (real people, not people on screens) and the sound check.
-        Returns (answer, spoken_key, reason)."""
-        cam = self.camera_quick(frame)[0] if frame is not None else None
-        snd = self.sound.check(room_audio)["answer"] if room_audio else None
+        Returns (answer, spoken_key, reason, context)."""
+        cam, snd, ctx = self.sense(frame, room_audio)
         if cam is None and snd is None:
-            return "unavailable", "unavailable", "no photo and no sound"
+            return "unavailable", "unavailable", "no photo and no sound", ctx
         if cam == "near":
-            return "yes", "yes_person", "camera found a real person close by"
+            return "yes", "yes_person", "camera found a real person close by", ctx
         if snd == "yes":
-            return "yes", "yes_talking", "sound check heard someone talking"
+            return "yes", "yes_talking", "sound check heard someone talking", ctx
         if cam == "far":
-            return "yes", "yes_person_far", "camera found a real person farther away"
+            return "yes", "yes_person_far", "camera found a real person farther away", ctx
         if cam == "maybe_screen":
-            return "cant_tell", "cant_tell_screen", "a person and a screen; unsure which"
+            return "cant_tell", "cant_tell_screen", "a person and a screen; unsure which", ctx
         if cam == "screen" or snd == "tv_or_music":
-            return "tv_or_music", "tv_or_music", f"camera={cam}, sound={snd}"
+            return "tv_or_music", "tv_or_music", f"camera={cam}, sound={snd}", ctx
         if cam == "none" and snd == "no":
-            return "no", "no", "no person seen, no talking heard"
+            return "no", "no", "no person seen, no talking heard", ctx
         if cam == "none":
-            return "cant_tell", "cant_tell_sound", f"no person seen; sound={snd}"
-        return "cant_tell", "cant_tell", f"camera={cam}, sound={snd}"
+            return "cant_tell", "cant_tell_sound", f"no person seen; sound={snd}", ctx
+        return "cant_tell", "cant_tell", f"camera={cam}, sound={snd}", ctx
 
     # ---- the full check the app calls ----
     def check(self, frame, question_text=None, question_audio=None, room_audio=None):
@@ -125,7 +148,8 @@ class RealityChecker:
         """
         start = time.perf_counter()
 
-        def done(**fields):
+        def done(context=None, **fields):
+            fields["context"] = context or self.sense(None, None)[2]
             name = haptics.pattern_for(fields["answer"], fields["crisis"])
             fields["haptic"] = {"pattern": name, "ms": list(haptics.PATTERNS[name])}
             fields["seconds"] = round(time.perf_counter() - start, 2)
@@ -136,9 +160,9 @@ class RealityChecker:
             if not text and question_audio:
                 text = self.transcriber.transcribe(question_audio)
             if not text:   # one press, no question: the quick check
-                answer, key, reason = self.check_quick(frame, room_audio)
+                answer, key, reason, ctx = self.check_quick(frame, room_audio)
                 return done(question_text="", crisis=False, answer=answer, source="quick",
-                            spoken=wording.QUICK[key], reason=reason)
+                            spoken=wording.QUICK[key], reason=reason, context=ctx)
 
             if is_crisis(text):
                 return done(question_text=text, crisis=True, answer=None, source=None,
@@ -146,13 +170,15 @@ class RealityChecker:
 
             if logic.route(text) == "sound":
                 result = self.sound.check(room_audio)
+                ctx = self.sense(frame, None, sound_result=result)[2]
                 return done(question_text=text, crisis=False, answer=result["answer"], source="sound",
-                            spoken=wording.spoken(result["answer"], "sound"), reason=result["reason"])
+                            spoken=wording.spoken(result["answer"], "sound"), reason=result["reason"], context=ctx)
 
             image = load_image(frame, self.settings.max_image_side)
             cam = self.check_camera(image, text)
+            ctx = self.sense(None, room_audio, camera_summary=cam["summary"])[2]
             return done(question_text=text, crisis=False, answer=cam["answer"], source="camera",
-                        spoken=wording.spoken(cam["answer"], "camera"), reason=cam["reason"])
+                        spoken=wording.spoken(cam["answer"], "camera"), reason=cam["reason"], context=ctx)
         except Exception as e:  # never crash the app; say "I can't check right now"
             return done(question_text=question_text or "", crisis=False, answer="unavailable", source=None,
                         spoken=wording.CAMERA["unavailable"], reason=f"error: {type(e).__name__}")

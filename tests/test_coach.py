@@ -97,10 +97,12 @@ def test_simulation_vera_beats_random_when_people_differ():
 
 def test_toolkit_respects_approval_and_needs():
     tk = Toolkit()
-    night_alone = tk.allowed(situation(2, earbuds=False, no_one_detected=True))
+    night_alone = tk.allowed(situation(2, earbuds=False, no_one_detected=True, check_shown=True))
     assert "reach_out" not in night_alone and "postpone" not in night_alone and "music" not in night_alone
     assert "check_reminder" in night_alone
-    assert "check_reminder" not in tk.allowed(situation(14, no_one_detected=False))
+    assert "check_reminder" not in tk.allowed(situation(14, no_one_detected=False, check_shown=True))
+    # with the check answer hidden (the default), Vera never mentions what the check found
+    assert "check_reminder" not in tk.allowed(situation(2, no_one_detected=True, check_shown=False))
     tk.set_approved("hum", False)
     assert "hum" not in tk.allowed(situation(14, earbuds=True))
 
@@ -111,7 +113,12 @@ def test_toolkit_texting_waits_for_user():
 
 def test_context_features():
     assert len(features(9)) == len(FEATURES)
-    assert features(23, at_home=True, sleep_hours=5, no_one_detected=True) == [1, 0, 0, 1, 1, 1, 1]
+    assert features(23, at_home=True, sleep_hours=5, people_nearby=True, others_talking=False, noisy=True) == \
+        [1, 0, 0, 1, 1, 1, 1, 0, 1]
+    from reality_check.coach.context import features_from_context, no_one_detected
+    ctx = {"people_nearby": False, "others_talking": False, "noise_rms": 0.2}
+    assert features_from_context(13, ctx)[-3:] == [0, 0, 1] and no_one_detected(ctx)
+    assert not no_one_detected({"people_nearby": False, "others_talking": None})   # unknown is not "no one"
     assert time_bucket(8) == "morning" and time_bucket(13) == "afternoon" and time_bucket(20) == "evening"
 
 
@@ -148,7 +155,8 @@ def test_finds_nothing_in_random_data_usually():
 
 def test_coach_press_rate_learn_and_log(tmp_path):
     c = Coach(tmp_path, seed=0)
-    step = c.start("no", at_home=True, now=datetime(2026, 12, 1, 21, 0))
+    step = c.start("no", at_home=True, now=datetime(2026, 12, 1, 21, 0),
+                   context={"people_nearby": False, "others_talking": False, "noise_rms": 0.0123456, "junk": "x"})
     assert step["strategy"]["id"] in c.toolkit.ids
     assert step["breathing"]["cycles"] == haptics.BREATHING["cycles"]
     before = c.model.counts[step["strategy"]["id"]]
@@ -159,6 +167,7 @@ def test_coach_press_rate_learn_and_log(tmp_path):
     assert again.model.counts == c.model.counts
     ep = again.store.episodes()[0]
     assert ep["rating"] == "helped" and ep["check_answer"] == "no" and "propensity" in ep
+    assert ep["sensed"]["noise_rms"] == 0.012 and "junk" not in ep["sensed"]       # only numbers we chose
     with pytest.raises(ValueError):
         c.rate(step["episode_id"], "great")
 
@@ -170,6 +179,7 @@ def test_coach_never_suggests_unapproved(tmp_path):
             c.set_approved(s, False)
     assert all(c.start("cant_tell")["strategy"]["id"] == "grounding" for _ in range(10))
     assert Coach(tmp_path).toolkit.strategies["hum"].approved is False     # clinician choices are saved
+    assert Toolkit().strategies["hum"].approved is True                     # ...without changing the defaults
 
 
 def test_insights_and_delete(tmp_path):
@@ -252,10 +262,14 @@ def test_press_check_rate_flow(client):
     assert client.post("/api/rate", json={"episode_id": r["coach"]["episode_id"], "rating": "x"}).status_code == 400
 
 
-def test_clinician_endpoints_need_token(client):
+def test_clinician_endpoints_need_token_and_consent(client):
     assert client.get("/api/clinician/insights").status_code == 403
     h = {"X-Clinician-Token": "clin"}
+    assert client.get("/api/clinician/insights", headers=h).status_code == 403      # user hasn't shared
+    assert client.get("/api/clinician/summary", headers=h).status_code == 403
+    assert client.put("/api/sharing", json={"clinician": True}).json() == {"clinician": True, "support_person": False}
     assert client.get("/api/clinician/insights", headers=h).status_code == 200
+    assert client.get("/api/clinician/summary", headers=h).status_code == 200
     assert client.put("/api/clinician/toolkit/hum", json={"approved": False}, headers=h).json()["approved"] is False
     tk = client.get("/api/clinician/toolkit", headers=h).json()["strategies"]
     assert next(s for s in tk if s["id"] == "hum")["approved"] is False
@@ -267,7 +281,10 @@ def test_day_meds_and_delete(client):
     assert "due" in client.get("/api/meds").json()
     assert client.post("/api/meds/taken", json={"dose": "08:00"}).json()["doses"] == ["08:00"]
     client.post("/api/check", data={})
+    client.put("/api/sharing", json={"clinician": True})
     assert client.delete("/api/my-data").json()["ok"] is True
+    assert client.get("/api/sharing").json() == {"clinician": False, "support_person": False}   # sharing reset too
+    client.put("/api/sharing", json={"clinician": True})
     assert client.get("/api/clinician/insights", headers={"X-Clinician-Token": "clin"}).json()["episodes"] == 0
 
 
@@ -339,3 +356,111 @@ def test_audioset_groups():
     assert category(["Music", "Guitar"]) == "Music, no speech"
     assert category(["Dog", "Bark"]) == "No speech, music, or TV"
     assert category(["Laughter"]) is None
+
+
+def test_old_model_with_other_features_restarts(tmp_path):
+    import json as _json
+    c = Coach(tmp_path, seed=0)
+    c._save()
+    d = _json.loads((tmp_path / "model.json").read_text())
+    d["dim"] = 7
+    (tmp_path / "model.json").write_text(_json.dumps(d))
+    assert Coach(tmp_path).model.dim == len(FEATURES)
+
+
+def test_check_answer_hidden_by_default(client):
+    r = client.post("/api/check", files={"frame": ("f.jpg", _jpeg(), "image/jpeg")}).json()
+    assert r["show_answer"] is False and r["coach"] is not None
+    assert set(r["context"]) >= {"people_nearby", "others_talking", "noise_rms"}
+    crisis = client.post("/api/check", data={"question_text": "I want to hurt myself"}).json()
+    assert crisis["show_answer"] is True and crisis["coach"] is None
+
+
+def test_hidden_answer_means_no_answer_buzz(monkeypatch, tmp_path):
+    pytest.importorskip("fastapi")
+    monkeypatch.setenv("USE_FAKE_MODELS", "1")
+    monkeypatch.setenv("VERA_DATA_DIR", str(tmp_path / "vera"))
+    monkeypatch.delenv("SHOW_CHECK_ANSWER", raising=False)
+    import importlib
+    import threading
+    import server
+    importlib.reload(server)
+    calls = []
+    done = threading.Event()
+
+    class B:
+        def capture(self):
+            from reality_check.badge import BadgeUnavailable
+            raise BadgeUnavailable("no badge photo in this test")
+
+        def buzz(self, ms):
+            calls.append(("buzz", ms))
+
+        def breathe(self, i, e, c):
+            calls.append(("breathe", c))
+            done.set()
+
+    monkeypatch.setattr(server, "badge", B())
+    from fastapi.testclient import TestClient
+    TestClient(server.app).post("/api/check", files={"frame": ("f.jpg", _jpeg(), "image/jpeg")})
+    assert done.wait(2) and calls == [("breathe", 6)]
+
+
+
+# ---------- weekly summary ----------
+
+def _episode(day, strategy, rating, home, noise, tod="evening"):
+    return {"id": f"{day}-{strategy}-{home}", "date": f"2026-12-{day:02d}", "time_of_day": tod, "strategy": strategy,
+            "rating": rating, "at_home": home, "sensed": {"noise_rms": noise, "people_nearby": False}}
+
+
+def test_strategy_by_situation_pattern():
+    from reality_check.coach.summary import strategy_by_situation
+    eps = ([_episode(d, "hum", "helped", True, 0.01) for d in range(1, 7)]
+           + [_episode(d, "hum", "no", False, 0.2) for d in range(7, 13)])
+    msgs = [p["message"] for p in strategy_by_situation(eps)]
+    assert any("Hum helped more at home (100% vs 0% away from home; 12 ratings)" in m for m in msgs)
+    assert strategy_by_situation(eps[:6] + eps[-3:]) == []        # too few ratings on one side: nothing claimed
+    mixed = ([_episode(d, "hum", "helped" if d % 2 else "no", True, 0.01) for d in range(1, 7)]
+             + [_episode(d, "hum", "helped" if d % 3 == 0 else "no", False, 0.2) for d in range(7, 13)])
+    assert strategy_by_situation(mixed) == []                     # 50% vs 33% on 12 ratings could be chance
+
+
+def test_summary_counts_only_and_support_is_short(tmp_path):
+    from datetime import date
+    c = Coach(tmp_path, seed=0)
+    for d in range(1, 9):
+        c.log_day(f"2026-12-{d:02d}", sleep_hours=7, meds_taken=d != 3)
+        step = c.start("cant_tell", now=datetime(2026, 12, d, 20, 0), context={"noise_rms": 0.01, "people_nearby": False})
+        c.rate(step["episode_id"], "helped")
+    full = c.summary("clinician", today=date(2026, 12, 8))
+    assert full["episodes"] == 7 and full["episodes_previous_period"] == 1
+    assert full["days_all_doses_confirmed"] == "6 of 7" and full["strategy_help_rate"] == 1.0
+    assert "pattern_note" in full and full["demo_data"] is False
+    assert "2026-12-05T20" not in str(full)                          # no per-episode times
+    short = c.summary("support", today=date(2026, 12, 8))
+    assert "strategies_all_time" not in short and "possible_patterns" not in short
+    assert "used 7 times" in short["text"]
+
+
+def test_support_endpoint_needs_its_own_consent(client, monkeypatch):
+    import server
+    monkeypatch.setattr(server, "SUPPORT_TOKEN", "sup")
+    h = {"X-Support-Token": "sup"}
+    client.put("/api/sharing", json={"clinician": True})
+    assert client.get("/api/support/summary", headers=h).status_code == 403      # only the clinician was chosen
+    client.put("/api/sharing", json={"support_person": True})
+    assert client.get("/api/support/summary", headers=h).status_code == 200
+    assert client.get("/api/support/summary", headers={"X-Support-Token": "x"}).status_code == 403
+    assert client.get("/api/summary?audience=support").status_code == 200          # the user's own preview
+
+
+def test_demo_profile_is_labeled_and_fills_the_clinician_view(tmp_path):
+    import sys
+    sys.path.insert(0, "scripts")
+    from make_demo_profile import make
+    c = make(tmp_path / "demo")
+    s = c.summary("clinician")
+    assert s["demo_data"] is True and s["text"].startswith("DEMO DATA (simulated, not a real person)")
+    assert s["possible_patterns"] and s["strategy_by_situation"] and s["strategies_all_time"]
+    assert c.sharing() == {"clinician": False, "support_person": False}        # still off until turned on

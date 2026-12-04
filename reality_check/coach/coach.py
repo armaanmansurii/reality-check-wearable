@@ -19,8 +19,9 @@ import numpy as np
 
 from .. import haptics
 from .bandit import EXPLORE, PERSONAL_VAR, VARIETY, LinearThompson
-from .context import FEATURES, features, situation, time_bucket
+from .context import FEATURES, features_from_context, no_one_detected, situation, time_bucket
 from .insights import find_triggers
+from . import summary as summary_mod
 from .store import Store
 from .toolkit import Toolkit
 
@@ -39,6 +40,14 @@ def neutral_population(arms, dim=len(FEATURES)):
     return pop
 
 
+def _sensed(context):
+    """Only yes/no values and a rounded loudness number are kept, never media."""
+    c = context or {}
+    keep = {k: c.get(k) for k in ("people_nearby", "people_far", "people_on_screen", "others_talking", "tv_or_music")}
+    keep["noise_rms"] = None if c.get("noise_rms") is None else round(float(c["noise_rms"]), 3)
+    return keep
+
+
 class Coach:
     def __init__(self, folder, population=None, seed=None):
         """population: a LinearThompson trained on a pilot group, or None to start neutral."""
@@ -46,6 +55,8 @@ class Coach:
         saved_toolkit = self.store.load_json("toolkit.json")
         self.toolkit = Toolkit.load(self.store.folder / "toolkit.json") if saved_toolkit else Toolkit()
         saved = self.store.load_json("model.json")
+        if saved and saved.get("dim") != len(FEATURES):
+            saved = None      # the feature list changed since this model was saved: start learning again
         if saved:
             self.model = LinearThompson.from_dict(saved, seed=seed)
         elif population is not None:
@@ -58,20 +69,24 @@ class Coach:
         self.store.save_json("model.json", self.model.to_dict())
 
     # ---- one press ----
-    def start(self, check_answer, at_home=False, earbuds=False, sleep_hours=None, now=None):
+    def start(self, check_answer, at_home=False, earbuds=False, sleep_hours=None, now=None, context=None,
+              check_shown=False):
+        """context: what the sensors noticed (RealityChecker.sense): people nearby, others talking, loudness.
+        check_shown: whether the user sees the check's answer (off by default)."""
         now = now or datetime.now()
         if sleep_hours is None:
             sleep_hours = self.store.days().get(now.date().isoformat(), {}).get("sleep_hours")
-        no_one = check_answer == "no"
-        x = features(now.hour, at_home=at_home, sleep_hours=sleep_hours, no_one_detected=no_one)
-        allowed = self.toolkit.allowed(situation(now.hour, earbuds=earbuds, no_one_detected=no_one))
+        x = features_from_context(now.hour, context, at_home=at_home, sleep_hours=sleep_hours)
+        allowed = self.toolkit.allowed(situation(now.hour, earbuds=earbuds, no_one_detected=no_one_detected(context),
+                                                 check_shown=check_shown))
         strategy, propensity = None, None
         if allowed:
             propensity = self.model.propensity(x, allowed, draws=100)
             strategy = self.model.choose(x, allowed)
         episode = {"id": uuid.uuid4().hex[:12], "time": now.isoformat(timespec="minutes"),
                    "date": now.date().isoformat(), "time_of_day": time_bucket(now.hour),
-                   "x": x, "check_answer": check_answer, "strategy": strategy,
+                   "x": x, "check_answer": check_answer, "sensed": _sensed(context), "at_home": bool(at_home),
+                   "strategy": strategy,
                    "propensity": propensity.get(strategy) if propensity else None, "rating": None}
         self.store.add_episode(episode)
         s = self.toolkit.strategies.get(strategy)
@@ -124,6 +139,29 @@ class Coach:
                 "possible_patterns": [r["message"] for r in find_triggers(days, confirm=True)],
                 "note": "Patterns are only shown when they repeat in both halves of the logged days. "
                         "They are things to discuss, not causes."}
+
+    # ---- sharing (opt-in, user-controlled) ----
+    def sharing(self):
+        """Who the user has chosen to share the weekly summary with. Both off until the user turns them on."""
+        return {"clinician": False, "support_person": False, **(self.store.load_json("sharing.json") or {})}
+
+    def set_sharing(self, clinician=None, support_person=None):
+        cur = self.sharing()
+        if clinician is not None:
+            cur["clinician"] = bool(clinician)
+        if support_person is not None:
+            cur["support_person"] = bool(support_person)
+        self.store.save_json("sharing.json", cur)
+        return cur
+
+    def summary(self, audience="clinician", period_days=7, today=None):
+        """Exactly what would be shared. The user can preview it whether or not sharing is on."""
+        titles = {sid: st.title for sid, st in self.toolkit.strategies.items()}
+        out = summary_mod.build(self.store.episodes(), self.store.days(), titles, period_days, today, audience)
+        out["demo_data"] = bool(self.store.load_json("demo.json"))
+        if out["demo_data"]:
+            out["text"] = "DEMO DATA (simulated, not a real person)\n" + out["text"]
+        return out
 
     # ---- clinician controls ----
     def set_approved(self, strategy_id, approved):

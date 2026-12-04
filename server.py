@@ -71,6 +71,9 @@ badge = build_badge()
 coach = Coach(DATA_DIR)
 meds = MedSchedule([t for t in os.environ.get("MED_TIMES", "08:00,20:00").split(",") if t])
 CLINICIAN_TOKEN = os.environ.get("CLINICIAN_TOKEN", "")
+# The "is anyone here?" answer is optional and OFF by default: Vera leads with Calm and Cope.
+# When off, the badge skips the answer buzz and the app doesn't show the answer (crisis always shows).
+SHOW_CHECK_ANSWER = os.environ.get("SHOW_CHECK_ANSWER", "0") == "1"
 PAGE = Path(__file__).parent / "app" / "index.html"
 
 
@@ -93,14 +96,15 @@ def buzz_badge(ms):
 
 
 def answer_then_breathe(answer_ms, breathing):
-    """Badge: play the answer, pause, then start the breathing guide. Runs in the background."""
+    """Badge: play the answer (if any), pause, then start the breathing guide. Runs in the background."""
     b = badge      # keep this badge even if the setting changes while the thread runs
     if b is None:
         return
 
     def run():
-        b.buzz(answer_ms)
-        time.sleep(sum(answer_ms) / 1000 + 1.0)
+        if answer_ms:
+            b.buzz(answer_ms)
+            time.sleep(sum(answer_ms) / 1000 + 1.0)
         if breathing:
             b.breathe(breathing["inhale_ms"], breathing["exhale_ms"], breathing["cycles"])
     threading.Thread(target=run, daemon=True).start()
@@ -159,8 +163,11 @@ async def check(
     result = checker.check(frame_bytes, question_text=question_text,
                            question_audio=question_bytes, room_audio=room_bytes)
     # Calm + Cope: never during a crisis (the phone shows the 988 screen instead)
-    result["coach"] = None if result["crisis"] else coach.start(result["answer"], at_home=at_home, earbuds=earbuds)
-    answer_then_breathe(result["haptic"]["ms"], result["coach"] and result["coach"]["breathing"])
+    result["show_answer"] = result["crisis"] or SHOW_CHECK_ANSWER
+    result["coach"] = None if result["crisis"] else coach.start(
+        result["answer"], at_home=at_home, earbuds=earbuds, context=result["context"], check_shown=SHOW_CHECK_ANSWER)
+    answer_then_breathe(result["haptic"]["ms"] if result["show_answer"] else None,
+                        result["coach"] and result["coach"]["breathing"])
     return result
 
 
@@ -243,10 +250,53 @@ def voice_forget():
     return {"ok": True}
 
 
+# ---- sharing: off until the user turns it on; the user can always preview what would be shared ----
+SUPPORT_TOKEN = os.environ.get("SUPPORT_TOKEN", "")
+
+
+@app.get("/api/sharing")
+def get_sharing():
+    return coach.sharing()
+
+
+@app.put("/api/sharing")
+def put_sharing(clinician: bool = Body(None), support_person: bool = Body(None)):
+    return coach.set_sharing(clinician=clinician, support_person=support_person)
+
+
+@app.get("/api/summary")
+def preview_summary(audience: str = "clinician"):
+    """The user's preview: exactly what the clinician or support person would see."""
+    if audience not in ("clinician", "support"):
+        raise HTTPException(status_code=400, detail="audience is clinician or support")
+    return coach.summary(audience)
+
+
+def require_shared(who):
+    if not coach.sharing()[who]:
+        raise HTTPException(status_code=403, detail="the user hasn't chosen to share this")
+
+
+@app.get("/api/support/summary")
+def support_summary(x_support_token: str = Header(None)):
+    if not SUPPORT_TOKEN or x_support_token != SUPPORT_TOKEN:
+        raise HTTPException(status_code=403, detail="support token required")
+    require_shared("support_person")
+    return coach.summary("support")
+
+
 # ---- clinician ----
+@app.get("/api/clinician/summary")
+def clinician_summary(x_clinician_token: str = Header(None)):
+    require_clinician(x_clinician_token)
+    require_shared("clinician")
+    return coach.summary("clinician")
+
+
 @app.get("/api/clinician/insights")
 def insights(x_clinician_token: str = Header(None)):
     require_clinician(x_clinician_token)
+    require_shared("clinician")
     return coach.insights()
 
 

@@ -134,6 +134,7 @@ def server_module(monkeypatch, tmp_path):
     pytest.importorskip("fastapi")
     monkeypatch.setenv("USE_FAKE_MODELS", "1")
     monkeypatch.setenv("VERA_DATA_DIR", str(tmp_path / "vera"))
+    monkeypatch.setenv("SHOW_CHECK_ANSWER", "1")      # these tests check the answer buzz
     import importlib
     import server
     importlib.reload(server)
