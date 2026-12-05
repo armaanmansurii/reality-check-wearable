@@ -9,10 +9,13 @@ Wiring the vibration motor module (one with a built-in driver: pins VCC, GND, IN
 Change the pin with HAPTIC_PIN if you wire it elsewhere.
 
 Setup on the Pi (Raspberry Pi OS Lite, 64-bit):
-    sudo apt install -y python3-picamera2 python3-flask python3-numpy portaudio19-dev
+    sudo apt install -y python3-picamera2 python3-flask python3-numpy python3-gpiozero python3-lgpio portaudio19-dev
     pip install sounddevice --break-system-packages
 Run:
     BADGE_TOKEN=pick-a-long-secret python3 badge_server.py
+Microphone: it uses the first input whose name contains MIC_NAME (default "USB"); set MIC_NAME to part of
+the name `python3 -m sounddevice` prints if yours differs. It records at the mic's own rate (often
+44.1 or 48 kHz) and converts to 16 kHz in memory.
 The laptop server must use the same BADGE_TOKEN, so nobody else on the Wi-Fi can ask the badge for a photo.
 """
 import io
@@ -26,6 +29,7 @@ SAMPLE_RATE = 16000
 SECONDS = 10
 PORT = int(os.environ.get("BADGE_PORT", "8001"))
 TOKEN = os.environ.get("BADGE_TOKEN", "")
+MIC_NAME = os.environ.get("MIC_NAME", "USB")
 HAPTIC_PIN = int(os.environ.get("HAPTIC_PIN", "18"))
 MAX_PATTERN_MS = 2000   # matches reality_check/haptics.py
 
@@ -94,8 +98,13 @@ class RollingAudio:
         self.filled = 0
         self.lock = threading.Lock()
 
-    def add(self, samples):
+    def add(self, samples, from_rate=None):
+        """Adds int16 samples. If they were recorded at another rate, they're converted to this buffer's rate."""
         samples = np.asarray(samples, dtype=np.int16).ravel()
+        if from_rate and from_rate != self.sample_rate and len(samples):
+            n = max(1, int(round(len(samples) * self.sample_rate / from_rate)))
+            samples = np.interp(np.linspace(0, len(samples) - 1, n), np.arange(len(samples)),
+                                samples.astype(np.float32)).astype(np.int16)
         with self.lock:
             n = len(samples)
             if n >= len(self.buf):
@@ -176,6 +185,15 @@ def create_app(camera_jpeg, audio, motor=None):
     return app
 
 
+def find_mic(devices, name=MIC_NAME):
+    """Index of the first input device whose name contains `name` (any input if none match), or None."""
+    inputs = [(i, d) for i, d in enumerate(devices) if d.get("max_input_channels", 0) > 0]
+    for i, d in inputs:
+        if name.lower() in d["name"].lower():
+            return i
+    return inputs[0][0] if inputs else None
+
+
 def main():
     import sounddevice as sd
     from picamera2 import Picamera2
@@ -190,8 +208,13 @@ def main():
         return buf.getvalue()
 
     audio = RollingAudio()
-    stream = sd.InputStream(samplerate=SAMPLE_RATE, channels=1, dtype="int16",
-                            callback=lambda indata, frames, t, status: audio.add(indata[:, 0]))
+    mic = find_mic(sd.query_devices())
+    if mic is None:
+        raise SystemExit("No microphone found. Plug in the USB mic (through the OTG adapter) and check `arecord -l`.")
+    mic_rate = int(sd.query_devices(mic)["default_samplerate"])
+    print(f"Microphone: {sd.query_devices(mic)['name']} at {mic_rate} Hz -> 16000 Hz")
+    stream = sd.InputStream(device=mic, samplerate=mic_rate, channels=1, dtype="int16",
+                            callback=lambda indata, frames, t, status: audio.add(indata[:, 0], from_rate=mic_rate))
     stream.start()
 
     from gpiozero import DigitalOutputDevice

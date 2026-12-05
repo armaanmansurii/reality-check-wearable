@@ -289,3 +289,20 @@ def test_no_breathing_or_coping_during_crisis(server_module, monkeypatch):
     assert fake.buzz_event.wait(2)
     threading.Event().wait(0.1)
     assert fake.breathed == []
+
+
+def test_rolling_audio_converts_mic_rate_to_16k():
+    a = badge_server.RollingAudio(sample_rate=16000, seconds=10)
+    t = np.arange(48000) / 48000
+    a.add((np.sin(2 * np.pi * 440 * t) * 10000).astype(np.int16), from_rate=48000)   # 1 s at 48 kHz
+    assert a.filled == 16000 and wav_seconds(a.wav_bytes()) == 1
+
+
+def test_find_mic_prefers_the_usb_mic():
+    devices = [{"name": "bcm2835 HDMI", "max_input_channels": 0},
+               {"name": "seeed-voicecard", "max_input_channels": 2},
+               {"name": "USB PnP Sound Device: Audio (hw:2,0)", "max_input_channels": 1}]
+    assert badge_server.find_mic(devices) == 2
+    assert badge_server.find_mic(devices, name="seeed") == 1
+    assert badge_server.find_mic(devices[:1]) is None
+    assert badge_server.find_mic(devices[:2], name="nothing-matches") == 1
