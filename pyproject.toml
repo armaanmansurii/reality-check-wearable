@@ -10,10 +10,14 @@ requires-python = ">=3.9"
 dependencies = ["pillow", "pillow-heif", "numpy"]
 
 [project.optional-dependencies]
-models = ["torch", "transformers", "accelerate", "ultralytics", "openai-whisper"]
+models = ["torch", "transformers", "accelerate", "ultralytics", "openai-whisper", "onnxruntime"]
+voice = ["speechbrain"]
 server = ["fastapi", "uvicorn", "python-multipart"]
 dev = ["pytest", "httpx", "fastapi", "python-multipart", "flask", "numpy"]
 research = ["pandas", "scikit-learn", "matplotlib"]
 
 [tool.setuptools]
 packages = ["reality_check", "reality_check.coach"]
+
+[tool.setuptools.package-data]
+reality_check = ["models/*.onnx", "models/*.json", "models/SILERO_VAD_LICENSE"]
