@@ -143,7 +143,7 @@ class RealityChecker:
         question_text: typed question (skips speech-to-text), or None
         question_audio: bytes of the spoken question, used when question_text is None.
                         With no question at all, runs the quick check (anyone here or talking?).
-        room_audio: WAV bytes of the 10 seconds before the button press
+        room_audio: WAV bytes of the 15 seconds before the button press
         Returns the API response dict described in the App Build Guide.
         """
         start = time.perf_counter()

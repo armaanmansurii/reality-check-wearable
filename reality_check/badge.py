@@ -1,4 +1,4 @@
-"""Laptop side: asks the Raspberry Pi badge for one frame and its last 10 seconds of sound.
+"""Laptop side: asks the Raspberry Pi badge for one frame and its last 15 seconds of sound.
 
 The badge runs badge/badge_server.py. Set BADGE_URL (for example http://raspberrypi.local:8001)
 and the same BADGE_TOKEN on the laptop and the badge.

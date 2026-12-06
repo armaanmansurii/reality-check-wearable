@@ -84,11 +84,11 @@ Open the tunnel's `https://` link on the phone. On a Mac, the models run on the 
 
 | Part | Job |
 | --- | --- |
-| **Badge** (Raspberry Pi Zero 2 W) | Eyes, ears, and vibration: camera + last 10 s of room sound (kept in memory, sent only when the laptop asks) + a vibration motor the user feels |
+| **Badge** (Raspberry Pi Zero 2 W) | Eyes, ears, and vibration: camera + last 15 s of room sound (kept in memory, sent only when the laptop asks) + a vibration motor the user feels |
 | **Phone** (web page in `app/`) | The button, the answer on screen, optional voice through earbuds (off by default), the "Learn the buzzes" screen, and the crisis screen (call or text 988, call support person) |
 | **Laptop** (`server.py`) | Runs all the AI |
 
-When the phone's button is pressed, the badge ticks and the phone sends the spoken question to the laptop. The laptop asks the badge for one photo and its 10 seconds of sound, runs the checks, sends the vibration pattern to the badge, and sends the answer back to the phone. **If the badge can't be reached, the laptop uses the photo and sound the phone sent instead**, so the demo never depends on the badge.
+When the phone's button is pressed, the badge ticks and the phone sends the spoken question to the laptop. The laptop asks the badge for one photo and its 15 seconds of sound, runs the checks, sends the vibration pattern to the badge, and sends the answer back to the phone. **If the badge can't be reached, the laptop uses the photo and sound the phone sent instead**, so the demo never depends on the badge.
 
 On the badge (Raspberry Pi OS Lite, 64-bit):
 
