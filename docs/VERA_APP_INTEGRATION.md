@@ -24,8 +24,8 @@ Tested on Dec 5: his backend (unchanged, all 72 tests passing), in real-ML mode,
                                         after results ── /coping/suggest ─▶              ── /v1/suggest_coping ─────▶ LinearThompson (model sent in, sent back)
                                         "did it help?" ── /checkins ──────▶              ── /v1/rate_coping ────────▶ same, one update
                                         read aloud 12 s ── /voice/enroll ─▶              ── /v1/enroll_voice ───────▶ ECAPA → 192 numbers
-                                        quick log ── /journal/transcribe ─▶              ── /v1/transcribe_reflection ▶ Whisper
-                                        text ─────── /journal/extract ────▶              ── /v1/extract_journal ────▶ keyword rules (his vocabulary)
+                                        quick log ── /journal/transcribe ─▶              ── /v1/transcribe_reflection ▶ Whisper (only if the phone hasn't downloaded its own Whisper)
+                                        reflection text: fields worked out on the phone (copy of extract_journal), saved end-to-end encrypted
                          dashboard ─── /clinician/.../insights ──────────▶              ── /v1/get_insights ───────▶ strict pattern finder + theme shifts + what helped
                          dashboard ─── /clinician/.../toolkit ───────────▶ (his DB: which strategies the clinician approved)
 ```
@@ -57,14 +57,14 @@ ML_TIMEOUT_SECONDS=30           # models load in the background at startup; wait
 Restart his backend. Nothing else changes. To go back to mocks for a demo, set `USE_MOCK_ML=true`.
 
 ### Badge (Raspberry Pi Zero 2 W)
-Parts, wiring and SD card setup are in **[HARDWARE.md](HARDWARE.md)**. Short version: wire the button to pin 11/9 and the motor to pins 2/6/12, then on the Pi run `bash badge/setup_pi.sh` and reboot. It installs everything, makes a random badge token in `/etc/vera-badge.env`, and starts `vera-badge.service` and the pairing agent at boot. The phone reads the token over bonded Bluetooth (`7e5a0008`), so nobody copies it by hand.
+Parts, wiring and SD card setup are in **[HARDWARE.md](HARDWARE.md)**. Short version: wire the button to pin 11/9 and the motor to pins 2/6/12, then on the Pi run `bash badge/setup_pi.sh` and reboot. It installs everything, makes a random badge token in `/etc/vera-badge.env`, and starts `vera-badge.service` and the pairing agent at boot. The phone reads the token and the media key over bonded Bluetooth (`7e5a0008`, `7e5a0009`), so nobody copies them by hand.
 
 ### Laptop: a pretend badge (no Pi needed)
 ```bash
-BADGE_FAKE=1 BADGE_TOKEN=pick-a-secret BADGE_FAKE_WAV=room.wav BADGE_FAKE_FRAME=frame.jpg \
+BADGE_FAKE=1 BADGE_TOKEN=pick-a-secret BADGE_MEDIA_KEY=$(openssl rand -hex 32) BADGE_FAKE_WAV=room.wav BADGE_FAKE_FRAME=frame.jpg \
   python badge/badge_server.py            # serves :8001; without the two files it uses the Mac's mic and a plain grey picture
 ```
-In his app: Settings → Demo tools → Pretend badge, address `http://<laptop-ip>:8001` (or `http://localhost:8001` from the simulator) and the same token. A press on the on-screen badge then uses that sound and photo.
+In his app: Settings → Demo tools → Pretend badge, address `http://<laptop-ip>:8001` (or `http://localhost:8001` from the simulator), the same token, and the same key. A press on the on-screen badge then uses that sound and photo.
 
 ## 3. What each endpoint does, and its limits
 
@@ -74,7 +74,7 @@ In his app: Settings → Demo tools → Pretend badge, address `http://<laptop-i
 | `analyze_context` | Word rules for threatening and unfriendly words; `ZERO_SHOT=1` adds a small text model | A transcript can't show who words were for, so any sentence with "you" gets `directed_at_user: "unclear"`. Threat words give `possible`, insults give `unclear`, never `none`. The readings are fixed sentences that pass the language rule |
 | `analyze_vision` | YOLO11s objects and people, with the person-on-a-screen check; BLIP asks "is there a person?" as the second model | `models_agree` is false when YOLO and BLIP disagree about people, which caps confidence below 0.5 (the app shows "Not sure"). Too-dark photos say so. Objects use plain names ("TV", "plant") |
 | `transcribe_reflection` | Whisper (`WHISPER_MODEL`, default `base`) | Accepts WAV directly; other formats need ffmpeg |
-| `extract_journal` | Keyword rules using exactly the theme and trigger labels from his mocks, so charts keep grouping | The risk list is wider than the mock's (adds "want to die", "don't want to wake up", "voice telling me to hurt...") and errs toward flagging. Rules, not a model: they miss unusual phrasing, so the 988 button must stay visible everywhere, not only after a flag |
+| `extract_journal` | Keyword rules using exactly the theme and trigger labels from his mocks, so charts keep grouping | The risk list is wider than the mock's (adds "want to die", "don't want to wake up", "voice telling me to hurt...") and errs toward flagging. Rules, not a model: they miss unusual phrasing, so the 988 button must stay visible everywhere, not only after a flag. **His app now runs a TypeScript copy of these rules on the phone** (`mobile/src/journal/extract.ts`) so reflection text never leaves it unencrypted, and no longer calls this endpoint. If you change the rules here, the copy and its test cases (`mobile/scripts/extract-cases.json`) need the same change |
 | `get_insights` | The same personal-pattern finder as the rest of Vera (Fisher test + FDR + must appear in both halves of the data); theme shifts the same way as his mock; `coping` lists each strategy's suggested / rated / help rate, plus "helps more when..." flags from `coach/summary.py` | **Gives fewer flags than his mock, on purpose.** See below |
 | `coping_strategies` (GET) | None: each strategy id with when it can be used (`needs`) | His app keeps the wording (so his language check covers it); this returns no text |
 | `suggest_coping` | LinearThompson from `reality_check/coach/`, the recommender validated on HeartSteps | Stateless: his backend sends the person's model (or `null` for a new person) and the approved list, and gets back `{strategy, propensity, x, model, breathing}`. `strategy` is `null` when nothing approved fits (reach out and postpone only in the daytime, music only with earbuds, check reminder only when no one else is around). His app sends `at_home` and `noisy` as false for now |
@@ -92,6 +92,7 @@ In his app: Settings → Demo tools → Pretend badge, address `http://<laptop-i
 Additions beyond his first spec (his `docs/BADGE_BLE_SPEC.md` is updated to match):
 - **Media URL** (`7e5a0007-...`, read): the badge's Wi-Fi address. The camera frame and last 15 s of sound are served there (Bluetooth is too slow: 15 s of audio is about 480 KB).
 - **Media Token** (`7e5a0008-...`, encrypted read): the `BADGE_TOKEN` that `/frame` and `/room_audio` check. Only a bonded phone can read it, so nobody types the token in.
+- **Media Key** (`7e5a0009-...`, encrypted read): 32 bytes. `/frame` and `/room_audio` are encrypted with it (XChaCha20-Poly1305, 24-byte nonce first, additional data `vera-badge|frame` / `vera-badge|room_audio`). It never crosses the Wi-Fi, so a sniffed token gets only ciphertext. `BadgeClient` (this repo's laptop app) takes it as `BADGE_MEDIA_KEY`. Without `BADGE_MEDIA_KEY`, `badge_server.py` makes a random one per start (fake mode prints it for his app's pretend badge setting).
 - **Breathing** on Haptic Command: `FE <inhale> <exhale> <cycles>`, times in 100 ms (default `FE 28 3C 06` = 4 s in, 6 s out, 6 breaths). **Stop:** `00` ends whatever is playing.
 
 `integrations/vera-app/badgeMedia.ts` was adapted into his app as `mobile/src/badge/badgeMedia.ts` (type-checked, 4 s timeout, falls back to the phone's mic and camera). A badge photo on press is a setting in his app, off by default.

@@ -61,12 +61,12 @@ def main():
         url, token = os.environ.get("BADGE_URL"), os.environ.get("BADGE_TOKEN", "")
         print(f"\nBadge at {url}:")
         try:
-            frame, audio = BadgeClient(url, token=token).capture()
+            frame, audio = BadgeClient(url, token=token, media_key=os.environ.get("BADGE_MEDIA_KEY", "")).capture()
             line("Badge photo + 10 s of sound", True, f"{len(frame) // 1024} KB photo, {len(audio) // 1024} KB sound")
             r = checker.check(frame, room_audio=audio)
             line("Check on the badge's real photo and sound", True, f"answer={r['answer']}, context={r['context']}")
         except BadgeUnavailable as e:
-            line("Badge", False, f"can't reach it ({e}); is badge_server.py running and BADGE_URL/BADGE_TOKEN set?")
+            line("Badge", False, f"can't reach it ({e}); is badge_server.py running and BADGE_URL/BADGE_TOKEN/BADGE_MEDIA_KEY set?")
 
 
 if __name__ == "__main__":

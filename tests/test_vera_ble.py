@@ -118,7 +118,9 @@ def test_breathing_and_stop_commands():
 
 def test_media_token_is_readable_and_breathing_plays():
     motor = FakeMotor()
-    b = vb.Badge(motor, has_mic=True, has_camera=True, media_url="http://10.0.0.5:8001", media_token="secret")
+    b = vb.Badge(motor, has_mic=True, has_camera=True, media_url="http://10.0.0.5:8001", media_token="secret",
+                 media_key=bytes(range(32)))
     assert bytes(b.on_read(Char(vb.MEDIA_TOKEN))) == b"secret"
+    assert bytes(b.on_read(Char(vb.MEDIA_KEY))) == bytes(range(32))
     b.on_write(Char(vb.HAPTIC_CMD), bytearray(bytes.fromhex("FE283C01")))
     assert sum(motor.played[-1]) == 10000

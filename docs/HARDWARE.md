@@ -61,8 +61,9 @@ Change the pins with `BUTTON_PIN` and `HAPTIC_PIN` in `/etc/vera-badge.env` if y
    ```
 3. Watch it start: `journalctl -u vera-badge -f`. You should feel two tiny ticks when it's ready.
 
-The setup makes a random badge token in `/etc/vera-badge.env`. The phone reads it over Bluetooth after
-pairing (only a paired phone can), so nobody has to copy it.
+The setup makes a random badge token and media key in `/etc/vera-badge.env`. The phone reads both over
+Bluetooth after pairing (only a paired phone can), so nobody has to copy them. The key encrypts the photo
+and sound on the Wi-Fi.
 
 ## Test it before the app
 
@@ -71,7 +72,7 @@ With **nRF Connect** on your iPhone:
 1. Scan, connect to **Vera Badge**, and accept the pairing.
 2. Service `7e5a0001-…`: enable notifications on `…0002` and press the button. A single tap shows `01 01 …`.
 3. Write `03` to `…0003`: two pulses. Write `FE 28 3C 06`: a minute of breathing pulses. Write `00`: it stops.
-4. Read `…0007` (the badge's Wi-Fi address) and `…0008` (the token).
+4. Read `…0007` (the badge's Wi-Fi address), `…0008` (the token) and `…0009` (the 32-byte media key).
 
 Then in the Vera app: Settings → Badge → Scan → Connect.
 

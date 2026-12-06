@@ -10,7 +10,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from reality_check.badge import BadgeClient, BadgeUnavailable
+from reality_check.badge import BadgeClient, BadgeUnavailable, open_media
 
 flask = pytest.importorskip("flask")
 
@@ -60,11 +60,14 @@ class RecordingMotor:
         self.played.append(ms)
 
 
+KEY = bytes(range(32))
+
+
 def make_badge_app(monkeypatch, token="secret", motor=None):
     monkeypatch.setattr(badge_server, "TOKEN", token)
     audio = badge_server.RollingAudio()
     audio.add(np.zeros(16000, dtype=np.int16))
-    return badge_server.create_app(jpeg_bytes, audio, motor)
+    return badge_server.create_app(jpeg_bytes, audio, motor, media_key=KEY)
 
 
 def test_badge_requires_token(monkeypatch):
@@ -72,8 +75,26 @@ def test_badge_requires_token(monkeypatch):
     assert c.get("/frame").status_code == 403
     assert c.get("/room_audio", headers={"X-Badge-Token": "wrong"}).status_code == 403
     r = c.get("/frame", headers={"X-Badge-Token": "secret"})
-    assert r.status_code == 200 and r.mimetype == "image/jpeg"
+    assert r.status_code == 200 and r.mimetype == "application/octet-stream"
+    assert open_media(r.data, "frame", KEY) == jpeg_bytes()
     assert c.get("/health").json == {"ok": True}
+
+
+def test_badge_media_is_encrypted_on_the_wifi(monkeypatch):
+    """Someone on the same Wi-Fi who copies the token still gets only ciphertext without the Bluetooth-only key."""
+    from nacl.exceptions import CryptoError
+    c = make_badge_app(monkeypatch).test_client()
+    frame = c.get("/frame", headers={"X-Badge-Token": "secret"}).data
+    sound = c.get("/room_audio", headers={"X-Badge-Token": "secret"}).data
+    assert b"\xff\xd8" not in frame[:64] and b"RIFF" not in sound and b"WAVE" not in sound
+    assert open_media(sound, "room_audio", KEY)[:4] == b"RIFF"
+    assert frame[:24] != c.get("/frame", headers={"X-Badge-Token": "secret"}).data[:24]   # fresh nonce each time
+    with pytest.raises(CryptoError):
+        open_media(frame, "frame", bytes(32))                 # wrong key
+    with pytest.raises(CryptoError):
+        open_media(frame, "room_audio", KEY)                  # a photo can't pass as sound
+    with pytest.raises(CryptoError):
+        open_media(frame[:-1] + bytes([frame[-1] ^ 1]), "frame", KEY)   # changed on the way
 
 
 # ---------- the laptop talking to a running badge ----------
@@ -89,14 +110,19 @@ def running_badge(monkeypatch):
 
 
 def test_client_gets_frame_and_sound(running_badge):
-    frame, room = BadgeClient(running_badge, token="secret").capture()
+    frame, room = BadgeClient(running_badge, token="secret", media_key=KEY.hex()).capture()
     assert Image.open(io.BytesIO(frame)).size == (320, 240)
     assert wav_seconds(room) == pytest.approx(1.0)
 
 
 def test_client_wrong_token_is_unavailable(running_badge):
     with pytest.raises(BadgeUnavailable):
-        BadgeClient(running_badge, token="wrong").capture()
+        BadgeClient(running_badge, token="wrong", media_key=KEY.hex()).capture()
+
+
+def test_client_wrong_media_key_is_unavailable(running_badge):
+    with pytest.raises(BadgeUnavailable):
+        BadgeClient(running_badge, token="secret", media_key=bytes(32).hex()).capture()
 
 
 def test_client_unreachable_badge_is_unavailable():

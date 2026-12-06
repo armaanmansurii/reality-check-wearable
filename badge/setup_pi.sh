@@ -9,7 +9,7 @@ BADGE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 echo "== Packages"
 sudo apt-get update
 sudo apt-get install -y python3-picamera2 python3-flask python3-numpy python3-pil python3-gpiozero \
-  python3-lgpio portaudio19-dev bluez bluez-tools
+  python3-lgpio python3-nacl portaudio19-dev bluez bluez-tools
 sudo pip install sounddevice bless --break-system-packages
 
 echo "== Badge token (lets only the paired phone fetch a photo or sound)"
@@ -20,6 +20,10 @@ if [ ! -f /etc/vera-badge.env ]; then
   echo "   made a new token in /etc/vera-badge.env (the phone reads it over Bluetooth after pairing)"
 else
   echo "   keeping the existing /etc/vera-badge.env"
+fi
+if ! sudo grep -q '^BADGE_MEDIA_KEY=' /etc/vera-badge.env; then
+  # Encrypts the photo and sound on the Wi-Fi. The phone reads it over bonded Bluetooth, like the token.
+  printf 'BADGE_MEDIA_KEY=%s\n' "$(python3 -c 'import secrets; print(secrets.token_hex(32))')" | sudo tee -a /etc/vera-badge.env >/dev/null
 fi
 
 echo "== Start at boot"

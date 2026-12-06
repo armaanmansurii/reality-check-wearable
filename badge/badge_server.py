@@ -17,11 +17,15 @@ Microphone: it uses the first input whose name contains MIC_NAME (default "USB")
 the name `python3 -m sounddevice` prints if yours differs. It records at the mic's own rate (often
 44.1 or 48 kHz) and converts to 16 kHz in memory.
 The laptop server must use the same BADGE_TOKEN, so nobody else on the Wi-Fi can ask the badge for a photo.
+The frame and sound are sent encrypted (XChaCha20-Poly1305) with BADGE_MEDIA_KEY, 64 hex characters. The Vera
+phone reads that key over bonded Bluetooth; it never crosses the Wi-Fi, so someone who sees the token in a
+request still gets only ciphertext. Unset, a fresh random key is made at every start.
 
 Testing without a Pi (on a laptop):
     BADGE_FAKE=1 BADGE_TOKEN=dev-token python3 badge/badge_server.py
 It serves BADGE_FAKE_FRAME (a JPEG file; a plain grey picture if unset) and the last 15 s of the laptop's
 microphone, or of BADGE_FAKE_WAV played in a loop. The "motor" prints its pattern instead of buzzing.
+Without BADGE_MEDIA_KEY it prints the random key it made, for the app's pretend badge setting.
 """
 import io
 import os
@@ -34,6 +38,9 @@ SAMPLE_RATE = 16000
 SECONDS = int(os.environ.get("BADGE_SECONDS", "15"))   # the Vera app sends 15 s, so keep 15
 PORT = int(os.environ.get("BADGE_PORT", "8001"))
 TOKEN = os.environ.get("BADGE_TOKEN", "")
+MEDIA_KEY = bytes.fromhex(os.environ.get("BADGE_MEDIA_KEY", "")) or os.urandom(32)
+if len(MEDIA_KEY) != 32:
+    raise SystemExit("BADGE_MEDIA_KEY must be 64 hex characters (32 bytes)")
 MIC_NAME = os.environ.get("MIC_NAME", "USB")
 HAPTIC_PIN = int(os.environ.get("HAPTIC_PIN", "18"))
 FAKE = os.environ.get("BADGE_FAKE") == "1"
@@ -132,11 +139,21 @@ class RollingAudio:
         return out.getvalue()
 
 
-def create_app(camera_jpeg, audio, motor=None):
-    """camera_jpeg: function returning one JPEG frame as bytes. audio: a RollingAudio. motor: a HapticMotor or None."""
+def seal(data, what, key):
+    """XChaCha20-Poly1305 (libsodium, the same cipher Vera uses for journal text): 24-byte nonce + ciphertext.
+    `what` ("frame" or "room_audio") is bound in, so a photo can't be passed off as sound or the other way round."""
+    from nacl.bindings import crypto_aead_xchacha20poly1305_ietf_encrypt
+    nonce = os.urandom(24)
+    return nonce + crypto_aead_xchacha20poly1305_ietf_encrypt(data, b"vera-badge|" + what.encode(), nonce, key)
+
+
+def create_app(camera_jpeg, audio, motor=None, media_key=None):
+    """camera_jpeg: function returning one JPEG frame as bytes. audio: a RollingAudio. motor: a HapticMotor or None.
+    media_key: 32 bytes that encrypt /frame and /room_audio (default MEDIA_KEY)."""
     from flask import Flask, Response, abort, request
 
     app = Flask(__name__)
+    key = media_key or MEDIA_KEY
 
     def check_token():
         if TOKEN and request.headers.get("X-Badge-Token") != TOKEN:
@@ -149,12 +166,12 @@ def create_app(camera_jpeg, audio, motor=None):
     @app.get("/frame")
     def frame():
         check_token()
-        return Response(camera_jpeg(), mimetype="image/jpeg")
+        return Response(seal(camera_jpeg(), "frame", key), mimetype="application/octet-stream")
 
     @app.get("/room_audio")
     def room_audio():
         check_token()
-        return Response(audio.wav_bytes(), mimetype="audio/wav")
+        return Response(seal(audio.wav_bytes(), "room_audio", key), mimetype="application/octet-stream")
 
     @app.post("/haptic")
     def haptic():
@@ -282,6 +299,8 @@ def main():
     motor.play([40, 100, 40])     # two tiny ticks: the badge is ready
     if not TOKEN:
         print("WARNING: no BADGE_TOKEN set; anyone on this Wi-Fi could request a photo.")
+    if FAKE and not os.environ.get("BADGE_MEDIA_KEY"):
+        print(f"Media key for the app's pretend badge: {MEDIA_KEY.hex()}", flush=True)
     create_app(camera_jpeg, audio, motor).run(host="0.0.0.0", port=PORT)
 
 

@@ -9,7 +9,7 @@ Run:
 Then start the tunnel:  ngrok http 8000   (or)   cloudflared tunnel --url http://localhost:8000
 
 With the Raspberry Pi badge (badge = eyes, ears, and vibration; phone = button, screen, optional voice):
-    BADGE_URL=http://raspberrypi.local:8001 BADGE_TOKEN=same-secret-as-the-badge uvicorn server:app --port 8000
+    BADGE_URL=http://raspberrypi.local:8001 BADGE_TOKEN=same-as-the-badge BADGE_MEDIA_KEY=same-as-the-badge uvicorn server:app --port 8000
 The server takes the photo and room sound from the badge. If the badge can't be reached, it falls back
 to the photo and sound the phone sent, so the demo keeps working.
 
@@ -59,7 +59,7 @@ def build_badge():
     if not url:
         return None
     from reality_check.badge import BadgeClient
-    return BadgeClient(url, token=os.environ.get("BADGE_TOKEN", ""))
+    return BadgeClient(url, token=os.environ.get("BADGE_TOKEN", ""), media_key=os.environ.get("BADGE_MEDIA_KEY", ""))
 
 
 app = FastAPI(title="Vera (Reality-Check Wearable)")
