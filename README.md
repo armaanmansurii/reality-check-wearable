@@ -35,9 +35,12 @@ reality_check/
     meds.py       medication reminders with dose confirmation
     simulator.py  simulated voice-hearers for testing the recommender
 server.py       the app's server (endpoints listed below)
+ml_service.py   the six ML endpoints for Hamza's Vera app (see docs/VERA_APP_INTEGRATION.md)
 research/       experiments on real datasets (HeartSteps, CrossCheck) + RESULTS.md
 notebooks/      Colab notebooks (week4_vera_models.ipynb reruns every experiment)
-badge/          badge_server.py runs ON the Raspberry Pi badge (camera + 10 s sound memory, no AI)
+badge/          runs ON the Raspberry Pi badge: badge_server.py (camera + 15 s sound memory, no AI),
+                vera_ble.py (Bluetooth button + haptics for the Vera app)
+integrations/   optional drop-in files for Hamza's app
 app/            the app lead puts index.html here
 tests/          run `pytest -q`; must pass before every merge
 ```

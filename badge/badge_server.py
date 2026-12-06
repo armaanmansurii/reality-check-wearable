@@ -1,6 +1,6 @@
 """Runs ON THE RASPBERRY PI BADGE. The badge is only eyes and ears: it never runs AI.
 
-It keeps the last 10 seconds of room sound in memory (never on disk) and hands the laptop
+It keeps the last 15 seconds of room sound in memory (never on disk) and hands the laptop
 one camera frame plus that sound when the laptop asks. Nothing is recorded or saved.
 It also drives a small vibration motor, so the user can feel the answer without anyone noticing.
 
@@ -26,7 +26,7 @@ import wave
 import numpy as np
 
 SAMPLE_RATE = 16000
-SECONDS = 10
+SECONDS = int(os.environ.get("BADGE_SECONDS", "15"))   # the Vera app sends 15 s, so keep 15
 PORT = int(os.environ.get("BADGE_PORT", "8001"))
 TOKEN = os.environ.get("BADGE_TOKEN", "")
 MIC_NAME = os.environ.get("MIC_NAME", "USB")
@@ -194,7 +194,9 @@ def find_mic(devices, name=MIC_NAME):
     return inputs[0][0] if inputs else None
 
 
-def main():
+def start_hardware():
+    """Opens the camera, the microphone and the motor. Returns (camera_jpeg, audio, motor).
+    Shared with vera_ble.py, which runs the Bluetooth side for the Vera app in the same process."""
     import sounddevice as sd
     from picamera2 import Picamera2
 
@@ -216,12 +218,17 @@ def main():
     stream = sd.InputStream(device=mic, samplerate=mic_rate, channels=1, dtype="int16",
                             callback=lambda indata, frames, t, status: audio.add(indata[:, 0], from_rate=mic_rate))
     stream.start()
+    audio.stream = stream   # keep a reference so it isn't garbage-collected
 
     from gpiozero import DigitalOutputDevice
     pin = DigitalOutputDevice(HAPTIC_PIN)
     motor = HapticMotor(pin.on, pin.off)
-    motor.play([40, 100, 40])     # two tiny ticks: the badge is ready
+    return camera_jpeg, audio, motor
 
+
+def main():
+    camera_jpeg, audio, motor = start_hardware()
+    motor.play([40, 100, 40])     # two tiny ticks: the badge is ready
     if not TOKEN:
         print("WARNING: no BADGE_TOKEN set; anyone on this Wi-Fi could request a photo.")
     create_app(camera_jpeg, audio, motor).run(host="0.0.0.0", port=PORT)
