@@ -362,7 +362,39 @@ def get_insights(data, now=None):
     triggers = Counter(t for e in entries for t in e.get("triggers", []))
     deltas = [c["distress_after"] - c["distress_before"] for c in checkins
               if c.get("distress_before") is not None and c.get("distress_after") is not None]
-    return {"baseline_flags": flags,
+    coping, coping_flags = _coping(data.get("coping", []))
+    return {"baseline_flags": flags + coping_flags,
             "top_triggers": [{"trigger": k, "count": v} for k, v in triggers.most_common(5)],
             "distress_change": round(mean(deltas), 2) if deltas else None,
+            "coping": coping,
             "generated_at": (now or datetime.now(timezone.utc)).isoformat()}
+
+
+def _coping(items):
+    """Per-strategy help rates, plus 'helped more at home' style patterns from the same strict test our own
+    clinician summary uses (coach/summary.py). items: [{at, strategy, rating, hour?, at_home?, people_nearby?}]"""
+    from .coach.context import time_bucket
+    from .coach.summary import RATING_VALUE, strategy_by_situation
+    rows, episodes = {}, []
+    for c in items:
+        sid = c.get("strategy")
+        if not sid:
+            continue
+        hour = c.get("hour")
+        if hour is None:
+            hour = _parse_time(c["at"]).hour
+        rating = c.get("rating") if c.get("rating") in RATING_VALUE else None
+        row = rows.setdefault(sid, {"strategy": sid, "suggested": 0, "rated": 0, "helped": 0.0})
+        row["suggested"] += 1
+        if rating:
+            row["rated"] += 1
+            row["helped"] += RATING_VALUE[rating]
+        episodes.append({"strategy": sid, "rating": rating, "at_home": c.get("at_home"),
+                         "time_of_day": time_bucket(int(hour)),
+                         "sensed": {"people_nearby": c.get("people_nearby"), "noise_rms": None}})
+    out = []
+    for row in sorted(rows.values(), key=lambda r: -r["suggested"]):
+        out.append({"strategy": row["strategy"], "suggested": row["suggested"], "rated": row["rated"],
+                    "help_rate": round(row["helped"] / row["rated"], 2) if row["rated"] else None})
+    flags = [{"title": "What helped", "detail": p["message"]} for p in strategy_by_situation(episodes)]
+    return out, flags

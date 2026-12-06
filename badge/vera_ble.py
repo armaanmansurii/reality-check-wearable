@@ -3,12 +3,14 @@
 Implements docs/BADGE_BLE_SPEC.md from github.com/HamzaLovesCoding/Vera:
   - advertises "Vera Badge" with service 7e5a0001-...
   - Button Event (notify/read): one 8-byte event per gesture (single, double, triple, long press)
-  - Haptic Command (write without response): the six presets or the 4-byte custom form
+  - Haptic Command (write without response): the six presets, the 4-byte custom form, the 4-byte breathing
+    guide (FE inhale/100ms exhale/100ms cycles) and 00 = stop
   - Status (read/notify): firmware version and flags (has mic, has camera)
   - Battery Service 0x180F (the Pi has no battery gauge, so this reports BATTERY_PERCENT, default 100)
-Plus one addition, not in Hamza's spec yet (he can ignore it):
-  - Media URL 7e5a0007-... (read): "http://<badge-ip>:8001", where the app can fetch the badge's camera
-    frame (/frame) and last 15 s of sound (/room_audio). Needs the X-Badge-Token header, shared privately.
+Plus two additions for fetching the badge's camera frame (/frame) and last 15 s of sound (/room_audio) over Wi-Fi:
+  - Media URL 7e5a0007-... (encrypted read): "http://<badge-ip>:8001"
+  - Media Token 7e5a0008-... (encrypted read): the BADGE_TOKEN, sent as the X-Badge-Token header. Only a
+    bonded phone can read it, so nobody has to copy the token by hand.
 
 By default this also runs badge_server.py's Wi-Fi endpoints in the same process, so the motor, camera and
 mic are opened once. Use --ble-only for button + motor only (no camera or mic needed).
@@ -41,6 +43,7 @@ BUTTON_EVENT = "7e5a0002-6c1f-4d6b-9a2e-5b8f3c1d0e01"
 HAPTIC_CMD = "7e5a0003-6c1f-4d6b-9a2e-5b8f3c1d0e01"
 STATUS = "7e5a0004-6c1f-4d6b-9a2e-5b8f3c1d0e01"
 MEDIA_URL = "7e5a0007-6c1f-4d6b-9a2e-5b8f3c1d0e01"
+MEDIA_TOKEN = "7e5a0008-6c1f-4d6b-9a2e-5b8f3c1d0e01"
 BATTERY_SERVICE = "0000180f-0000-1000-8000-00805f9b34fb"
 BATTERY_LEVEL = "00002a19-0000-1000-8000-00805f9b34fb"
 
@@ -109,16 +112,29 @@ def button_event(code, seq, uptime_ms):
     return struct.pack("<BBHI", 1, code, seq & 0xFFFF, uptime_ms & 0xFFFFFFFF)
 
 
+STOP = 0x00
+BREATHE = 0xFE
+
+
 def parse_haptic(data):
-    """Haptic Command bytes -> [buzz, pause, ...] ms, or None if the command isn't valid."""
+    """Haptic Command bytes -> [buzz, pause, ...] ms, or None if the command isn't valid.
+    00 stops whatever is playing. FE in ex cycles plays the breathing guide (in/ex in 100 ms steps)."""
     data = bytes(data)
     if len(data) == 1:
+        if data[0] == STOP:
+            return [0]
         return list(HAPTIC_PRESETS[data[0]]) if data[0] in HAPTIC_PRESETS else None
     if len(data) == 4 and data[0] == 0xFF:
         count = min(5, max(1, data[1]))
         on = min(800, max(30, data[2] * 10))
         off = min(800, max(30, data[3] * 10))
         return ([on, off] * count)[:-1]
+    if len(data) == 4 and data[0] == BREATHE:
+        from badge_server import breathing_pattern
+        inhale = min(8000, max(2000, data[1] * 100))       # same limits as badge_server's /breathe
+        exhale = min(10000, max(2000, data[2] * 100))
+        cycles = min(12, max(1, data[3]))
+        return breathing_pattern(inhale, exhale, cycles)
     return None
 
 
@@ -142,7 +158,7 @@ def local_ip():
 # ---------------------------------------------------------------- Bluetooth glue (Pi only)
 
 class Badge:
-    def __init__(self, motor, has_mic, has_camera, media_url=""):
+    def __init__(self, motor, has_mic, has_camera, media_url="", media_token=""):
         self.motor = motor
         self.detector = GestureDetector()
         self.lock = threading.Lock()
@@ -153,6 +169,7 @@ class Badge:
             STATUS: bytearray(status_bytes(has_mic, has_camera)),
             BATTERY_LEVEL: bytearray([max(0, min(100, BATTERY_PERCENT))]),
             MEDIA_URL: bytearray(media_url.encode()),
+            MEDIA_TOKEN: bytearray(media_token.encode()),
         }
         self.server = None
         self.loop = None
@@ -208,6 +225,7 @@ class Badge:
         await self.server.add_new_characteristic(SERVICE, HAPTIC_CMD, C.write_without_response, None, enc_w)
         await self.server.add_new_characteristic(SERVICE, STATUS, C.read | C.notify, self.values[STATUS], P.readable)
         await self.server.add_new_characteristic(SERVICE, MEDIA_URL, C.read, self.values[MEDIA_URL], enc_r)
+        await self.server.add_new_characteristic(SERVICE, MEDIA_TOKEN, C.read, self.values[MEDIA_TOKEN], enc_r)
         await self.server.add_new_service(BATTERY_SERVICE)
         await self.server.add_new_characteristic(BATTERY_SERVICE, BATTERY_LEVEL, C.read | C.notify,
                                                  self.values[BATTERY_LEVEL], P.readable)
@@ -235,7 +253,8 @@ def main():
         if not bs.TOKEN:
             print("WARNING: no BADGE_TOKEN set; anyone on this Wi-Fi could request a photo.")
 
-    badge = Badge(motor, has_mic=has_media, has_camera=has_media, media_url=media_url)
+    badge = Badge(motor, has_mic=has_media, has_camera=has_media, media_url=media_url,
+                  media_token=bs.TOKEN if has_media else "")
     button = Button(BUTTON_PIN, pull_up=True, bounce_time=0.03)
     button.when_pressed = badge.on_press
     button.when_released = badge.on_release

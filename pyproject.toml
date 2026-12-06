@@ -10,7 +10,7 @@ requires-python = ">=3.9"
 dependencies = ["pillow", "pillow-heif", "numpy"]
 
 [project.optional-dependencies]
-models = ["torch", "transformers", "accelerate", "ultralytics", "openai-whisper", "onnxruntime"]
+models = ["torch", "transformers", "accelerate", "ultralytics", "openai-whisper", "onnxruntime", "speechbrain"]
 voice = ["speechbrain"]
 server = ["fastapi", "uvicorn", "python-multipart"]
 dev = ["pytest", "httpx", "fastapi", "python-multipart", "flask", "numpy"]

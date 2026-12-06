@@ -40,14 +40,37 @@ def cosine(a, b):
     return float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-9))
 
 
+def make_voiceprint(wav_bytes, embedder):
+    """The voiceprint (unit vector) and how consistent the recording was, without writing anything to disk.
+    Used by the Vera app service, which keeps each user's voiceprint encrypted in the app's own database."""
+    x, sr = decode_wav(wav_bytes)
+    x = to_16k(x, sr)
+    if len(x) < MIN_ENROLL_S * SR:
+        raise ValueError(f"need at least {MIN_ENROLL_S:.0f} seconds of speech")
+    win = 3 * SR
+    vecs = [embedder.embed(x[i:i + win]) for i in range(0, len(x) - win + 1, win)]
+    v = np.mean([u / np.linalg.norm(u) for u in vecs], axis=0)
+    v = (v / np.linalg.norm(v)).astype(np.float32)
+    # low consistency means a noisy room or several speakers
+    return v, {"windows": len(vecs), "consistency": round(min(cosine(u, v) for u in vecs), 3)}
+
+
 class OwnVoice:
     def __init__(self, path, embedder=None, threshold=0.45):
         self.path = Path(path)
         self._embedder = embedder
         self.threshold = threshold
         self.vector = None
-        if self.path.exists():
+        if self.path is not None and self.path.exists():
             self.vector = np.array(json.loads(self.path.read_text())["vector"], np.float32)
+
+    @classmethod
+    def from_vector(cls, vector, embedder, threshold=0.45):
+        """A voiceprint that came with the request (the Vera app stores it). Nothing is read or written."""
+        ov = cls.__new__(cls)
+        ov.path, ov._embedder, ov.threshold = None, embedder, threshold
+        ov.vector = np.asarray(vector, np.float32)
+        return ov
 
     @property
     def embedder(self):
@@ -61,19 +84,11 @@ class OwnVoice:
 
     def enroll(self, wav_bytes):
         """Builds the voiceprint from ~20 s of the user reading aloud. Averages 3-second windows."""
-        x, sr = decode_wav(wav_bytes)
-        x = to_16k(x, sr)
-        if len(x) < MIN_ENROLL_S * SR:
-            raise ValueError(f"need at least {MIN_ENROLL_S:.0f} seconds of speech")
-        win = 3 * SR
-        vecs = [self.embedder.embed(x[i:i + win]) for i in range(0, len(x) - win + 1, win)]
-        v = np.mean([u / np.linalg.norm(u) for u in vecs], axis=0)
-        self.vector = (v / np.linalg.norm(v)).astype(np.float32)
+        self.vector, info = make_voiceprint(wav_bytes, self.embedder)
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.path.write_text(json.dumps({"model": "speechbrain/spkrec-ecapa-voxceleb",
                                          "vector": [round(float(a), 6) for a in self.vector]}))
-        # how consistent the enrollment was: low values mean a noisy room or several speakers
-        return {"windows": len(vecs), "consistency": round(min(cosine(u, self.vector) for u in vecs), 3)}
+        return info
 
     def similarity(self, segment16k):
         return cosine(self.embedder.embed(segment16k), self.vector)

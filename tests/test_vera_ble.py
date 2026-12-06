@@ -107,3 +107,18 @@ def test_badge_glue_notifies_and_buzzes():
     assert motor.played[-1] == [150, 150, 150]
     assert bytes(b.on_read(Char(vb.MEDIA_URL))) == b"http://10.0.0.5:8001"
     assert bytes(b.on_read(Char(vb.STATUS)))[3] == 3
+
+
+def test_breathing_and_stop_commands():
+    p = vb.parse_haptic(bytes.fromhex("FE283C06"))          # 4 s in, 6 s out, 6 cycles
+    assert sum(p) == 6 * 10000 and p[0] == 200             # pulses while breathing in
+    assert sum(vb.parse_haptic(bytes.fromhex("FE01FF63"))) == 12 * (2000 + 10000)   # clamped to the /breathe limits
+    assert vb.parse_haptic(b"\x00") == [0]
+
+
+def test_media_token_is_readable_and_breathing_plays():
+    motor = FakeMotor()
+    b = vb.Badge(motor, has_mic=True, has_camera=True, media_url="http://10.0.0.5:8001", media_token="secret")
+    assert bytes(b.on_read(Char(vb.MEDIA_TOKEN))) == b"secret"
+    b.on_write(Char(vb.HAPTIC_CMD), bytearray(bytes.fromhex("FE283C01")))
+    assert sum(motor.played[-1]) == 10000

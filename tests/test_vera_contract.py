@@ -230,3 +230,38 @@ def test_service_all_six_endpoints(client):
 def test_service_bad_media_is_422(client):
     r = client.post("/v1/analyze_vision", headers=AUTH, json={"image_b64": b64(b"nope"), "mime_type": "image/jpeg"})
     assert r.status_code == 422
+
+
+def test_insights_coping_rates():
+    now = datetime(2026, 12, 1, tzinfo=timezone.utc)
+    coping = [{"at": (now - timedelta(days=i)).isoformat(), "strategy": "hum", "rating": r, "hour": 20}
+              for i, r in enumerate(["helped", "helped", "no", None])]
+    r = vc.get_insights({"checkins": [], "entries": [], "health": [], "coping": coping})
+    assert r["coping"] == [{"strategy": "hum", "suggested": 4, "rated": 3, "help_rate": 0.67}]
+
+
+def test_service_coach_and_voice(client):
+    s = client.get("/v1/coping_strategies", headers=AUTH)
+    assert s.status_code == 200 and {x["id"] for x in s.json()["strategies"]} >= {"hum", "grounding"}
+    ctx = {"hour": 20, "earbuds": False, "check_shown": True}
+    sug = client.post("/v1/suggest_coping", headers=AUTH, json={"model": None, "approved": None, "context": ctx})
+    assert sug.status_code == 200 and sug.json()["strategy"]
+    rated = client.post("/v1/rate_coping", headers=AUTH, json={
+        "model": sug.json()["model"], "strategy": sug.json()["strategy"], "x": sug.json()["x"], "rating": "helped"})
+    assert rated.status_code == 200 and rated.json()["model"]["counts"][sug.json()["strategy"]] == 1
+    assert client.post("/v1/suggest_coping", headers=AUTH, json={"context": {"hour": 99}}).status_code == 422
+
+    short = client.post("/v1/enroll_voice", headers=AUTH, json={"audio_b64": b64(wav(tone(4)))})
+    assert short.status_code == 422
+    e = client.post("/v1/enroll_voice", headers=AUTH, json={"audio_b64": b64(wav(tone(9))), "mime_type": "audio/wav"})
+    assert e.status_code == 200 and e.json()["windows"] == 3
+    vp = e.json()["voiceprint"]
+    mine = client.post("/v1/analyze_audio", headers=AUTH, json={"audio_b64": b64(wav(tone(4))), "voiceprint": vp})
+    assert mine.status_code == 200 and mine.json()["own_voice"] is True and mine.json()["source_label"] == "user"
+    # someone else's voiceprint (the stand-in speaker model can't tell two tones apart, so use an opposite one)
+    other = client.post("/v1/analyze_audio", headers=AUTH, json={
+        "audio_b64": b64(wav(tone(4))), "voiceprint": [-1.0, 0.0, 0.0]})
+    assert other.status_code == 200 and other.json()["own_voice"] is False
+    bad = client.post("/v1/analyze_audio", headers=AUTH, json={"audio_b64": b64(wav(tone(4))), "voiceprint": ["x"]})
+    assert bad.status_code == 422
+    assert "warming" in client.get("/health").json()

@@ -1,0 +1,13 @@
+# Accepts "Just Works" Bluetooth pairing from the phone (no screen or keypad on the badge).
+[Unit]
+Description=Bluetooth pairing agent for the Vera badge
+After=bluetooth.service
+Requires=bluetooth.service
+
+[Service]
+ExecStartPre=/usr/bin/bluetoothctl power on
+ExecStart=/usr/bin/bt-agent --capability=NoInputNoOutput
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target

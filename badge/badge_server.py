@@ -17,6 +17,11 @@ Microphone: it uses the first input whose name contains MIC_NAME (default "USB")
 the name `python3 -m sounddevice` prints if yours differs. It records at the mic's own rate (often
 44.1 or 48 kHz) and converts to 16 kHz in memory.
 The laptop server must use the same BADGE_TOKEN, so nobody else on the Wi-Fi can ask the badge for a photo.
+
+Testing without a Pi (on a laptop):
+    BADGE_FAKE=1 BADGE_TOKEN=dev-token python3 badge/badge_server.py
+It serves BADGE_FAKE_FRAME (a JPEG file; a plain grey picture if unset) and the last 15 s of the laptop's
+microphone, or of BADGE_FAKE_WAV played in a loop. The "motor" prints its pattern instead of buzzing.
 """
 import io
 import os
@@ -31,6 +36,7 @@ PORT = int(os.environ.get("BADGE_PORT", "8001"))
 TOKEN = os.environ.get("BADGE_TOKEN", "")
 MIC_NAME = os.environ.get("MIC_NAME", "USB")
 HAPTIC_PIN = int(os.environ.get("HAPTIC_PIN", "18"))
+FAKE = os.environ.get("BADGE_FAKE") == "1"
 MAX_PATTERN_MS = 2000   # matches reality_check/haptics.py
 
 
@@ -226,8 +232,53 @@ def start_hardware():
     return camera_jpeg, audio, motor
 
 
+class PrintMotor(HapticMotor):
+    """Laptop stand-in for the vibration motor: prints each pattern."""
+
+    def __init__(self):
+        super().__init__(lambda: None, lambda: None)
+
+    def play(self, ms):
+        label = "stop" if ms == [0] else f"{len(ms) // 2 + 1} pulses, {sum(ms) / 1000:.1f} s"
+        print(f"motor: {label}", flush=True)
+        super().play(ms)
+
+
+def start_fake_hardware():
+    """Same return values as start_hardware(), for testing the Vera app against a laptop."""
+    frame_path = os.environ.get("BADGE_FAKE_FRAME")
+    if frame_path:
+        frame = open(frame_path, "rb").read()
+    else:
+        from PIL import Image
+        buf = io.BytesIO()
+        Image.new("RGB", (640, 480), (120, 120, 120)).save(buf, format="JPEG")
+        frame = buf.getvalue()
+
+    audio = RollingAudio()
+    wav_path = os.environ.get("BADGE_FAKE_WAV")
+    if wav_path:
+        with wave.open(wav_path) as w:
+            rate = w.getframerate()
+            data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+            if w.getnchannels() > 1:
+                data = data[::w.getnchannels()]
+        audio.add(data, from_rate=rate)
+        print(f"Fake badge: sound from {wav_path}")
+    else:
+        import sounddevice as sd
+        mic = find_mic(sd.query_devices(), name="")
+        rate = int(sd.query_devices(mic)["default_samplerate"])
+        stream = sd.InputStream(device=mic, samplerate=rate, channels=1, dtype="int16",
+                                callback=lambda indata, frames, t, status: audio.add(indata[:, 0], from_rate=rate))
+        stream.start()
+        audio.stream = stream
+        print(f"Fake badge: sound from {sd.query_devices(mic)['name']}")
+    return (lambda: frame), audio, PrintMotor()
+
+
 def main():
-    camera_jpeg, audio, motor = start_hardware()
+    camera_jpeg, audio, motor = start_fake_hardware() if FAKE else start_hardware()
     motor.play([40, 100, 40])     # two tiny ticks: the badge is ready
     if not TOKEN:
         print("WARNING: no BADGE_TOKEN set; anyone on this Wi-Fi could request a photo.")

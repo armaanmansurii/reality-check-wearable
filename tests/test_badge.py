@@ -306,3 +306,19 @@ def test_find_mic_prefers_the_usb_mic():
     assert badge_server.find_mic(devices, name="seeed") == 1
     assert badge_server.find_mic(devices[:1]) is None
     assert badge_server.find_mic(devices[:2], name="nothing-matches") == 1
+
+
+def test_fake_badge_serves_a_wav_file_and_a_frame(tmp_path, monkeypatch):
+    path = tmp_path / "room.wav"
+    t = np.arange(16000 * 3) / 16000
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(16000)
+        w.writeframes((0.2 * np.sin(2 * np.pi * 220 * t) * 32767).astype(np.int16).tobytes())
+    monkeypatch.setenv("BADGE_FAKE_WAV", str(path))
+    camera_jpeg, audio, motor = badge_server.start_fake_hardware()
+    assert camera_jpeg()[:2] == b"\xff\xd8"
+    with wave.open(io.BytesIO(audio.wav_bytes())) as w:
+        assert w.getframerate() == 16000 and w.getnframes() == 16000 * 3
+    motor.play([0])

@@ -1,0 +1,18 @@
+# Starts the Vera badge at boot: Bluetooth button + motor, plus camera and sound over Wi-Fi.
+# Installed by setup_pi.sh, which fills in BADGE_DIR. Logs: journalctl -u vera-badge -f
+[Unit]
+Description=Vera badge
+After=bluetooth.target network-online.target vera-bt-agent.service
+Wants=network-online.target vera-bt-agent.service
+
+[Service]
+# Root because BlueZ advertising, the GPIO pins and the camera all need it, and this Pi does nothing else.
+User=root
+EnvironmentFile=/etc/vera-badge.env
+WorkingDirectory=BADGE_DIR
+ExecStart=/usr/bin/python3 BADGE_DIR/vera_ble.py
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
