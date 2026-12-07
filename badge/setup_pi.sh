@@ -8,8 +8,10 @@ BADGE_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 echo "== Packages"
 sudo apt-get update
-sudo apt-get install -y python3-picamera2 python3-flask python3-numpy python3-pil python3-gpiozero \
+# Pi OS Lite has no pip; the camera library without recommends skips the desktop preview (Qt, OpenGL) it pulls in.
+sudo apt-get install -y python3-pip python3-flask python3-numpy python3-pil python3-gpiozero \
   python3-lgpio python3-nacl portaudio19-dev bluez bluez-tools
+sudo apt-get install -y --no-install-recommends python3-picamera2
 sudo pip install sounddevice bless --break-system-packages
 
 echo "== Badge token (lets only the paired phone fetch a photo or sound)"

@@ -161,8 +161,11 @@ def local_ip():
 # ---------------------------------------------------------------- Bluetooth glue (Pi only)
 
 class Badge:
-    def __init__(self, motor, has_mic, has_camera, media_url="", media_token="", media_key=b""):
+    def __init__(self, motor, has_mic, has_camera, media_url="", media_token="", media_key=b"", media_port=None):
         self.motor = motor
+        # With a port, the Media URL is worked out at each read: at boot the Wi-Fi may not have an address yet,
+        # and the router can hand out a new one later.
+        self.media_port = media_port
         self.detector = GestureDetector()
         self.lock = threading.Lock()
         self.seq = 0
@@ -182,6 +185,8 @@ class Badge:
         return int((time.monotonic() - self.start) * 1000)
 
     def fire(self, codes):
+        if self.loop is None:
+            return      # a press while Bluetooth is still starting up; nobody could be listening yet
         for code in codes:
             self.motor.play(HAPTIC_PRESETS[0x01])      # the spec: buzz on every recognised gesture
             data = button_event(code, self.seq, self.now_ms())
@@ -190,7 +195,9 @@ class Badge:
 
     def notify(self, uuid, data):
         self.values[uuid] = bytearray(data)
-        ch = self.server.get_characteristic(uuid)
+        ch = self.server.get_characteristic(uuid) if self.server else None
+        if ch is None:
+            return
         ch.value = self.values[uuid]
         self.server.update_value(SERVICE, uuid)
 
@@ -209,7 +216,10 @@ class Badge:
                 self.fire(self.detector.tick(self.now_ms()))
 
     def on_read(self, characteristic, **kwargs):
-        return self.values.get(str(characteristic.uuid).lower(), characteristic.value)
+        uuid = str(characteristic.uuid).lower()
+        if uuid == MEDIA_URL and self.media_port:
+            return bytearray(f"http://{local_ip()}:{self.media_port}".encode())
+        return self.values.get(uuid, characteristic.value)
 
     def on_write(self, characteristic, value, **kwargs):
         if str(characteristic.uuid).lower() == HAPTIC_CMD:
@@ -226,7 +236,9 @@ class Badge:
         enc_r, enc_w = P.read_encryption_required, P.write_encryption_required
         await self.server.add_new_service(SERVICE)
         await self.server.add_new_characteristic(SERVICE, BUTTON_EVENT, C.read | C.notify, self.values[BUTTON_EVENT], enc_r)
-        await self.server.add_new_characteristic(SERVICE, HAPTIC_CMD, C.write_without_response, None, enc_w)
+        # bless only turns "write" into BlueZ's encrypt-write, so "write" is listed too: without it, a phone that
+        # never paired could buzz the badge with a write-without-response.
+        await self.server.add_new_characteristic(SERVICE, HAPTIC_CMD, C.write | C.write_without_response, None, enc_w)
         await self.server.add_new_characteristic(SERVICE, STATUS, C.read | C.notify, self.values[STATUS], P.readable)
         await self.server.add_new_characteristic(SERVICE, MEDIA_URL, C.read, self.values[MEDIA_URL], enc_r)
         await self.server.add_new_characteristic(SERVICE, MEDIA_TOKEN, C.read, self.values[MEDIA_TOKEN], enc_r)
@@ -249,17 +261,18 @@ def main():
 
     if args.ble_only:
         pin = DigitalOutputDevice(bs.HAPTIC_PIN)
-        motor, media_url, has_media = bs.HapticMotor(pin.on, pin.off), "", False
+        motor, has_media = bs.HapticMotor(pin.on, pin.off), False
     else:
         camera_jpeg, audio, motor = bs.start_hardware()
         app = bs.create_app(camera_jpeg, audio, motor)
         threading.Thread(target=lambda: app.run(host="0.0.0.0", port=bs.PORT), daemon=True).start()
-        media_url, has_media = f"http://{local_ip()}:{bs.PORT}", True
+        has_media = True
         if not bs.TOKEN:
             print("WARNING: no BADGE_TOKEN set; anyone on this Wi-Fi could request a photo.")
 
-    badge = Badge(motor, has_mic=has_media, has_camera=has_media, media_url=media_url,
-                  media_token=bs.TOKEN if has_media else "", media_key=bs.MEDIA_KEY if has_media else b"")
+    badge = Badge(motor, has_mic=has_media, has_camera=has_media,
+                  media_token=bs.TOKEN if has_media else "", media_key=bs.MEDIA_KEY if has_media else b"",
+                  media_port=bs.PORT if has_media else None)
     button = Button(BUTTON_PIN, pull_up=True, bounce_time=0.03)
     button.when_pressed = badge.on_press
     button.when_released = badge.on_release

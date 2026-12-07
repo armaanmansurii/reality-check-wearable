@@ -124,3 +124,18 @@ def test_media_token_is_readable_and_breathing_plays():
     assert bytes(b.on_read(Char(vb.MEDIA_KEY))) == bytes(range(32))
     b.on_write(Char(vb.HAPTIC_CMD), bytearray(bytes.fromhex("FE283C01")))
     assert sum(motor.played[-1]) == 10000
+
+
+def test_media_url_follows_the_current_address(monkeypatch):
+    b = vb.Badge(FakeMotor(), has_mic=True, has_camera=True, media_port=8001)
+    monkeypatch.setattr(vb, "local_ip", lambda: "192.168.1.20")
+    assert bytes(b.on_read(Char(vb.MEDIA_URL))) == b"http://192.168.1.20:8001"
+    monkeypatch.setattr(vb, "local_ip", lambda: "192.168.1.31")   # the router handed out a new address
+    assert bytes(b.on_read(Char(vb.MEDIA_URL))) == b"http://192.168.1.31:8001"
+
+
+def test_press_before_bluetooth_is_up_is_ignored():
+    motor = FakeMotor()
+    b = vb.Badge(motor, has_mic=False, has_camera=False)
+    b.fire([vb.SINGLE])                  # no loop or server yet: nothing to notify, and no crash
+    assert motor.played == [] and b.seq == 0

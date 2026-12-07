@@ -6,6 +6,8 @@ Requires=bluetooth.service
 
 [Service]
 ExecStartPre=/usr/bin/bluetoothctl power on
+# Lets the phone bond, which the encrypted characteristics (media token and key, motor) need.
+ExecStartPre=/usr/bin/bluetoothctl pairable on
 ExecStart=/usr/bin/bt-agent --capability=NoInputNoOutput
 Restart=on-failure
 

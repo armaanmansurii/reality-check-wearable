@@ -349,6 +349,7 @@ def test_coco_caption_labels():
 
 def test_audioset_groups():
     import sys
+    pytest.importorskip("pandas")  # the research extra; not installed with dev
     sys.path.insert(0, "research")
     from audioset_eval import category
     assert category(["Speech", "Male speech, man speaking"]) == "Speech only"
