@@ -14,14 +14,21 @@ Optional:
     ZERO_SHOT=1          also run a small zero-shot text model for analyze_context (on top of the word rules)
     VERA_DATA_DIR=...    where an enrolled voiceprint lives (voiceprint.json); used to spot the wearer's own voice
     WHISPER_MODEL=base   Whisper size (tiny/base/small)
+    WARMUP=0             skip loading and warming every model at startup (on by default: the service only
+                         starts answering once every model has run once, so no request pays the cold start)
 
 Nothing is stored or logged: requests are processed in memory and dropped. Only the endpoint name and the
 error type are logged when something fails.
 """
+import io
 import logging
 import os
 import threading
+import time
+from contextlib import asynccontextmanager
 from pathlib import Path
+
+import numpy as np
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -30,12 +37,17 @@ from reality_check import vera_contract as vc
 from reality_check.config import Settings
 
 log = logging.getLogger("vera.ml_service")
+if not log.handlers:          # uvicorn only sets up its own loggers; show ours too (no request data is ever logged)
+    _h = logging.StreamHandler()
+    _h.setFormatter(logging.Formatter("vera-ml: %(message)s"))
+    log.addHandler(_h)
+    log.setLevel(logging.INFO)
 FAKE = os.environ.get("USE_FAKE_MODELS") == "1"
 API_KEY = os.environ.get("ML_API_KEY", "")
 DATA_DIR = Path(os.environ.get("VERA_DATA_DIR", Path.home() / ".vera")).expanduser()
 SETTINGS = Settings()
 
-app = FastAPI(title="Vera ML service", docs_url="/docs" if FAKE else None, redoc_url=None)
+STATUS = {"ready": False, "warm_seconds": None, "first_request_ms": {}}
 
 
 class Models:
@@ -109,6 +121,68 @@ class Models:
 
 
 MODELS = Models()
+MODEL_NAMES = ["vad", "tagger", "whisper", "detector", "blip", "own_voice", "zero_shot"]
+
+
+def warm_up():
+    """Loads every model and runs each once, then times one realistic request per endpoint.
+    PyTorch and ONNX do most of their one-off setup on the first inference, not at load time,
+    which is why the first analyze_vision call used to take over 30 s."""
+    from PIL import Image
+    from reality_check.sound import to_wav_bytes
+    t0 = time.perf_counter()
+    rng = np.random.default_rng(0)
+    noise = (rng.normal(size=15 * vc.SR) * 0.01).astype(np.float32)          # a quiet 15 s clip, like the app's
+    wav = to_wav_bytes(noise)
+    buf = io.BytesIO()
+    Image.fromarray((rng.random((480, 640, 3)) * 255).astype(np.uint8)).save(buf, "JPEG")
+    jpeg = buf.getvalue()
+    image = Image.open(io.BytesIO(jpeg)).convert("RGB")
+    runs = {"vad": lambda m: m.frame_probs(noise[:vc.SR]),
+            "tagger": lambda m: m.scores(noise[:vc.SR]),
+            "whisper": lambda m: m.transcribe(to_wav_bytes(noise[:vc.SR])),
+            "detector": lambda m: m.detect(image),
+            "blip": lambda m: m.p_yes(image, vc.PERSON_QUESTION),
+            "zero_shot": lambda m: m.p_hostile("see you later")}
+    for name in MODEL_NAMES:
+        t = time.perf_counter()
+        m = MODELS.get(name, required=False)
+        if m is not None and name in runs:
+            try:
+                runs[name](m)
+            except Exception as e:
+                MODELS.missing[name] = f"warm-up failed: {type(e).__name__}"
+                log.warning("model %s failed its warm-up run: %s", name, type(e).__name__)
+        log.info("warm %-9s %5.1f s%s", name, time.perf_counter() - t, "" if m is not None else " (not loaded)")
+
+    timings = {}
+    calls = {"analyze_audio": lambda: vc.analyze_audio(wav, "audio/wav", MODELS.get("vad"),
+                                                       MODELS.get("tagger", False), MODELS.get("whisper", False),
+                                                       MODELS.get("own_voice", False), SETTINGS),
+             "analyze_vision": lambda: vc.analyze_vision(jpeg, MODELS.get("detector"), MODELS.get("blip", False),
+                                                         SETTINGS),
+             "transcribe_15s": lambda: MODELS.get("whisper").transcribe(wav)}
+    for name, call in calls.items():
+        t = time.perf_counter()
+        try:
+            call()
+            timings[name] = round((time.perf_counter() - t) * 1000)
+        except Exception as e:
+            timings[name] = f"failed: {type(e).__name__}"
+    STATUS.update(ready=True, warm_seconds=round(time.perf_counter() - t0, 1), first_request_ms=timings)
+    log.info("ready after %.1f s; first-request times (ms): %s", STATUS["warm_seconds"], timings)
+
+
+@asynccontextmanager
+async def lifespan(app):
+    if os.environ.get("WARMUP", "1") != "0":
+        warm_up()      # blocks startup on purpose: the backend gets "connection refused", not a 30 s timeout
+    else:
+        STATUS["ready"] = True
+    yield
+
+
+app = FastAPI(title="Vera ML service", docs_url="/docs" if FAKE else None, redoc_url=None, lifespan=lifespan)
 
 
 def check_key(authorization):
@@ -141,7 +215,8 @@ async def bad_input(request, exc):
 
 @app.get("/health")
 def health():
-    return {"ok": True, "fake": FAKE, "missing": sorted(MODELS.missing)}
+    return {"ok": True, "ready": STATUS["ready"], "fake": FAKE, "missing": sorted(MODELS.missing),
+            "warm_seconds": STATUS["warm_seconds"], "first_request_ms": STATUS["first_request_ms"]}
 
 
 @app.post("/v1/analyze_audio")

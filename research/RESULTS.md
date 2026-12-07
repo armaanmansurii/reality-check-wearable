@@ -164,6 +164,24 @@ Vera's strict trigger finder, % of users where it finds the REAL trigger:
 - Even strong strategy-by-situation differences were found in only about 1 in 4 runs after 16 weeks. The recommender quickly favors what works, which leaves few ratings for anything else.
 - Vera requires at least 5 ratings on each side and uses the strict cutoff, so what it reports is mostly real. It still labels these "possible."
 
+## 8. Quiet, far-away speech (Dec 6) — REAL RECORDINGS, SIMULATED ROOM
+
+**Why.** One real 15 s phone capture with speech at RMS 0.012–0.015 came back "no speech", so we checked whether the speech detector is too strict for a phone mic across a room.
+
+**Setup.** Real speech (spoken-digit test speakers + continuous English from Silero's test file) was given simulated room echo (RT60 0.3–0.9 s, direct sound 0–6 dB under the echo) and room noise 5–15 dB under the speech. Each 15 s clip holds 4–7 s of speech and was scaled to RMS 0.008–0.015. No-speech clips: ESC-50 folds 3–5 at their own level and scaled to RMS 0.01, plus echoey room tone. Same rule as the app's service (≥ 0.4 s of speech). `research/farfield_eval.py`.
+
+| Clips | n | Current (0.40) | 0.30 | 0.25 | 0.20 | Level-normalized 0.40 | Level-normalized 0.30 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Far speech, digits (% detected) | 71 | 100 | 100 | 100 | 100 | 100 | 100 |
+| Far speech, sentences (% detected) | 79 | 100 | 100 | 100 | 100 | 100 | 100 |
+| ESC-50, own level (% correctly "no speech") | 1,200 | 96.4 | 93.9 | 92.0 | 89.3 | 95.2 | 93.2 |
+| ESC-50, scaled to RMS 0.01 | 1,200 | 98.1 | 96.8 | 95.3 | 92.5 | 95.2 | 93.3 |
+| Room tone only | 100 | 100 | 100 | 100 | 100 | 100 | 100 |
+
+**Finding.** At Hamza's level, quiet echoey speech is already caught 100% of the time, so the thresholds aren't the cause. Lowering them only adds false alarms (up to 3× more at 0.20). **Settings unchanged.** The miss is more likely something about that clip: very little speech in the 15 s, or the audio itself (`scripts/diagnose_audio.py` shows which).
+
+**Limits.** The room is simulated, the digit speech is 8 kHz, and no real phone recordings were used. 30 real phone clips would settle it.
+
 ## Limits to tell judges
 - No real Vera users yet; the recommender is validated on a related real trial (HeartSteps) plus simulation.
 - Settings were tuned on HeartSteps and simulation worlds 0–2. HeartSteps numbers are therefore slightly optimistic; the simulation numbers on worlds 10–14 are not.
