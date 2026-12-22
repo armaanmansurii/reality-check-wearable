@@ -30,7 +30,7 @@ Tested on Dec 5: his backend (unchanged, all 72 tests passing), in real-ML mode,
                          dashboard ─── /clinician/.../toolkit ───────────▶ (his DB: which strategies the clinician approved)
 ```
 
-The laptop runs both servers. The phone only talks to his backend. **This service still stores nothing:** each patient's coach model and voiceprint live in his database, encrypted, and come in with each request.
+The laptop runs both servers. The phone only talks to his backend. **This service still stores nothing.** Vera's database keeps each patient's coach data and voiceprint, encrypted, and sends them with each request. For the coach, what's saved is numbers, strategy ids and ratings only: no sound, photos, transcripts or journal text.
 
 ## 2. Setup
 
@@ -83,6 +83,8 @@ In his app: Settings → Demo tools → Pretend badge, address `http://<laptop-i
 
 **Why the dashboard will show fewer flags.** His mock flags "more episodes after short sleep" for Alex, Jordan and Sam. On those 60 days the real gap isn't strong enough to rule out chance (p = 0.11, 0.15 and 0.62; Sam's rates are identical). Our CrossCheck and simulation work showed that a real personal pattern usually takes months of data, so the service only flags one that passes the test and shows up in both halves. Theme shifts, top triggers and the distress change still appear. For the demo, either seed a stronger or longer sleep pattern (about 120 days) or say on stage that Vera waits for enough data before flagging anything.
 
+**Dec 22 (branch `demo-night`).** In his app breathing now comes right after the results, then one idea, then "Did that help?". His backend always sends `earbuds` and `check_shown` as false and leaves out `postpone`, so `music`, `check_reminder` and `postpone` are never suggested. A per-patient coach folder on this machine was considered and not built: his database already keeps each person's model apart, encrypted, and deletes it with the account.
+
 **Privacy.** The service stores nothing and logs only an endpoint name and error type on failure. Bad media gets 422, a missing model 503, and his backend shows "Vera couldn't check right now" for both.
 
 ## 4. The badge's Bluetooth side
@@ -93,7 +95,7 @@ Additions beyond his first spec (his `docs/BADGE_BLE_SPEC.md` is updated to matc
 - **Media URL** (`7e5a0007-...`, read): the badge's Wi-Fi address. The camera frame and last 15 s of sound are served there (Bluetooth is too slow: 15 s of audio is about 480 KB).
 - **Media Token** (`7e5a0008-...`, encrypted read): the `BADGE_TOKEN` that `/frame` and `/room_audio` check. Only a bonded phone can read it, so nobody types the token in.
 - **Media Key** (`7e5a0009-...`, encrypted read): 32 bytes. `/frame` and `/room_audio` are encrypted with it (XChaCha20-Poly1305, 24-byte nonce first, additional data `vera-badge|frame` / `vera-badge|room_audio`). It never crosses the Wi-Fi, so a sniffed token gets only ciphertext. `BadgeClient` (this repo's laptop app) takes it as `BADGE_MEDIA_KEY`. Without `BADGE_MEDIA_KEY`, `badge_server.py` makes a random one per start (fake mode prints it for his app's pretend badge setting).
-- **Breathing** on Haptic Command: `FE <inhale> <exhale> <cycles>`, times in 100 ms (default `FE 28 3C 06` = 4 s in, 6 s out, 6 breaths). **Stop:** `00` ends whatever is playing.
+- **Breathing** on Haptic Command (since Dec 22 his app sends `FF 05 14 14` at 0 s and 2 s of each in-breath instead, so nothing buzzes on the out-breath; the badge plays both): `FE <inhale> <exhale> <cycles>`, times in 100 ms (default `FE 28 3C 06` = 4 s in, 6 s out, 6 breaths). **Stop:** `00` ends whatever is playing.
 
 `integrations/vera-app/badgeMedia.ts` was adapted into his app as `mobile/src/badge/badgeMedia.ts` (type-checked, 4 s timeout, falls back to the phone's mic and camera). A badge photo on press is a setting in his app, off by default.
 
