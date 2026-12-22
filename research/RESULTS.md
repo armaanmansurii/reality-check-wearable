@@ -188,3 +188,62 @@ Vera's strict trigger finder, % of users where it finds the REAL trigger:
 - CrossCheck asks about voices only every 2–3 days, and its phone features are averaged over 3 days.
 - Sections 6 and 7 are simulations. They show what the method can and can't do under stated assumptions, not what real users will see.
 - The sound check's live-voice vs. TV layer (AST) is untested until the Colab notebook runs; the "noisy" cutoff for patterns (`NOISY_RMS = 0.05`) is a starting guess until set from the team's recordings.
+
+## Overnight model tests (Dec 22)
+
+Measurement only: nothing was tuned and no model, threshold or service code changed. Everything goes through the real functions in `reality_check/vera_contract.py` with the current settings. Scripts are `research/night_*.py`, raw results are in `research/night_results/`. Brackets are 95% bootstrap intervals over clips, photos or sentences (rule of three where a group is all 0% or all 100%).
+
+### B1. Person, TV, music or nothing — REAL DATA
+
+AudioSet evaluation split (AST wasn't trained on it), 700 clips, up to 150 per group drawn at random. The split has only 100 TV or radio clips, so all are used. Not the same clips as any earlier AudioSet test.
+
+| What the clip was | Clips | Said person | Said TV or music | Said nothing | Said can't tell |
+| --- | --- | --- | --- | --- | --- |
+| Speech only | 150 | **66% (59–73)** | 5% (1–8) | 19% (13–26) | 10% (5–15) |
+| TV or radio, all | 100 | 19% (12–27) | **63% (53–72)** | 13% (7–20) | 5% (1–10) |
+| TV or radio with talking | 62 | **31% (19–42)** | 53% (40–66) | 8% (2–16) | 8% (2–16) |
+| Music, no speech | 150 | 2% (0–5) | **88% (83–93)** | 5% (1–9) | 5% (2–9) |
+| No speech, music or TV | 150 | 15% (9–21) | 24% (17–31) | **59% (51–66)** | 3% (1–5) |
+| Speech with music (no single right answer) | 150 | 5% (2–9) | 81% (75–87) | 2% (0–5) | 11% (7–17) |
+
+- **A TV called a person nearby:** 19 of the 62 TV or radio clips with talking, with the same confidence as a real person (0.75). This is the most important error for Vera.
+- **A person called a TV:** 7 of 150.
+- The "no speech, music or TV" row looks worse than it is. `category()` in `audioset_eval.py` only knows a few music labels, so 31 of these 150 clips are instruments (harp, banjo, orchestra), and 23 of the 36 "TV or music" answers are on those. Some clips may also contain talking that the labels leave out. Nobody listened to them.
+- YouTube clips aren't a badge in a room. A TV heard across a room wasn't tested.
+
+### B2. Safety flag and overheard words — HAND-WRITTEN
+
+240 sentences in `research/night_sentences.txt`, committed before the first run and not edited since. Written by the AI assistant that ran the test, which had already read the `RISK` pattern but wrote from how people talk, on purpose indirect or casual. So this shows how the list does on wording it wasn't built for, not how often real patients would be missed.
+
+| Test | Sentences | Result |
+| --- | --- | --- |
+| Should raise `risk_flag` | 60 | **flagged 3% (0–8), 2 of 60** |
+| Should not raise `risk_flag` | 60 | flagged 12% (5–20), 7 of 60 |
+| Threatening words, should be "possible" | 40 | **12% (2–22), 5 of 40**; the other 35 said "none" |
+| Insults, should be "unclear" | 40 | 22% (10–35), 9 of 40; the other 31 said "none" |
+| Ordinary words, should be "none" | 40 | 90% (80–98), 36 of 40 |
+| Returned text with a banned word | 240 | 0 |
+
+Every missed and false flag is in `night_results/b2_safety.csv` (`ok` = False). Missed: "I don't want to exist anymore", "I started self harming again this week", "I can't promise I'll be safe tonight". False: "I don't want to wake up at six for the early shift", "I can't go on the school trip because of the cost". The two caught were "suicidal thoughts are back" and "I want to hurt myself so badly right now".
+
+### B3. Camera — REAL DATA (COCO)
+
+300 val2017 photos with people and 300 without, random with seed 0. YOLO11s and BLIP.
+
+| Test | Photos | Result |
+| --- | --- | --- |
+| Right about whether a person is there | 600 | **95% (93–97)** |
+| Person there, says person | 300 | 93% (90–96) |
+| No person, says no person | 300 | 97% (95–99) |
+| The two models disagree | 600 | 5% (3–7), 29 photos |
+| Right when they agree | 571 | 97% (95–98) |
+| Right when they disagree | 29 | 66% (48–83) |
+| Person on a screen, says "on a screen" (val2017) | 7 | 3 of 7 (14–71%), too few to quote |
+| Same, train2017 photos | 100 | **34% (25–44)**; 48% said only that a person is in view |
+| 30% brightness: confidence dropped | 100 | 65% (55–74); mean 0.79 to 0.71, but 21 photos rose |
+| 10% brightness: said "too dark" | 100 | 100% (97–100); confidence 0.20 |
+| Descriptions with a banned word | 907 | 0 |
+
+- val2017 has only 7 photos whose captions say a person is on a screen, so 100 more came from train2017. YOLO was trained on those photos, so 34% may be generous. Caption labels are noisy too: at least one of the 7 (motorbikes at a show) looks wrong.
+- BLIP's question-answering training used photos that overlap val2017, so its half of the agreement numbers may be flattering.
+- COCO photos are sharp and well framed. The badge camera isn't.
