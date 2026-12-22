@@ -1,0 +1,908 @@
+group,image_id,split,brightness,too_dark,says_person,says_on_screen,models_agree,confidence,banned_word,description
+dark_10,1000,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,7888,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,9891,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,17029,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,32735,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,35326,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,41888,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,42276,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,42889,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,43581,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,50828,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,51976,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,61268,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,78959,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,79969,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,80671,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,84031,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,85089,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,101884,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,124277,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,124798,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,125257,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,130599,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,136466,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,147745,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,157807,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,159684,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,171050,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,179112,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,184321,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,185157,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,188296,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,211069,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,213935,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,217400,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,226802,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,227898,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,240940,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,250137,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,264441,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,268729,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,274411,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,276284,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,278006,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,280710,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,291619,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,292908,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,295231,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,297343,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,298994,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,306733,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,309495,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,311392,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,314034,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,314709,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,322211,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,337498,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,341469,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,343076,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,346905,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,347456,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,352760,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,357816,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,368684,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,370677,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,375015,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,375430,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,379533,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,382009,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,383676,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,390826,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,405972,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,414795,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,415741,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,420281,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,420840,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,427160,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,434459,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,442836,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,449603,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,452122,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,457848,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,465179,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,475365,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,477288,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,480985,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,488166,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,496722,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,509403,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,513484,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,528578,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,537506,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,538236,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,542073,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,546964,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,553776,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,556498,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,565776,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,567197,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_10,577182,val2017,0.1,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,1000,val2017,0.3,False,True,False,True,0.7,False,The camera noticed a tennis racket and a handbag. 11 people are in view.
+dark_30,7888,val2017,0.3,False,True,False,False,0.45,False,"The camera noticed a clock. One person is in view, farther away."
+dark_30,9891,val2017,0.3,False,True,False,True,0.78,False,"The camera noticed a suitcase, a car and a backpack. 2 people are in view."
+dark_30,17029,val2017,0.3,False,False,False,True,0.86,False,"The camera noticed a frisbee, a dog and a car. No people in view."
+dark_30,32735,val2017,0.3,False,True,False,True,0.88,False,The camera noticed a skis. 2 people are in view.
+dark_30,35326,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,41888,val2017,0.3,False,False,False,True,0.92,False,The camera noticed a bird. No people in view.
+dark_30,42276,val2017,0.3,False,False,False,False,0.45,False,The camera noticed a toilet. No people in view.
+dark_30,42889,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,43581,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,50828,val2017,0.3,False,False,False,True,0.86,False,The camera noticed a bed and a chair. No people in view.
+dark_30,51976,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,61268,val2017,0.3,False,True,False,False,0.45,False,"The camera noticed a train. One person is in view, farther away."
+dark_30,78959,val2017,0.3,False,False,False,True,0.75,False,The camera noticed a vase. No people in view.
+dark_30,79969,val2017,0.3,False,True,False,True,0.91,False,The camera didn't pick out any clear objects. 4 people are in view.
+dark_30,80671,val2017,0.3,False,True,False,True,0.81,False,"The camera noticed a skis. One person is in view, close by."
+dark_30,84031,val2017,0.3,False,True,False,True,0.9,False,The camera noticed a baseball glove. 3 people are in view.
+dark_30,85089,val2017,0.3,False,True,False,True,0.81,False,"The camera noticed a glass. One person is in view, farther away."
+dark_30,101884,val2017,0.3,False,False,False,True,0.59,False,The camera noticed a clock and a truck. No people in view.
+dark_30,124277,val2017,0.3,False,False,False,True,0.92,False,The camera noticed a train. No people in view.
+dark_30,124798,val2017,0.3,False,False,False,True,0.91,False,The camera noticed a bus and a car. No people in view.
+dark_30,125257,val2017,0.3,False,True,False,True,0.72,False,"The camera noticed a snowboard. One person is in view, farther away."
+dark_30,130599,val2017,0.3,False,True,False,True,0.66,False,"The camera noticed a giraffe. One person is in view, close by."
+dark_30,136466,val2017,0.3,False,False,False,True,0.97,False,The camera noticed a oven. No people in view.
+dark_30,147745,val2017,0.3,False,False,False,True,0.92,False,The camera noticed a truck. No people in view.
+dark_30,157807,val2017,0.3,False,False,False,True,0.74,False,"The camera noticed a cat, a toilet and a sink. No people in view."
+dark_30,159684,val2017,0.3,False,False,False,True,0.86,False,The camera noticed a train and a clock. No people in view.
+dark_30,171050,val2017,0.3,False,False,False,True,0.97,False,The camera noticed a fire hydrant. No people in view.
+dark_30,179112,val2017,0.3,False,True,False,True,0.93,False,"The camera noticed a phone. One person is in view, close by."
+dark_30,184321,val2017,0.3,False,False,False,True,0.92,False,The camera noticed a train. No people in view.
+dark_30,185157,val2017,0.3,False,False,False,False,0.45,False,The camera noticed a bicycle. No people in view.
+dark_30,188296,val2017,0.3,False,True,False,True,0.64,False,The camera noticed a car and a baseball glove. 7 people are in view.
+dark_30,211069,val2017,0.3,False,False,False,True,0.93,False,The camera noticed a giraffe. No people in view.
+dark_30,213935,val2017,0.3,False,False,False,True,0.92,False,The camera noticed a orange and a apple. No people in view.
+dark_30,217400,val2017,0.3,False,False,False,True,0.87,False,The camera noticed a train. No people in view.
+dark_30,226802,val2017,0.3,False,True,False,True,0.84,False,The camera noticed a car and a bus. 7 people are in view.
+dark_30,227898,val2017,0.3,False,True,False,True,0.74,False,The camera noticed a horse and a car. 4 people are in view.
+dark_30,240940,val2017,0.3,False,False,False,True,0.88,False,"The camera noticed a TV, a cat, a refrigerator and a book. No people in view."
+dark_30,250137,val2017,0.3,False,True,False,True,0.8,False,The camera noticed a umbrella. 6 people are in view.
+dark_30,264441,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,268729,val2017,0.3,False,False,False,True,0.89,False,The camera noticed a zebra and a giraffe. No people in view.
+dark_30,274411,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,276284,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,278006,val2017,0.3,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+dark_30,280710,val2017,0.3,False,True,False,True,0.83,False,"The camera noticed a bus, a handbag and a backpack. 7 people are in view."
+dark_30,291619,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,292908,val2017,0.3,False,True,False,True,0.63,False,"The camera noticed a surfboard. One person is in view, farther away."
+dark_30,295231,val2017,0.3,False,False,False,True,0.84,False,The camera noticed a sheep. No people in view.
+dark_30,297343,val2017,0.3,False,False,False,True,0.96,False,The camera noticed a stop sign. No people in view.
+dark_30,298994,val2017,0.3,False,False,False,True,0.67,False,The camera noticed a book and a carrot. No people in view.
+dark_30,306733,val2017,0.3,False,False,False,True,0.47,False,The camera noticed a bottle and a plant. No people in view.
+dark_30,309495,val2017,0.3,False,False,False,True,0.9,False,The camera noticed a toilet. No people in view.
+dark_30,311392,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,314034,val2017,0.3,False,False,False,True,0.74,False,The camera noticed a cow and a bird. No people in view.
+dark_30,314709,val2017,0.3,False,True,False,True,0.87,False,"The camera noticed a skis. One person is in view, farther away."
+dark_30,322211,val2017,0.3,False,False,False,True,0.88,False,The camera noticed a donut. No people in view.
+dark_30,337498,val2017,0.3,False,False,False,True,0.72,False,"The camera noticed a pizza, a cup and a table. No people in view."
+dark_30,341469,val2017,0.3,False,True,False,True,0.76,False,"The camera noticed a suitcase and a bicycle. One person is in view, close by."
+dark_30,343076,val2017,0.3,False,False,False,True,0.71,False,The camera noticed a cat and a mouse. No people in view.
+dark_30,346905,val2017,0.3,False,False,False,True,0.96,False,The camera noticed a elephant. No people in view.
+dark_30,347456,val2017,0.3,False,False,False,True,0.93,False,The camera noticed a elephant. No people in view.
+dark_30,352760,val2017,0.3,False,True,False,True,0.9,False,"The camera noticed a skis. One person is in view, close by."
+dark_30,357816,val2017,0.3,False,True,False,True,0.76,False,"The camera noticed a ball, a baseball bat, a car and a umbrella. 4 people are in view."
+dark_30,368684,val2017,0.3,False,False,False,True,0.91,False,"The camera noticed a laptop, a TV and a chair. No people in view."
+dark_30,370677,val2017,0.3,False,True,False,True,0.67,False,The camera noticed a donut. 3 people are in view.
+dark_30,375015,val2017,0.3,False,False,False,True,0.36,False,The camera noticed a bird. No people in view.
+dark_30,375430,val2017,0.3,False,False,False,True,0.86,False,The camera noticed a sandwich and a chair. No people in view.
+dark_30,379533,val2017,0.3,False,False,False,True,0.93,False,The camera noticed a zebra and a elephant. No people in view.
+dark_30,382009,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,383676,val2017,0.3,False,False,False,True,0.91,False,The camera noticed a giraffe. No people in view.
+dark_30,390826,val2017,0.3,False,True,False,True,0.82,False,"The camera noticed a ball. One person is in view, close by."
+dark_30,405972,val2017,0.3,False,False,False,True,0.93,False,The camera noticed a elephant. No people in view.
+dark_30,414795,val2017,0.3,False,True,False,True,0.91,False,The camera noticed a elephant. 6 people are in view.
+dark_30,415741,val2017,0.3,False,False,False,True,0.64,False,"The camera noticed a bed, a book, a chair and a TV. No people in view."
+dark_30,420281,val2017,0.3,False,True,False,True,0.91,False,The camera noticed a hot dog. 4 people are in view.
+dark_30,420840,val2017,0.3,False,True,False,True,0.77,False,"The camera noticed a chair, a table and a cake. One person is in view, close by."
+dark_30,427160,val2017,0.3,False,True,False,True,0.83,False,The camera noticed a baseball glove. 3 people are in view.
+dark_30,434459,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,442836,val2017,0.3,False,True,False,True,0.86,False,The camera noticed a frisbee. 3 people are in view.
+dark_30,449603,val2017,0.3,False,True,False,True,0.86,False,"The camera didn't pick out any clear objects. One person is in view, farther away."
+dark_30,452122,val2017,0.3,False,False,False,True,0.93,False,The camera noticed a airplane. No people in view.
+dark_30,457848,val2017,0.3,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+dark_30,465179,val2017,0.3,False,True,False,True,0.8,False,"The camera noticed a toothbrush. One person is in view, close by."
+dark_30,475365,val2017,0.3,False,False,False,True,0.88,False,The camera noticed a truck. No people in view.
+dark_30,477288,val2017,0.3,False,True,False,True,0.84,False,The camera noticed a umbrella. 7 people are in view.
+dark_30,480985,val2017,0.3,False,True,False,True,0.67,False,The camera noticed a motorcycle. 4 people are in view.
+dark_30,488166,val2017,0.3,False,True,False,True,0.84,False,"The camera noticed a table, a pizza and a cup. One person is in view, close by."
+dark_30,496722,val2017,0.3,False,False,False,True,0.7,False,The camera noticed a parking meter and a car. No people in view.
+dark_30,509403,val2017,0.3,False,True,False,True,0.88,False,The camera noticed a dog and a frisbee. 3 people are in view.
+dark_30,513484,val2017,0.3,False,False,False,True,0.96,False,The camera noticed a bear. No people in view.
+dark_30,528578,val2017,0.3,False,False,False,True,0.72,False,The camera noticed a clock. No people in view.
+dark_30,537506,val2017,0.3,False,True,False,True,0.8,False,"The camera noticed a umbrella, a car, a bowl and a apple. 3 people are in view."
+dark_30,538236,val2017,0.3,False,True,False,True,0.61,False,"The camera noticed a donut. One person is in view, farther away."
+dark_30,542073,val2017,0.3,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+dark_30,546964,val2017,0.3,False,True,False,True,0.83,False,"The camera noticed a chair, a couch, a vase and a plant. 5 people are in view."
+dark_30,553776,val2017,0.3,False,True,False,True,0.88,False,"The camera noticed a motorcycle. One person is in view, close by."
+dark_30,556498,val2017,0.3,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+dark_30,565776,val2017,0.3,False,False,False,True,0.71,False,"The camera noticed a bowl, a oven, a plant and a cup. No people in view."
+dark_30,567197,val2017,0.3,False,False,False,True,0.47,False,The camera noticed a truck and a clock. No people in view.
+dark_30,577182,val2017,0.3,False,False,False,True,0.83,False,The camera noticed a bench and a bird. No people in view.
+no_people,285,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a bear. No people in view.
+no_people,2587,val2017,1.0,False,False,False,True,0.56,False,The camera noticed a banana. No people in view.
+no_people,6818,val2017,1.0,False,False,False,True,0.68,False,The camera noticed a toilet. No people in view.
+no_people,7574,val2017,1.0,False,False,False,True,0.87,False,"The camera noticed a refrigerator, a microwave, a bottle and a bowl. No people in view."
+no_people,7888,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a clock. No people in view.
+no_people,8629,val2017,1.0,False,False,False,True,0.62,False,"The camera noticed a pizza, a knife and a fork. No people in view."
+no_people,8762,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a traffic light. No people in view.
+no_people,15079,val2017,1.0,False,False,False,True,0.67,False,"The camera noticed a knife, a sandwich and a table. No people in view."
+no_people,17029,val2017,1.0,False,False,False,True,0.88,False,"The camera noticed a frisbee, a dog and a car. No people in view."
+no_people,18575,val2017,1.0,False,False,False,True,0.68,False,"The camera noticed a glass, a knife, a table and a orange. No people in view."
+no_people,18737,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a motorcycle. No people in view.
+no_people,23023,val2017,1.0,False,False,False,True,0.65,False,The camera noticed a suitcase and a handbag. No people in view.
+no_people,24919,val2017,1.0,False,False,False,True,0.71,False,The camera noticed a elephant and a bird. No people in view.
+no_people,26564,val2017,1.0,False,False,False,True,0.9,False,"The camera noticed a mouse, a laptop, a TV and a keyboard. No people in view."
+no_people,26926,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a fire hydrant and a car. No people in view.
+no_people,28452,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a refrigerator and a bottle. No people in view.
+no_people,29596,val2017,1.0,False,False,False,True,0.91,False,"The camera noticed a couch, a TV, a chair and a table. No people in view."
+no_people,29675,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a hot dog. No people in view.
+no_people,31269,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a zebra. No people in view.
+no_people,32811,val2017,1.0,False,False,False,True,0.77,False,The camera noticed a bird and a TV. No people in view.
+no_people,34760,val2017,1.0,False,False,False,True,0.78,False,"The camera noticed a sink, a toilet and a bottle. No people in view."
+no_people,34873,val2017,1.0,False,False,False,True,0.64,False,"The camera noticed a chair, a bowl, a bottle and a oven. No people in view."
+no_people,35326,val2017,1.0,False,False,False,True,0.57,False,The camera noticed a oven. No people in view.
+no_people,35770,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,38070,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a toilet. No people in view.
+no_people,38825,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a zebra. No people in view.
+no_people,40471,val2017,1.0,False,False,False,True,0.61,False,"The camera noticed a refrigerator, a oven, a banana and a bowl. No people in view."
+no_people,41633,val2017,1.0,False,False,False,True,0.74,False,The camera noticed a truck and a car. No people in view.
+no_people,41888,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a bird. No people in view.
+no_people,42276,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a toilet and a plant. No people in view.
+no_people,42889,val2017,1.0,False,False,False,True,0.76,False,"The camera noticed a keyboard, a teddy bear and a phone. No people in view."
+no_people,43581,val2017,1.0,False,False,False,True,0.64,False,"The camera noticed a pizza, a fork, a table and a knife. No people in view."
+no_people,46031,val2017,1.0,False,False,False,True,0.94,False,"The camera noticed a laptop, a mouse, a keyboard and a TV. No people in view."
+no_people,49810,val2017,1.0,False,False,False,True,0.61,False,The camera noticed a cat and a bench. No people in view.
+no_people,50828,val2017,1.0,False,False,False,True,0.82,False,"The camera noticed a bed, a chair and a suitcase. No people in view."
+no_people,58636,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,64495,val2017,1.0,False,False,False,True,0.74,False,The camera noticed a parking meter. No people in view.
+no_people,65485,val2017,1.0,False,False,False,True,0.82,False,The camera noticed a dog and a truck. No people in view.
+no_people,66817,val2017,1.0,False,False,False,True,0.46,False,"The camera noticed a cup, a spoon and a table. No people in view."
+no_people,66926,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a donut. No people in view.
+no_people,68765,val2017,1.0,False,False,False,True,0.97,False,The camera noticed a mouse and a keyboard. No people in view.
+no_people,70158,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a zebra. No people in view.
+no_people,70774,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a motorcycle. No people in view.
+no_people,71451,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a bed. No people in view.
+no_people,78426,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a cat. No people in view.
+no_people,78959,val2017,1.0,False,False,False,True,0.41,False,The camera noticed a banana. No people in view.
+no_people,82846,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a bus. No people in view.
+no_people,84664,val2017,1.0,False,False,False,True,0.6,False,"The camera noticed a bowl, a cup, a table and a sandwich. No people in view."
+no_people,87875,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a fire hydrant. No people in view.
+no_people,89271,val2017,1.0,False,False,False,True,0.71,False,The camera noticed a cat. No people in view.
+no_people,89880,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a dog. No people in view.
+no_people,91619,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a stop sign. No people in view.
+no_people,91779,val2017,1.0,False,False,False,True,0.87,False,"The camera noticed a cup, a bowl, a hot dog and a chair. No people in view."
+no_people,92124,val2017,1.0,False,False,False,True,0.8,False,"The camera noticed a toilet, a sink and a bottle. No people in view."
+no_people,95786,val2017,1.0,False,False,False,True,0.7,False,The camera noticed a cup and a vase. No people in view.
+no_people,98839,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a cat and a TV. No people in view.
+no_people,101787,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a airplane. No people in view.
+no_people,101884,val2017,1.0,False,False,False,True,0.71,False,The camera noticed a clock and a car. No people in view.
+no_people,106048,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a bus. No people in view.
+no_people,106389,val2017,1.0,False,False,False,True,0.58,False,"The camera noticed a cat, a book and a chair. No people in view."
+no_people,106563,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a clock. No people in view.
+no_people,109441,val2017,1.0,False,False,False,True,0.58,False,The camera noticed a traffic light and a fire hydrant. No people in view.
+no_people,110211,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a zebra. No people in view.
+no_people,111951,val2017,1.0,False,False,False,True,0.76,False,The camera noticed a sink and a toilet. No people in view.
+no_people,112378,val2017,1.0,False,False,False,True,0.48,False,"The camera noticed a bench, a banana, a chair and a apple. No people in view."
+no_people,112634,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a giraffe. No people in view.
+no_people,116589,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a zebra. No people in view.
+no_people,119452,val2017,1.0,False,False,False,True,0.79,False,"The camera noticed a banana, a orange and a apple. No people in view."
+no_people,120853,val2017,1.0,False,False,False,True,0.85,False,"The camera noticed a cup, a bottle, a bowl and a phone. No people in view."
+no_people,122745,val2017,1.0,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+no_people,124277,val2017,1.0,False,False,False,True,0.69,False,The camera noticed a train and a car. No people in view.
+no_people,124636,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a cow. No people in view.
+no_people,125072,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a cow. No people in view.
+no_people,127476,val2017,1.0,False,False,False,False,0.45,False,"The camera noticed a pizza, a table and a bottle. No people in view."
+no_people,129054,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a zebra. No people in view.
+no_people,130613,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a carrot. No people in view.
+no_people,131431,val2017,1.0,False,False,False,True,0.9,False,The camera noticed a clock. No people in view.
+no_people,134096,val2017,1.0,False,False,False,True,0.71,False,"The camera noticed a cat, a cup and a sink. No people in view."
+no_people,134112,val2017,1.0,False,False,False,True,0.85,False,"The camera noticed a laptop, a dog and a bed. No people in view."
+no_people,136466,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a oven. No people in view.
+no_people,136772,val2017,1.0,False,False,False,True,0.85,False,The camera noticed a bowl and a orange. No people in view.
+no_people,137576,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a truck and a cow. No people in view.
+no_people,139684,val2017,1.0,False,False,False,True,0.86,False,"The camera noticed a TV, a chair, a couch and a book. No people in view."
+no_people,147745,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a truck. No people in view.
+no_people,151516,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a dog. No people in view.
+no_people,152740,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a cow. No people in view.
+no_people,153343,val2017,1.0,False,False,False,True,0.77,False,The camera noticed a teddy bear. No people in view.
+no_people,154947,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a sheep. No people in view.
+no_people,155179,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a cake. No people in view.
+no_people,155443,val2017,1.0,False,False,False,True,0.85,False,The camera noticed a train. No people in view.
+no_people,157124,val2017,1.0,False,False,False,True,0.51,False,The camera noticed a sink. No people in view.
+no_people,157213,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a elephant. No people in view.
+no_people,157807,val2017,1.0,False,False,False,True,0.83,False,"The camera noticed a cat, a toilet and a sink. No people in view."
+no_people,159684,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a train and a clock. No people in view.
+no_people,159977,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a giraffe and a zebra. No people in view.
+no_people,160666,val2017,1.0,False,False,False,True,0.97,False,The camera noticed a toothbrush. No people in view.
+no_people,165257,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,165336,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a giraffe. No people in view.
+no_people,165351,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,165500,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a bear. No people in view.
+no_people,167540,val2017,1.0,False,False,False,True,0.97,False,The camera noticed a airplane. No people in view.
+no_people,170893,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a dog and a toilet. No people in view.
+no_people,171050,val2017,1.0,False,False,False,True,0.98,False,The camera noticed a fire hydrant. No people in view.
+no_people,173033,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a bear. No people in view.
+no_people,183104,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a giraffe. No people in view.
+no_people,184321,val2017,1.0,False,False,False,True,0.69,False,The camera noticed a train and a traffic light. No people in view.
+no_people,185157,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a bicycle. No people in view.
+no_people,186929,val2017,1.0,False,False,False,True,0.72,False,The camera noticed a orange. No people in view.
+no_people,188906,val2017,1.0,False,False,False,True,0.63,False,The camera noticed a sandwich. No people in view.
+no_people,190648,val2017,1.0,False,False,False,True,0.81,False,The camera noticed a bed and a chair. No people in view.
+no_people,193884,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a stop sign. No people in view.
+no_people,194940,val2017,1.0,False,False,False,True,0.86,False,"The camera noticed a bowl, a cup, a carrot and a broccoli. No people in view."
+no_people,196185,val2017,1.0,False,True,False,True,0.66,False,"The camera noticed a airplane. One person is in view, farther away."
+no_people,199681,val2017,1.0,False,False,False,True,0.54,False,The camera noticed a dog and a microwave. No people in view.
+no_people,203317,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a bicycle. No people in view.
+no_people,203488,val2017,1.0,False,False,False,True,0.77,False,"The camera noticed a parking meter, a bench and a car. No people in view."
+no_people,207538,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a microwave. No people in view.
+no_people,207585,val2017,1.0,False,False,False,True,0.86,False,The camera noticed a teddy bear. No people in view.
+no_people,210520,val2017,1.0,False,False,False,True,0.88,False,"The camera noticed a cup, a spoon, a glass and a bowl. No people in view."
+no_people,211069,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a giraffe. No people in view.
+no_people,212072,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a stop sign. No people in view.
+no_people,213422,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a bed and a chair. No people in view.
+no_people,213935,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a orange and a apple. No people in view.
+no_people,214200,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a stop sign and a car. No people in view.
+no_people,221708,val2017,1.0,False,False,False,True,0.81,False,"The camera noticed a refrigerator, a chair, a table and a oven. No people in view."
+no_people,222317,val2017,1.0,False,False,False,True,0.65,False,"The camera noticed a dog, a couch and a remote. No people in view."
+no_people,223789,val2017,1.0,False,False,False,True,0.84,False,The camera noticed a sink. No people in view.
+no_people,225532,val2017,1.0,False,False,False,True,0.84,False,The camera noticed a car. No people in view.
+no_people,226058,val2017,1.0,False,False,False,True,0.81,False,The camera noticed a teddy bear and a couch. No people in view.
+no_people,228981,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a phone. No people in view.
+no_people,232244,val2017,1.0,False,True,False,False,0.45,False,"The camera noticed a elephant. One person is in view, close by."
+no_people,232646,val2017,1.0,False,False,False,True,0.78,False,The camera noticed a stop sign and a bench. No people in view.
+no_people,234779,val2017,1.0,False,False,False,True,0.7,False,The camera noticed a sandwich and a chair. No people in view.
+no_people,235064,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a bear. No people in view.
+no_people,239843,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a stop sign. No people in view.
+no_people,240940,val2017,1.0,False,False,False,True,0.89,False,"The camera noticed a TV, a cat and a refrigerator. No people in view."
+no_people,255824,val2017,1.0,False,False,False,True,0.59,False,"The camera noticed a cup, a table and a donut. No people in view."
+no_people,259382,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a giraffe. No people in view.
+no_people,260657,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,261796,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,262440,val2017,1.0,False,False,False,True,0.86,False,The camera noticed a toilet. No people in view.
+no_people,263474,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a toilet. No people in view.
+no_people,264441,val2017,1.0,False,False,False,True,0.7,False,The camera noticed a cat and a couch. No people in view.
+no_people,267300,val2017,1.0,False,False,False,True,0.61,False,"The camera noticed a plant, a dog, a table and a banana. No people in view."
+no_people,267933,val2017,1.0,False,False,False,True,0.65,False,The camera noticed a cow. No people in view.
+no_people,276284,val2017,1.0,False,False,False,True,0.73,False,"The camera noticed a motorcycle, a car and a truck. No people in view."
+no_people,278006,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,293245,val2017,1.0,False,False,False,True,0.82,False,The camera noticed a motorcycle and a plant. No people in view.
+no_people,295231,val2017,1.0,False,False,False,True,0.75,False,The camera noticed a sheep. No people in view.
+no_people,295797,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a clock. No people in view.
+no_people,296284,val2017,1.0,False,False,False,True,0.55,False,The camera noticed a teddy bear. No people in view.
+no_people,297343,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a stop sign. No people in view.
+no_people,298697,val2017,1.0,False,False,False,True,0.7,False,The camera noticed a cow. No people in view.
+no_people,298994,val2017,1.0,False,False,False,True,0.84,False,The camera noticed a carrot and a book. No people in view.
+no_people,299609,val2017,1.0,False,False,False,True,0.9,False,The camera noticed a horse. No people in view.
+no_people,300155,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a bird. No people in view.
+no_people,302165,val2017,1.0,False,False,False,True,0.66,False,The camera noticed a cow and a clock. No people in view.
+no_people,306733,val2017,1.0,False,False,False,True,0.55,False,"The camera noticed a bottle, a plant and a sink. No people in view."
+no_people,308193,val2017,1.0,False,False,False,True,0.9,False,The camera noticed a clock. No people in view.
+no_people,308753,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a bear. No people in view.
+no_people,309452,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a bird. No people in view.
+no_people,309495,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a toilet. No people in view.
+no_people,309938,val2017,1.0,False,True,False,False,0.45,False,"The camera noticed a book and a cat. One person is in view, farther away."
+no_people,311909,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a bus. No people in view.
+no_people,313783,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a fork and a carrot. No people in view.
+no_people,314034,val2017,1.0,False,False,False,True,0.77,False,The camera noticed a cow and a bird. No people in view.
+no_people,322211,val2017,1.0,False,False,False,True,0.82,False,The camera noticed a donut. No people in view.
+no_people,324715,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a scissors and a laptop. No people in view.
+no_people,328959,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a toilet. No people in view.
+no_people,329319,val2017,1.0,False,False,False,True,0.84,False,The camera noticed a cat and a bench. No people in view.
+no_people,331569,val2017,1.0,False,False,False,True,0.67,False,The camera noticed a cup and a table. No people in view.
+no_people,333069,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a giraffe. No people in view.
+no_people,335529,val2017,1.0,False,False,False,True,0.74,False,The camera noticed a bench and a boat. No people in view.
+no_people,337498,val2017,1.0,False,False,False,True,0.72,False,"The camera noticed a pizza, a cup and a table. No people in view."
+no_people,339442,val2017,1.0,False,False,False,True,0.9,False,The camera noticed a sandwich. No people in view.
+no_people,342006,val2017,1.0,False,False,False,True,0.64,False,The camera noticed a clock and a boat. No people in view.
+no_people,343076,val2017,1.0,False,False,False,True,0.75,False,The camera noticed a cat and a mouse. No people in view.
+no_people,343934,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a motorcycle. No people in view.
+no_people,344614,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a clock. No people in view.
+no_people,346638,val2017,1.0,False,False,False,True,0.94,False,"The camera noticed a mouse, a bottle, a keyboard and a TV. No people in view."
+no_people,346905,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a elephant. No people in view.
+no_people,347163,val2017,1.0,False,False,False,True,0.97,False,The camera noticed a stop sign. No people in view.
+no_people,347456,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a elephant. No people in view.
+no_people,348243,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a horse. No people in view.
+no_people,351331,val2017,1.0,False,False,False,True,0.86,False,"The camera noticed a fork, a pizza and a table. No people in view."
+no_people,351589,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a bench. No people in view.
+no_people,352900,val2017,1.0,False,False,False,True,0.87,False,"The camera noticed a fork, a broccoli, a knife and a table. No people in view."
+no_people,354829,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a car. No people in view.
+no_people,355905,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a dog. No people in view.
+no_people,359937,val2017,1.0,False,False,False,True,0.97,False,The camera noticed a bus. No people in view.
+no_people,360325,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a sheep. No people in view.
+no_people,364587,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a train. No people in view.
+no_people,366178,val2017,1.0,False,False,False,True,0.85,False,The camera noticed a fire hydrant and a car. No people in view.
+no_people,366611,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a dog and a ball. No people in view.
+no_people,368684,val2017,1.0,False,False,False,True,0.92,False,"The camera noticed a laptop, a TV and a chair. No people in view."
+no_people,368982,val2017,1.0,False,False,False,True,0.62,False,"The camera noticed a scissors, a knife and a handbag. No people in view."
+no_people,369370,val2017,1.0,False,False,False,True,0.62,False,"The camera noticed a sandwich, a broccoli and a orange. No people in view."
+no_people,372466,val2017,1.0,False,True,False,False,0.45,False,"The camera noticed a mouse, a keyboard, a chair and a cup. One person is in view, farther away."
+no_people,375015,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a bear. No people in view.
+no_people,375430,val2017,1.0,False,False,False,True,0.7,False,"The camera noticed a sandwich, a chair and a table. No people in view."
+no_people,376284,val2017,1.0,False,False,False,True,0.87,False,"The camera noticed a car, a fire hydrant and a truck. No people in view."
+no_people,376478,val2017,1.0,False,False,False,True,0.71,False,The camera noticed a vase and a table. No people in view.
+no_people,378453,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a zebra. No people in view.
+no_people,378605,val2017,1.0,False,False,False,True,0.77,False,"The camera noticed a donut, a cup and a table. No people in view."
+no_people,379533,val2017,1.0,False,False,False,True,0.78,False,"The camera noticed a zebra, a elephant and a bird. No people in view."
+no_people,383676,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a giraffe. No people in view.
+no_people,384527,val2017,1.0,False,False,False,True,0.75,False,"The camera noticed a chair, a cup, a vase and a table. No people in view."
+no_people,385205,val2017,1.0,False,False,False,True,0.55,False,The camera noticed a cat and a clock. No people in view.
+no_people,386210,val2017,1.0,False,False,False,True,0.78,False,The camera noticed a car and a plant. No people in view.
+no_people,390301,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a fire hydrant. No people in view.
+no_people,392818,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a dog. No people in view.
+no_people,392933,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a giraffe. No people in view.
+no_people,393282,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a giraffe. No people in view.
+no_people,394611,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a giraffe. No people in view.
+no_people,396580,val2017,1.0,False,False,False,True,0.78,False,The camera noticed a boat. No people in view.
+no_people,398652,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a plant. No people in view.
+no_people,400082,val2017,1.0,False,False,False,True,0.87,False,"The camera noticed a cup, a hot dog, a table and a spoon. No people in view."
+no_people,403817,val2017,1.0,False,False,False,True,0.72,False,"The camera noticed a cat, a laptop and a TV. No people in view."
+no_people,405306,val2017,1.0,False,False,False,True,0.57,False,The camera noticed a cat and a bed. No people in view.
+no_people,405972,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a elephant. No people in view.
+no_people,409630,val2017,1.0,False,False,False,True,0.94,False,"The camera noticed a keyboard, a mouse and a laptop. No people in view."
+no_people,415741,val2017,1.0,False,False,False,True,0.65,False,"The camera noticed a bed, a book and a chair. No people in view."
+no_people,417043,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a bench. No people in view.
+no_people,419096,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a train. No people in view.
+no_people,423944,val2017,1.0,False,True,False,True,0.9,False,The camera didn't pick out any clear objects. 2 people are in view.
+no_people,428280,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a laptop and a chair. No people in view.
+no_people,429011,val2017,1.0,False,True,False,True,0.69,False,"The camera noticed a car, a truck and a parking meter. One person is in view, farther away."
+no_people,429530,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a vase. No people in view.
+no_people,430871,val2017,1.0,False,False,False,True,0.67,False,The camera noticed a parking meter and a traffic light. No people in view.
+no_people,431140,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a sink and a toilet. No people in view.
+no_people,433774,val2017,1.0,False,False,False,True,0.67,False,"The camera noticed a parking meter, a traffic light and a car. No people in view."
+no_people,436315,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a pizza. No people in view.
+no_people,437898,val2017,1.0,False,False,False,True,0.85,False,"The camera noticed a refrigerator, a oven, a cup and a sink. No people in view."
+no_people,438017,val2017,1.0,False,False,False,True,0.61,False,"The camera noticed a car, a truck and a traffic light. No people in view."
+no_people,442822,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a boat. No people in view.
+no_people,443303,val2017,1.0,False,False,False,True,0.69,False,"The camera noticed a cat, a suitcase and a book. No people in view."
+no_people,443498,val2017,1.0,False,True,False,False,0.45,False,"The camera noticed a bus. One person is in view, farther away."
+no_people,447342,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a bus and a car. No people in view.
+no_people,447522,val2017,1.0,False,False,False,True,0.66,False,The camera noticed a broccoli and a carrot. No people in view.
+no_people,452122,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a airplane. No people in view.
+no_people,460229,val2017,1.0,False,False,False,True,0.82,False,"The camera noticed a stop sign, a traffic light, a car and a truck. No people in view."
+no_people,461573,val2017,1.0,False,False,False,True,0.83,False,The camera noticed a bench. No people in view.
+no_people,463647,val2017,1.0,False,False,False,True,0.81,False,The camera noticed a truck. No people in view.
+no_people,466256,val2017,1.0,False,False,False,True,0.85,False,The camera noticed a fork and a carrot. No people in view.
+no_people,469652,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a giraffe. No people in view.
+no_people,472030,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a bench and a backpack. No people in view.
+no_people,475223,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a bird. No people in view.
+no_people,475365,val2017,1.0,False,False,False,True,0.69,False,The camera noticed a truck and a train. No people in view.
+no_people,475678,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a suitcase. No people in view.
+no_people,477118,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,482978,val2017,1.0,False,False,False,True,0.85,False,The camera noticed a train and a chair. No people in view.
+no_people,484296,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a zebra. No people in view.
+no_people,488075,val2017,1.0,False,False,False,True,0.85,False,"The camera noticed a microwave, a chair, a apple and a refrigerator. No people in view."
+no_people,488385,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a motorcycle. No people in view.
+no_people,491470,val2017,1.0,False,False,False,True,0.69,False,The camera noticed a bench and a traffic light. No people in view.
+no_people,491683,val2017,1.0,False,False,False,True,0.73,False,The camera noticed a horse and a train. No people in view.
+no_people,493799,val2017,1.0,False,False,False,True,0.86,False,"The camera noticed a carrot, a fork, a table and a donut. No people in view."
+no_people,496722,val2017,1.0,False,False,False,True,0.77,False,The camera noticed a parking meter and a car. No people in view.
+no_people,498463,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a refrigerator and a microwave. No people in view.
+no_people,500049,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a airplane. No people in view.
+no_people,500211,val2017,1.0,False,False,False,True,0.84,False,The camera noticed a umbrella. No people in view.
+no_people,500826,val2017,1.0,False,False,False,True,0.63,False,The camera noticed a traffic light. No people in view.
+no_people,505169,val2017,1.0,False,False,False,True,0.71,False,The camera noticed a toilet. No people in view.
+no_people,507081,val2017,1.0,False,False,False,True,0.42,False,The camera noticed a oven and a chair. No people in view.
+no_people,507893,val2017,1.0,False,False,False,True,0.76,False,The camera noticed a toilet and a sink. No people in view.
+no_people,509258,val2017,1.0,False,False,False,True,0.58,False,The camera noticed a bench and a chair. No people in view.
+no_people,509824,val2017,1.0,False,False,False,True,0.8,False,"The camera noticed a couch, a vase, a book and a bowl. No people in view."
+no_people,512403,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a vase and a plant. No people in view.
+no_people,513484,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a bear. No people in view.
+no_people,514914,val2017,1.0,False,False,False,True,0.88,False,The camera noticed a toilet and a sink. No people in view.
+no_people,516804,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a bus. No people in view.
+no_people,516916,val2017,1.0,False,False,False,True,0.93,False,"The camera noticed a keyboard, a laptop, a chair and a TV. No people in view."
+no_people,517687,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a phone. No people in view.
+no_people,519039,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a truck. No people in view.
+no_people,519338,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a train. No people in view.
+no_people,521601,val2017,1.0,False,False,False,True,0.64,False,The camera noticed a donut and a toilet. No people in view.
+no_people,523782,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a truck. No people in view.
+no_people,525322,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a airplane. No people in view.
+no_people,525600,val2017,1.0,False,False,False,True,0.94,False,The camera noticed a giraffe. No people in view.
+no_people,534394,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a sheep and a car. No people in view.
+no_people,535578,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a sheep. No people in view.
+no_people,537053,val2017,1.0,False,False,False,True,0.93,False,The camera noticed a giraffe. No people in view.
+no_people,537812,val2017,1.0,False,False,False,True,0.67,False,"The camera noticed a toilet, a chair and a bottle. No people in view."
+no_people,540280,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a umbrella. No people in view.
+no_people,542073,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,543043,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a car and a boat. No people in view.
+no_people,544052,val2017,1.0,False,True,False,False,0.45,False,"The camera noticed a skateboard. One person is in view, close by."
+no_people,544605,val2017,1.0,False,False,False,True,0.62,False,The camera noticed a traffic light. No people in view.
+no_people,547816,val2017,1.0,False,False,False,True,0.67,False,"The camera noticed a toilet, a sink and a bottle. No people in view."
+no_people,551660,val2017,1.0,False,False,False,True,0.8,False,"The camera noticed a cup, a bowl, a broccoli and a spoon. No people in view."
+no_people,553339,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,556498,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+no_people,561366,val2017,1.0,False,False,False,True,0.81,False,The camera noticed a keyboard and a remote. No people in view.
+no_people,564280,val2017,1.0,False,False,False,True,0.84,False,"The camera noticed a dog, a couch, a remote and a laptop. No people in view."
+no_people,565776,val2017,1.0,False,False,False,True,0.77,False,"The camera noticed a bowl, a refrigerator, a oven and a cup. No people in view."
+no_people,566758,val2017,1.0,False,False,False,True,0.68,False,The camera noticed a bus and a car. No people in view.
+no_people,571943,val2017,1.0,False,False,False,True,0.95,False,The camera noticed a traffic light. No people in view.
+no_people,574810,val2017,1.0,False,False,False,True,0.91,False,The camera noticed a cat. No people in view.
+no_people,577182,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a bench and a bird. No people in view.
+no_people,579158,val2017,1.0,False,False,False,True,0.71,False,The camera noticed a airplane and a truck. No people in view.
+people,139,val2017,1.0,False,True,False,True,0.84,False,"The camera noticed a TV, a chair, a plant and a vase. One person is in view, farther away."
+people,1000,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a tennis racket. 11 people are in view.
+people,1296,val2017,1.0,False,True,False,True,0.81,False,The camera noticed a phone. 2 people are in view.
+people,1584,val2017,1.0,False,True,False,True,0.8,False,The camera noticed a bus. 3 people are in view.
+people,2261,val2017,1.0,False,True,False,True,0.7,False,"The camera didn't pick out any clear objects. One person is in view, farther away."
+people,9378,val2017,1.0,False,True,False,True,0.92,False,The camera noticed a frisbee. 4 people are in view.
+people,9590,val2017,1.0,False,True,False,True,0.8,False,"The camera noticed a bowl, a bottle, a cup and a clock. 5 people are in view."
+people,9891,val2017,1.0,False,True,False,True,0.81,False,"The camera noticed a suitcase, a backpack and a car. 2 people are in view."
+people,10707,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a couch, a bottle, a laptop and a cup. 3 people are in view."
+people,11051,val2017,1.0,False,True,False,True,0.86,False,The camera noticed a tie. 2 people are in view.
+people,12280,val2017,1.0,False,True,False,True,0.65,False,"The camera noticed a suitcase and a umbrella. One person is in view, farther away."
+people,16451,val2017,1.0,False,True,False,True,0.81,False,"The camera noticed a surfboard, a chair, a umbrella and a handbag. One person is in view, farther away."
+people,16598,val2017,1.0,False,True,False,True,0.71,False,"The camera noticed a phone. One person is in view, close by."
+people,17627,val2017,1.0,False,True,False,False,0.45,False,The camera noticed a car. 2 people are in view.
+people,19924,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a tie. One person is in view, close by."
+people,24567,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a hot dog and a chair. One person is in view, close by."
+people,25393,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a tie and a car. 2 people are in view.
+people,29187,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a horse. One person is in view, farther away."
+people,31322,val2017,1.0,False,False,False,True,0.67,False,The camera noticed a bird and a boat. No people in view.
+people,31620,val2017,1.0,False,True,False,True,0.64,False,The camera noticed a table and a chair. 3 people are in view.
+people,32038,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a pizza. One person is in view, farther away."
+people,32735,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a skis. 2 people are in view.
+people,36494,val2017,1.0,False,True,False,True,0.77,False,"The camera noticed a clock, a chair and a table. 10 people are in view."
+people,36660,val2017,1.0,False,True,False,True,0.92,False,The camera noticed a phone. 2 people are in view.
+people,37751,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a motorcycle. One person is in view, farther away."
+people,39951,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a tennis racket and a ball. One person is in view, close by."
+people,48396,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a cup, a cake, a table and a chair. 2 people are in view."
+people,50943,val2017,1.0,False,True,False,True,0.81,False,"The camera didn't pick out any clear objects. One person is in view, farther away."
+people,51938,val2017,1.0,False,True,False,True,0.88,False,The camera didn't pick out any clear objects. 6 people are in view.
+people,51976,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,52017,val2017,1.0,False,False,False,True,0.92,False,The camera noticed a airplane. No people in view.
+people,52891,val2017,1.0,False,False,False,True,0.96,False,The camera noticed a frisbee and a dog. No people in view.
+people,57150,val2017,1.0,False,True,False,True,0.79,False,"The camera noticed a teddy bear, a handbag and a backpack. 4 people are in view."
+people,58350,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a pizza, a knife and a couch. 2 people are in view."
+people,60090,val2017,1.0,False,True,False,True,0.79,False,The camera noticed a train. 3 people are in view.
+people,61268,val2017,1.0,False,True,False,True,0.74,False,"The camera noticed a train, a traffic light and a suitcase. One person is in view, farther away."
+people,61418,val2017,1.0,False,True,False,True,0.78,False,"The camera noticed a chair, a boat and a bench. 7 people are in view."
+people,65455,val2017,1.0,False,True,False,True,0.82,False,The camera noticed a giraffe. 4 people are in view.
+people,66706,val2017,1.0,False,False,False,True,0.55,False,"The camera noticed a cup, a bowl, a banana and a knife. No people in view."
+people,66771,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a cup, a phone, a bowl and a table. 2 people are in view."
+people,66886,val2017,1.0,False,True,False,True,0.92,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+people,67310,val2017,1.0,False,True,False,True,0.94,False,The camera noticed a skateboard. 4 people are in view.
+people,67616,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a car, a fire hydrant and a chair. 4 people are in view."
+people,68628,val2017,1.0,False,True,False,True,0.94,False,"The camera noticed a skateboard. One person is in view, close by."
+people,76416,val2017,1.0,False,True,False,False,0.45,False,The camera noticed a bus and a traffic light. 2 people are in view.
+people,78404,val2017,1.0,False,True,False,True,0.78,False,The camera noticed a bench. 3 people are in view.
+people,78565,val2017,1.0,False,True,False,True,0.8,False,The camera noticed a dog and a boat. 9 people are in view.
+people,78748,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a motorcycle. 12 people are in view.
+people,79969,val2017,1.0,False,True,False,True,0.91,False,The camera didn't pick out any clear objects. 4 people are in view.
+people,80671,val2017,1.0,False,True,False,True,0.79,False,"The camera noticed a skis. One person is in view, close by."
+people,82986,val2017,1.0,False,True,False,True,0.81,False,The camera noticed a frisbee. 3 people are in view.
+people,84031,val2017,1.0,False,True,False,True,0.73,False,The camera noticed a baseball glove and a baseball bat. 4 people are in view.
+people,84492,val2017,1.0,False,True,False,True,0.84,False,"The camera noticed a skateboard and a car. One person is in view, farther away."
+people,85089,val2017,1.0,False,True,False,True,0.82,False,The camera noticed a glass. 3 people are in view.
+people,85157,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a cup, a chair, a table and a bowl. 6 people are in view."
+people,85376,val2017,1.0,False,True,False,True,0.84,False,"The camera noticed a motorcycle and a car. One person is in view, farther away."
+people,92939,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a table, a cake, a plant and a chair. 3 people are in view."
+people,98853,val2017,1.0,False,True,False,True,0.86,False,The camera noticed a ball. 9 people are in view.
+people,99024,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a scissors and a umbrella. One person is in view, farther away."
+people,99054,val2017,1.0,False,True,False,True,0.72,False,The camera noticed a airplane. 2 people are in view.
+people,99114,val2017,1.0,False,True,False,True,0.66,False,The camera noticed a traffic light and a bicycle. 11 people are in view.
+people,100238,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a frisbee and a handbag. 4 people are in view.
+people,100428,val2017,1.0,False,True,False,True,0.71,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+people,102411,val2017,1.0,False,True,False,True,0.77,False,The camera noticed a motorcycle and a car. 12 people are in view.
+people,103548,val2017,1.0,False,True,False,True,0.7,False,"The camera noticed a sheep. One person is in view, farther away."
+people,109118,val2017,1.0,False,True,False,True,0.91,False,The camera didn't pick out any clear objects. 3 people are in view.
+people,109900,val2017,1.0,False,True,False,True,0.77,False,The camera noticed a truck and a airplane. 8 people are in view.
+people,110042,val2017,1.0,False,True,False,True,0.83,False,The camera noticed a toilet. 6 people are in view.
+people,116439,val2017,1.0,False,True,False,True,0.68,False,"The camera noticed a boat, a handbag and a chair. One person is in view, farther away."
+people,117197,val2017,1.0,False,True,False,True,0.93,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+people,118367,val2017,1.0,False,True,False,True,0.8,False,"The camera noticed a sandwich. One person is in view, close by."
+people,119365,val2017,1.0,False,True,False,True,0.87,False,"The camera noticed a laptop and a phone. One person is in view, close by."
+people,120420,val2017,1.0,False,True,False,True,0.68,False,The camera noticed a umbrella and a bench. 7 people are in view.
+people,124798,val2017,1.0,False,False,False,True,0.81,False,"The camera noticed a bus, a car, a traffic light and a bicycle. No people in view."
+people,125257,val2017,1.0,False,True,False,True,0.79,False,"The camera noticed a snowboard. One person is in view, farther away."
+people,127394,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a bowl, a cup, a table and a spoon. 5 people are in view."
+people,130579,val2017,1.0,False,True,False,True,0.91,False,"The camera noticed a baseball glove. One person is in view, close by."
+people,130599,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a giraffe. One person is in view, close by."
+people,132796,val2017,1.0,False,True,False,True,0.82,False,The camera noticed a elephant and a bench. 3 people are in view.
+people,136334,val2017,1.0,False,True,False,True,0.89,False,The camera didn't pick out any clear objects. 3 people are in view.
+people,137106,val2017,1.0,False,True,False,True,0.73,False,"The camera noticed a bed. One person is in view, farther away."
+people,140556,val2017,1.0,False,True,False,True,0.93,False,The camera noticed a fire hydrant. 5 people are in view.
+people,140840,val2017,1.0,False,True,False,True,0.69,False,The camera noticed a kite. 2 people are in view.
+people,142585,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a car, a bus, a traffic light and a motorcycle. One person is in view, farther away."
+people,143961,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a umbrella. 13 people are in view.
+people,146667,val2017,1.0,False,True,False,True,0.79,False,The camera noticed a motorcycle and a car. 9 people are in view.
+people,149770,val2017,1.0,False,True,False,True,0.95,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+people,150649,val2017,1.0,False,True,False,True,0.64,False,The camera noticed a skateboard and a car. 5 people are in view.
+people,154004,val2017,1.0,False,True,False,True,0.71,False,The camera noticed a surfboard. 10 people are in view.
+people,158744,val2017,1.0,False,True,False,True,0.83,False,"The camera noticed a car and a suitcase. One person is in view, close by."
+people,160772,val2017,1.0,False,False,False,True,0.89,False,The camera noticed a boat. No people in view.
+people,161799,val2017,1.0,False,True,False,True,0.94,False,The camera didn't pick out any clear objects. 3 people are in view.
+people,161925,val2017,1.0,False,True,False,True,0.78,False,The camera noticed a pizza. 2 people are in view.
+people,162858,val2017,1.0,False,True,False,True,0.79,False,"The camera noticed a car and a traffic light. One person is in view, farther away."
+people,163562,val2017,1.0,False,True,False,True,0.94,False,"The camera noticed a frisbee. One person is in view, close by."
+people,163682,val2017,1.0,False,True,False,True,0.75,False,"The camera noticed a tie and a bench. One person is in view, close by."
+people,164883,val2017,1.0,False,True,False,True,0.8,False,"The camera noticed a remote and a TV. One person is in view, close by."
+people,165681,val2017,1.0,False,True,False,True,0.86,False,The camera noticed a motorcycle. 3 people are in view.
+people,166165,val2017,1.0,False,True,False,True,0.93,False,The camera noticed a tennis racket. 2 people are in view.
+people,166747,val2017,1.0,False,True,False,True,0.78,False,The camera noticed a horse and a handbag. 10 people are in view.
+people,167486,val2017,1.0,False,True,False,True,0.84,False,The camera noticed a bicycle. 4 people are in view.
+people,170116,val2017,1.0,False,False,False,True,0.37,False,The camera noticed a refrigerator. No people in view.
+people,172946,val2017,1.0,False,True,False,True,0.62,False,The camera noticed a remote. 7 people are in view.
+people,173302,val2017,1.0,False,True,False,True,0.87,False,The camera noticed a chair and a table. 2 people are in view.
+people,177539,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a surfboard. One person is in view, close by."
+people,177861,val2017,1.0,False,True,False,True,0.81,False,"The camera noticed a car, a umbrella and a bicycle. 4 people are in view."
+people,179112,val2017,1.0,False,True,False,True,0.94,False,"The camera noticed a phone. One person is in view, close by."
+people,182923,val2017,1.0,False,True,False,True,0.68,False,The camera noticed a tie. 4 people are in view.
+people,184611,val2017,1.0,False,True,False,True,0.72,False,"The camera noticed a car, a bicycle and a suitcase. 13 people are in view."
+people,185950,val2017,1.0,False,True,False,True,0.89,False,The camera noticed a skateboard. 4 people are in view.
+people,188296,val2017,1.0,False,True,False,True,0.82,False,The camera noticed a car. 7 people are in view.
+people,188465,val2017,1.0,False,True,False,True,0.7,False,The camera noticed a baseball bat. 8 people are in view.
+people,190307,val2017,1.0,False,True,False,True,0.61,False,"The camera noticed a surfboard. One person is in view, close by."
+people,190637,val2017,1.0,False,True,False,True,0.67,False,"The camera noticed a couch and a remote. One person is in view, close by."
+people,190841,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a skateboard. One person is in view, farther away."
+people,191614,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a horse. One person is in view, farther away."
+people,203864,val2017,1.0,False,True,False,True,0.87,False,The camera noticed a tennis racket and a ball. 2 people are in view.
+people,206579,val2017,1.0,False,True,False,True,0.74,False,The camera noticed a table and a cake. 2 people are in view.
+people,207844,val2017,1.0,False,True,False,True,0.72,False,"The camera noticed a umbrella, a chair and a bottle. 11 people are in view."
+people,209222,val2017,1.0,False,True,False,True,0.72,False,The camera noticed a bench and a car. 5 people are in view.
+people,210299,val2017,1.0,False,True,False,True,0.8,False,"The camera noticed a bicycle. One person is in view, farther away."
+people,210915,val2017,1.0,False,True,False,True,0.54,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,212226,val2017,1.0,False,True,False,True,0.68,False,"The camera noticed a truck. One person is in view, close by."
+people,217400,val2017,1.0,False,False,False,True,0.9,False,The camera noticed a train. No people in view.
+people,217872,val2017,1.0,False,True,False,True,0.71,False,"The camera noticed a snowboard. One person is in view, farther away."
+people,224664,val2017,1.0,False,True,False,True,0.65,False,The camera noticed a kite. 2 people are in view.
+people,226802,val2017,1.0,False,True,False,True,0.86,False,The camera noticed a bus and a car. 10 people are in view.
+people,226903,val2017,1.0,False,False,False,True,0.6,False,"The camera noticed a bottle, a table, a bowl and a bicycle. No people in view."
+people,227482,val2017,1.0,False,True,False,True,0.94,False,"The camera noticed a frisbee. One person is in view, close by."
+people,227491,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a bottle and a bench. One person is in view, close by."
+people,227898,val2017,1.0,False,True,False,True,0.79,False,"The camera noticed a horse, a car and a chair. 5 people are in view."
+people,239347,val2017,1.0,False,True,False,True,0.76,False,The camera didn't pick out any clear objects. 2 people are in view.
+people,243148,val2017,1.0,False,True,False,True,0.94,False,The camera didn't pick out any clear objects. 2 people are in view.
+people,243867,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a car and a bus. One person is in view, farther away."
+people,243989,val2017,1.0,False,True,False,True,0.81,False,The camera noticed a skateboard. 6 people are in view.
+people,246963,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a stop sign and a motorcycle. 5 people are in view.
+people,248400,val2017,1.0,False,True,False,True,0.89,False,"The camera noticed a bowl, a pizza and a plant. One person is in view, close by."
+people,249180,val2017,1.0,False,True,False,True,0.9,False,The camera didn't pick out any clear objects. 2 people are in view.
+people,250137,val2017,1.0,False,True,False,True,0.76,False,The camera noticed a umbrella. 6 people are in view.
+people,255536,val2017,1.0,False,True,False,True,0.65,False,"The camera noticed a chair and a umbrella. One person is in view, farther away."
+people,255749,val2017,1.0,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+people,257624,val2017,1.0,False,True,False,True,0.95,False,"The camera noticed a ball. One person is in view, close by."
+people,258388,val2017,1.0,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+people,266409,val2017,1.0,False,True,False,True,0.72,False,"The camera noticed a skis. One person is in view, close by."
+people,266768,val2017,1.0,False,True,False,True,0.65,False,"The camera noticed a cup, a bowl and a bench. 11 people are in view."
+people,267191,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a elephant. 2 people are in view.
+people,268729,val2017,1.0,False,False,False,True,0.74,False,"The camera noticed a zebra, a giraffe and a umbrella. No people in view."
+people,274411,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a tennis racket and a ball. One person is in view, close by."
+people,275392,val2017,1.0,False,True,False,True,0.91,False,"The camera noticed a horse. One person is in view, close by."
+people,276024,val2017,1.0,False,True,False,True,0.87,False,The camera noticed a horse. 2 people are in view.
+people,280710,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a bus, a handbag and a backpack. 9 people are in view."
+people,280918,val2017,1.0,False,True,False,True,0.76,False,The camera noticed a oven. 2 people are in view.
+people,283318,val2017,1.0,False,False,False,True,0.87,False,The camera noticed a car and a fire hydrant. No people in view.
+people,287347,val2017,1.0,False,True,False,True,0.89,False,"The camera noticed a cup, a pizza, a bottle and a phone. 2 people are in view."
+people,288430,val2017,1.0,False,True,False,True,0.64,False,The camera noticed a kite. 5 people are in view.
+people,288862,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a skateboard. 3 people are in view.
+people,291619,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a frisbee. 2 people are in view.
+people,292456,val2017,1.0,False,True,False,True,0.77,False,"The camera noticed a suitcase, a plant and a handbag. 3 people are in view."
+people,292908,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,293794,val2017,1.0,False,True,False,True,0.69,False,The camera noticed a tie and a banana. 5 people are in view.
+people,295138,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a skateboard. 2 people are in view.
+people,295420,val2017,1.0,False,True,False,False,0.45,False,The camera noticed a truck and a car. 2 people are in view.
+people,301718,val2017,1.0,False,True,False,True,0.92,False,"The camera noticed a bottle, a knife, a table and a bowl. 2 people are in view."
+people,305309,val2017,1.0,False,True,False,True,0.94,False,The camera didn't pick out any clear objects. 2 people are in view.
+people,308587,val2017,1.0,False,True,False,True,0.63,False,The camera noticed a kite and a surfboard. 3 people are in view.
+people,309678,val2017,1.0,False,True,False,True,0.68,False,"The camera noticed a pizza. One person is in view, close by."
+people,311392,val2017,1.0,False,True,False,True,0.71,False,The camera noticed a cow and a TV. 2 people are in view.
+people,313588,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a umbrella, a car and a truck. One person is in view, close by."
+people,314177,val2017,1.0,False,True,False,True,0.69,False,"The camera noticed a phone. One person is in view, close by."
+people,314709,val2017,1.0,False,True,False,True,0.87,False,"The camera noticed a skis. One person is in view, farther away."
+people,315492,val2017,1.0,False,True,False,True,0.71,False,"The camera noticed a toilet. One person is in view, close by."
+people,317433,val2017,1.0,False,True,False,True,0.94,False,"The camera noticed a horse. One person is in view, close by."
+people,327601,val2017,1.0,False,True,False,True,0.82,False,"The camera noticed a chair. One person is in view, close by."
+people,328601,val2017,1.0,False,True,False,True,0.8,False,"The camera noticed a ball and a tennis racket. One person is in view, close by."
+people,334417,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a tie. One person is in view, close by."
+people,341196,val2017,1.0,False,True,False,True,0.79,False,The camera noticed a surfboard. 2 people are in view.
+people,341469,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a suitcase. One person is in view, close by."
+people,343453,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a skis. One person is in view, close by."
+people,343524,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a tennis racket. One person is in view, close by."
+people,345361,val2017,1.0,False,True,False,True,0.83,False,The camera noticed a cup and a table. 4 people are in view.
+people,350405,val2017,1.0,False,True,False,True,0.91,False,The camera noticed a snowboard. 2 people are in view.
+people,352760,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a skis. One person is in view, close by."
+people,356248,val2017,1.0,False,True,False,True,0.87,False,"The camera noticed a chair, a cup, a bottle and a plant. 4 people are in view."
+people,356424,val2017,1.0,False,True,False,True,0.93,False,"The camera noticed a cup, a bottle, a table and a chair. 4 people are in view."
+people,357816,val2017,1.0,False,True,False,True,0.77,False,"The camera noticed a ball, a baseball bat and a umbrella. 4 people are in view."
+people,361730,val2017,1.0,False,True,False,True,0.69,False,The camera noticed a bench and a kite. 12 people are in view.
+people,365745,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a truck, a traffic light and a car. 3 people are in view."
+people,366884,val2017,1.0,False,True,False,True,0.69,False,"The camera noticed a dog, a TV, a bed and a suitcase. One person is in view, farther away."
+people,369037,val2017,1.0,False,True,False,True,0.94,False,"The camera noticed a elephant. One person is in view, close by."
+people,369442,val2017,1.0,False,True,False,True,0.8,False,The camera noticed a sheep. 12 people are in view.
+people,369812,val2017,1.0,False,True,False,False,0.45,False,The camera noticed a car and a bus. 4 people are in view.
+people,370677,val2017,1.0,False,True,False,True,0.82,False,The camera noticed a donut. 3 people are in view.
+people,375469,val2017,1.0,False,True,False,True,0.84,False,The camera noticed a surfboard. 2 people are in view.
+people,376093,val2017,1.0,False,True,False,True,0.89,False,"The camera noticed a pizza, a cup and a table. 5 people are in view."
+people,382009,val2017,1.0,False,True,False,True,0.77,False,"The camera noticed a tennis racket and a chair. One person is in view, close by."
+people,383838,val2017,1.0,False,True,False,True,0.83,False,The camera noticed a remote. 2 people are in view.
+people,390246,val2017,1.0,False,True,False,True,0.83,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,390826,val2017,1.0,False,True,False,True,0.54,False,"The camera noticed a bottle and a bear. One person is in view, close by."
+people,393115,val2017,1.0,False,True,False,True,0.79,False,"The camera noticed a skateboard. One person is in view, close by."
+people,393469,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a snowboard. One person is in view, farther away."
+people,394275,val2017,1.0,False,True,False,True,0.83,False,The camera noticed a bus. 4 people are in view.
+people,395388,val2017,1.0,False,True,False,True,0.68,False,The camera noticed a sheep. 6 people are in view.
+people,395575,val2017,1.0,False,False,False,True,0.36,False,The camera noticed a bench. No people in view.
+people,397279,val2017,1.0,False,True,False,True,0.82,False,"The camera noticed a tennis racket. One person is in view, close by."
+people,398742,val2017,1.0,False,True,False,True,0.85,False,The camera noticed a ball and a car. 4 people are in view.
+people,402774,val2017,1.0,False,True,False,True,0.74,False,"The camera noticed a umbrella. One person is in view, close by."
+people,410712,val2017,1.0,False,True,False,True,0.47,False,"The camera noticed a traffic light. One person is in view, farther away."
+people,410735,val2017,1.0,False,True,False,True,0.74,False,"The camera noticed a bowl, a spoon and a carrot. One person is in view, close by."
+people,413552,val2017,1.0,False,True,False,True,0.86,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+people,414510,val2017,1.0,False,True,False,True,0.87,False,"The camera noticed a car, a truck and a bicycle. 3 people are in view."
+people,414795,val2017,1.0,False,True,False,True,0.92,False,The camera noticed a elephant. 6 people are in view.
+people,419379,val2017,1.0,False,True,False,True,0.78,False,"The camera noticed a donut and a table. One person is in view, farther away."
+people,420069,val2017,1.0,False,True,False,True,0.6,False,The camera noticed a baseball bat and a frisbee. 8 people are in view.
+people,420281,val2017,1.0,False,True,False,True,0.86,False,The camera noticed a hot dog. 3 people are in view.
+people,420840,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a chair, a table and a cake. 2 people are in view."
+people,422998,val2017,1.0,False,True,False,True,0.79,False,"The camera noticed a bottle, a sandwich and a cup. One person is in view, close by."
+people,424642,val2017,1.0,False,True,False,True,0.84,False,The camera noticed a frisbee. 2 people are in view.
+people,427160,val2017,1.0,False,True,False,True,0.82,False,The camera noticed a baseball glove. 3 people are in view.
+people,427338,val2017,1.0,False,True,False,True,0.61,False,"The camera noticed a motorcycle. One person is in view, farther away."
+people,428111,val2017,1.0,False,True,False,True,0.73,False,The camera noticed a skateboard. 4 people are in view.
+people,430377,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a skis. 2 people are in view.
+people,433980,val2017,1.0,False,True,False,True,0.73,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+people,434459,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a cake, a table, a chair and a clock. 4 people are in view."
+people,435208,val2017,1.0,False,True,False,True,0.82,False,"The camera noticed a TV, a chair, a keyboard and a couch. One person is in view, farther away."
+people,442306,val2017,1.0,False,True,False,True,0.92,False,"The camera noticed a umbrella. One person is in view, close by."
+people,442836,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a frisbee. 3 people are in view.
+people,447187,val2017,1.0,False,True,False,True,0.68,False,"The camera noticed a baseball bat, a ball and a baseball glove. 4 people are in view."
+people,447611,val2017,1.0,False,True,False,True,0.62,False,The camera noticed a phone and a knife. 2 people are in view.
+people,449603,val2017,1.0,False,True,False,True,0.88,False,"The camera didn't pick out any clear objects. One person is in view, farther away."
+people,457078,val2017,1.0,False,True,False,False,0.45,False,"The camera noticed a TV, a cup and a bottle. One person is in view, close by."
+people,457848,val2017,1.0,False,True,False,True,0.81,False,The camera noticed a motorcycle. 3 people are in view.
+people,458045,val2017,1.0,False,True,False,True,0.74,False,The camera noticed a baseball glove and a baseball bat. 7 people are in view.
+people,459634,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a motorcycle. No people in view.
+people,462031,val2017,1.0,False,True,False,True,0.83,False,The camera noticed a baseball bat and a ball. 2 people are in view.
+people,462904,val2017,1.0,False,True,False,True,0.83,False,"The camera noticed a chair, a horse, a umbrella and a table. 9 people are in view."
+people,463542,val2017,1.0,False,True,False,True,0.79,False,The camera noticed a skis. 10 people are in view.
+people,465179,val2017,1.0,False,True,False,True,0.68,False,"The camera noticed a toothbrush and a apple. One person is in view, close by."
+people,466125,val2017,1.0,False,True,False,True,0.66,False,The camera noticed a umbrella and a chair. 2 people are in view.
+people,471567,val2017,1.0,False,True,False,True,0.66,False,"The camera noticed a giraffe. One person is in view, farther away."
+people,471756,val2017,1.0,False,True,False,True,0.73,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,473406,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a sink, a bottle and a cup. One person is in view, close by."
+people,474078,val2017,1.0,False,True,False,True,0.73,False,"The camera noticed a baseball glove, a ball and a baseball bat. 4 people are in view."
+people,476215,val2017,1.0,False,True,False,True,0.83,False,"The camera noticed a horse. One person is in view, farther away."
+people,476258,val2017,1.0,False,True,False,True,0.93,False,"The camera noticed a skateboard. One person is in view, close by."
+people,477227,val2017,1.0,False,False,False,True,0.4,False,The camera didn't pick out any clear objects. No people in view.
+people,477288,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a umbrella. 8 people are in view.
+people,479248,val2017,1.0,False,True,True,True,0.7,False,"The camera noticed a TV, a vase and a couch. A person appears on a screen."
+people,480985,val2017,1.0,False,True,False,True,0.75,False,The camera noticed a motorcycle. 5 people are in view.
+people,488166,val2017,1.0,False,True,False,True,0.84,False,"The camera noticed a table, a pizza, a cup and a fork. One person is in view, close by."
+people,488710,val2017,1.0,False,True,False,True,0.96,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+people,489339,val2017,1.0,False,True,False,True,0.91,False,"The camera noticed a surfboard. One person is in view, close by."
+people,493772,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a umbrella. One person is in view, farther away."
+people,494188,val2017,1.0,False,True,False,True,0.86,False,The camera noticed a bird and a handbag. 5 people are in view.
+people,495146,val2017,1.0,False,True,False,True,0.82,False,"The camera noticed a car, a train and a boat. 8 people are in view."
+people,496409,val2017,1.0,False,True,False,True,0.83,False,The camera didn't pick out any clear objects. 2 people are in view.
+people,500423,val2017,1.0,False,False,False,True,0.85,False,The camera noticed a train. No people in view.
+people,502168,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a boat. 6 people are in view.
+people,502737,val2017,1.0,False,True,False,True,0.68,False,"The camera noticed a donut and a cup. One person is in view, close by."
+people,506707,val2017,1.0,False,True,False,True,0.61,False,"The camera noticed a chair, a baseball glove and a baseball bat. 7 people are in view."
+people,509403,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a dog and a frisbee. 3 people are in view.
+people,512985,val2017,1.0,False,True,False,True,0.86,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,513283,val2017,1.0,False,True,False,False,0.45,False,"The camera noticed a bottle and a table. One person is in view, farther away."
+people,515350,val2017,1.0,False,True,False,True,0.72,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,515577,val2017,1.0,False,True,False,True,0.89,False,The camera didn't pick out any clear objects. 2 people are in view.
+people,520324,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a airplane. No people in view.
+people,521509,val2017,1.0,False,True,False,True,0.58,False,"The camera noticed a bed and a bottle. One person is in view, farther away."
+people,521717,val2017,1.0,False,True,False,True,0.73,False,The camera noticed a chair and a tennis racket. 3 people are in view.
+people,521819,val2017,1.0,False,True,False,True,0.83,False,The camera noticed a car and a frisbee. 9 people are in view.
+people,528578,val2017,1.0,False,False,False,True,0.81,False,The camera noticed a clock. No people in view.
+people,528705,val2017,1.0,False,True,False,True,0.81,False,The camera noticed a teddy bear. 2 people are in view.
+people,529939,val2017,1.0,False,True,False,True,0.89,False,"The camera noticed a surfboard. One person is in view, close by."
+people,530820,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a tennis racket. One person is in view, close by."
+people,532058,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a bottle, a bed and a remote. One person is in view, close by."
+people,532530,val2017,1.0,False,True,False,True,0.72,False,The camera didn't pick out any clear objects. 3 people are in view.
+people,534605,val2017,1.0,False,True,False,True,0.9,False,The camera noticed a motorcycle. 3 people are in view.
+people,536038,val2017,1.0,False,True,False,True,0.68,False,"The camera noticed a laptop, a bed and a couch. One person is in view, close by."
+people,537506,val2017,1.0,False,True,False,True,0.83,False,"The camera noticed a umbrella, a car, a apple and a handbag. 3 people are in view."
+people,538236,val2017,1.0,False,True,False,True,0.81,False,The camera noticed a donut. 5 people are in view.
+people,538364,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a motorcycle, a car, a bench and a handbag. 5 people are in view."
+people,539883,val2017,1.0,False,False,False,False,0.45,False,The camera noticed a TV and a book. No people in view.
+people,546964,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a chair, a couch, a plant and a vase. 5 people are in view."
+people,548780,val2017,1.0,False,True,False,True,0.87,False,"The camera noticed a bird, a bench and a handbag. 6 people are in view."
+people,549220,val2017,1.0,False,True,False,True,0.77,False,"The camera noticed a dog, a skateboard, a chair and a phone. 2 people are in view."
+people,553776,val2017,1.0,False,True,False,True,0.89,False,"The camera noticed a motorcycle. One person is in view, close by."
+people,554735,val2017,1.0,False,True,False,True,0.9,False,"The camera noticed a pizza. One person is in view, close by."
+people,558854,val2017,1.0,False,True,False,True,0.87,False,"The camera noticed a bowl, a cup, a table and a sandwich. One person is in view, farther away."
+people,561256,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a phone. One person is in view, close by."
+people,562207,val2017,1.0,False,True,False,True,0.92,False,The camera noticed a elephant. 3 people are in view.
+people,562243,val2017,1.0,False,True,False,True,0.91,False,"The camera noticed a tie. One person is in view, close by."
+people,562818,val2017,1.0,False,True,False,True,0.84,False,The camera didn't pick out any clear objects. 8 people are in view.
+people,564091,val2017,1.0,False,True,False,True,0.73,False,"The camera noticed a phone and a laptop. One person is in view, close by."
+people,567197,val2017,1.0,False,False,False,True,0.65,False,The camera noticed a truck and a clock. No people in view.
+people,567886,val2017,1.0,False,True,False,True,0.73,False,"The camera noticed a teddy bear and a book. One person is in view, close by."
+people,569976,val2017,1.0,False,True,False,True,0.7,False,The camera noticed a cake. 3 people are in view.
+people,571264,val2017,1.0,False,True,False,True,0.85,False,"The camera noticed a motorcycle. One person is in view, close by."
+people,574315,val2017,1.0,False,True,False,True,0.88,False,"The camera noticed a cat, a laptop and a couch. One person is in view, close by."
+people,574520,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a surfboard. One person is in view, farther away."
+people,576031,val2017,1.0,False,True,False,True,0.86,False,The camera noticed a skis. 4 people are in view.
+people,578792,val2017,1.0,False,True,False,True,0.7,False,"The camera noticed a motorcycle. One person is in view, farther away."
+people,581062,val2017,1.0,False,True,False,True,0.76,False,"The camera noticed a skateboard. One person is in view, farther away."
+screen_train,1591,train2017,1.0,False,True,True,True,0.73,False,"The camera noticed a remote, a chair and a TV. 2 people appear on screens."
+screen_train,5906,train2017,1.0,False,True,True,True,0.64,False,"The camera noticed a TV, a book and a couch. A person appears on a screen."
+screen_train,6941,train2017,1.0,False,True,False,True,0.7,False,"The camera noticed a couch and a phone. One person is in view, close by."
+screen_train,21213,train2017,1.0,False,True,False,True,0.66,False,The camera noticed a banana and a car. 4 people are in view.
+screen_train,30151,train2017,1.0,False,False,False,True,0.88,False,The camera noticed a vase. No people in view.
+screen_train,35884,train2017,1.0,False,True,False,True,0.85,False,"The camera noticed a laptop. One person is in view, close by."
+screen_train,38896,train2017,1.0,False,False,False,True,0.49,False,The camera noticed a TV. No people in view.
+screen_train,43893,train2017,1.0,False,True,False,True,0.93,False,"The camera noticed a bed, a chair and a TV. One person is in view, close by."
+screen_train,46002,train2017,1.0,False,True,True,False,0.45,False,"The camera noticed a laptop, a TV and a book. 2 people appear on screens."
+screen_train,54228,train2017,1.0,False,True,True,True,0.8,False,The camera noticed a tie and a TV. 2 people appear on screens.
+screen_train,62311,train2017,1.0,False,False,False,True,0.72,False,The camera noticed a TV and a clock. No people in view.
+screen_train,62707,train2017,1.0,False,True,False,True,0.75,False,The camera noticed a motorcycle. 9 people are in view.
+screen_train,71992,train2017,1.0,False,True,False,True,0.7,False,The camera noticed a hot dog. 12 people are in view.
+screen_train,84936,train2017,1.0,False,False,False,True,0.92,False,The camera noticed a TV. No people in view.
+screen_train,114225,train2017,1.0,False,True,True,True,0.78,False,The camera noticed a TV. A person appears on a screen.
+screen_train,115772,train2017,1.0,False,True,True,True,0.71,False,The camera noticed a baseball bat and a TV. 7 people appear on screens.
+screen_train,123842,train2017,1.0,False,False,False,True,0.7,False,The camera noticed a TV and a cow. No people in view.
+screen_train,130175,train2017,1.0,False,True,False,True,0.83,False,"The camera noticed a tie. One person is in view, close by."
+screen_train,138064,train2017,1.0,False,True,False,True,0.91,False,"The camera noticed a TV, a laptop and a bottle. One person is in view, close by."
+screen_train,146850,train2017,1.0,False,True,True,True,0.8,False,The camera noticed a TV and a bed. A person appears on a screen.
+screen_train,155496,train2017,1.0,False,True,True,True,0.88,False,"The camera noticed a mouse, a keyboard, a TV and a book. A person appears on a screen."
+screen_train,157944,train2017,1.0,False,True,True,True,0.8,False,The camera noticed a TV. 4 people appear on screens.
+screen_train,163280,train2017,1.0,False,True,False,True,0.76,False,The camera noticed a laptop. 4 people are in view.
+screen_train,169584,train2017,1.0,False,True,False,False,0.45,False,The camera noticed a vase. 2 people are in view.
+screen_train,178572,train2017,1.0,False,True,False,True,0.58,False,"The camera noticed a baseball glove, a umbrella and a TV. One person is in view, close by."
+screen_train,181909,train2017,1.0,False,True,False,True,0.89,False,"The camera noticed a bottle. One person is in view, farther away."
+screen_train,182236,train2017,1.0,False,True,True,True,0.91,False,"The camera noticed a laptop, a cup, a remote and a handbag. A person appears on a screen."
+screen_train,182860,train2017,1.0,False,True,False,True,0.76,False,"The camera noticed a tie, a TV and a laptop. One person is in view, close by."
+screen_train,187488,train2017,1.0,False,False,False,False,0.45,False,The camera noticed a TV. No people in view.
+screen_train,189566,train2017,1.0,False,True,False,True,0.81,False,The camera didn't pick out any clear objects. 3 people are in view.
+screen_train,191078,train2017,1.0,False,True,False,True,0.89,False,"The camera noticed a banana. One person is in view, close by."
+screen_train,191842,train2017,1.0,False,True,True,True,0.62,False,The camera noticed a TV and a backpack. 2 people are in view. A person appears on a screen.
+screen_train,198202,train2017,1.0,False,True,False,True,0.8,False,"The camera noticed a baseball bat. One person is in view, close by."
+screen_train,213586,train2017,1.0,False,True,False,True,0.87,False,"The camera noticed a tie. One person is in view, close by."
+screen_train,215706,train2017,1.0,False,True,True,True,0.91,False,"The camera noticed a phone. One person is in view, close by. 2 people appear on screens."
+screen_train,233242,train2017,1.0,False,True,False,True,0.77,False,"The camera noticed a laptop, a dog, a glass and a couch. One person is in view, close by."
+screen_train,234515,train2017,1.0,False,True,False,True,0.9,False,"The camera noticed a bottle. One person is in view, close by."
+screen_train,237628,train2017,1.0,False,True,False,True,0.88,False,The camera noticed a tie. 2 people are in view.
+screen_train,249543,train2017,1.0,False,True,False,True,0.81,False,The camera noticed a airplane. 10 people are in view.
+screen_train,250569,train2017,1.0,False,True,False,True,0.8,False,The camera noticed a TV and a tie. 2 people are in view.
+screen_train,254460,train2017,1.0,False,True,False,True,0.84,False,"The camera noticed a bicycle, a kite and a backpack. 8 people are in view."
+screen_train,254600,train2017,1.0,False,True,True,True,0.86,False,"The camera noticed a TV, a keyboard, a remote and a book. 4 people appear on screens."
+screen_train,260686,train2017,1.0,False,True,True,True,0.84,False,The camera noticed a TV. A person appears on a screen.
+screen_train,262561,train2017,1.0,False,True,True,True,0.89,False,"The camera noticed a dog, a couch and a TV. A person appears on a screen."
+screen_train,263604,train2017,1.0,False,True,False,False,0.45,False,The camera noticed a ball and a tennis racket. 2 people are in view.
+screen_train,271620,train2017,1.0,False,False,False,False,0.45,False,"The camera noticed a TV, a bowl, a fork and a remote. No people in view."
+screen_train,306644,train2017,1.0,False,False,False,False,0.45,False,The camera noticed a phone. No people in view.
+screen_train,311827,train2017,1.0,False,True,True,True,0.92,False,"The camera noticed a laptop, a mouse, a couch and a bicycle. A person appears on a screen."
+screen_train,313948,train2017,1.0,False,True,False,True,0.76,False,"The camera noticed a motorcycle, a handbag and a truck. 9 people are in view."
+screen_train,325787,train2017,1.0,False,True,False,True,0.73,False,The camera noticed a TV. 5 people are in view.
+screen_train,328026,train2017,1.0,False,True,False,True,0.86,False,The camera noticed a tie. 3 people are in view.
+screen_train,330775,train2017,1.0,False,True,True,True,0.78,False,The camera noticed a TV. A person appears on a screen.
+screen_train,335301,train2017,1.0,False,True,False,True,0.86,False,"The camera noticed a TV, a plant, a remote and a book. 2 people are in view."
+screen_train,343204,train2017,1.0,False,True,True,True,0.71,False,The camera noticed a laptop and a cup. A person appears on a screen.
+screen_train,348031,train2017,1.0,False,True,False,True,0.91,False,The camera noticed a clock. 6 people are in view.
+screen_train,352401,train2017,1.0,False,True,False,True,0.7,False,"The camera noticed a banana and a knife. One person is in view, close by."
+screen_train,353006,train2017,1.0,False,True,True,True,0.88,False,"The camera noticed a tie, a TV and a book. A person appears on a screen."
+screen_train,353098,train2017,1.0,False,True,True,True,0.92,False,"The camera noticed a laptop, a TV, a chair and a cup. A person appears on a screen."
+screen_train,355974,train2017,1.0,False,True,False,True,0.74,False,The camera noticed a laptop and a book. 2 people are in view.
+screen_train,357805,train2017,1.0,False,True,True,True,0.78,False,The camera noticed a cat and a TV. 2 people appear on screens.
+screen_train,369647,train2017,1.0,False,True,False,True,0.95,False,"The camera noticed a tie. One person is in view, close by."
+screen_train,369826,train2017,1.0,False,True,True,True,0.73,False,The camera noticed a TV. A person appears on a screen.
+screen_train,376479,train2017,1.0,False,True,False,True,0.7,False,The camera noticed a airplane and a chair. 10 people are in view.
+screen_train,377059,train2017,1.0,False,True,False,True,0.77,False,The camera noticed a truck and a car. 3 people are in view.
+screen_train,383828,train2017,1.0,False,True,True,True,0.86,False,The camera noticed a TV. A person appears on a screen.
+screen_train,393971,train2017,1.0,False,False,False,False,0.45,False,"The camera noticed a cat, a laptop, a TV and a mouse. No people in view."
+screen_train,396541,train2017,1.0,True,False,False,False,0.2,False,The image is too dark to describe clearly.
+screen_train,408789,train2017,1.0,False,True,True,True,0.84,False,The camera noticed a TV. A person appears on a screen.
+screen_train,410482,train2017,1.0,False,False,False,True,0.85,False,The camera noticed a vase. No people in view.
+screen_train,413126,train2017,1.0,False,True,False,True,0.81,False,"The camera noticed a phone, a book, a TV and a keyboard. 2 people are in view."
+screen_train,425480,train2017,1.0,False,False,False,False,0.45,False,The camera noticed a TV. No people in view.
+screen_train,425742,train2017,1.0,False,True,False,True,0.8,False,The camera noticed a laptop. 3 people are in view.
+screen_train,426303,train2017,1.0,False,True,True,True,0.75,False,The camera noticed a TV and a laptop. A person appears on a screen.
+screen_train,450781,train2017,1.0,False,True,False,True,0.78,False,The camera noticed a phone. 2 people are in view.
+screen_train,452498,train2017,1.0,False,True,True,True,0.71,False,"The camera noticed a bed, a TV and a cat. A person appears on a screen."
+screen_train,452878,train2017,1.0,False,True,True,True,0.89,False,The camera noticed a TV. A person appears on a screen.
+screen_train,464330,train2017,1.0,False,False,False,False,0.45,False,The camera noticed a remote and a clock. No people in view.
+screen_train,465295,train2017,1.0,False,False,False,True,0.94,False,The camera noticed a TV and a cat. No people in view.
+screen_train,465625,train2017,1.0,False,True,True,True,0.9,False,"The camera noticed a bottle, a remote, a bowl and a TV. A person appears on a screen."
+screen_train,466277,train2017,1.0,False,True,True,True,0.87,False,The camera noticed a tie and a TV. A person appears on a screen.
+screen_train,481113,train2017,1.0,False,True,True,True,0.54,False,"The camera noticed a bed and a TV. One person is in view, close by. A person appears on a screen."
+screen_train,489103,train2017,1.0,False,True,False,True,0.7,False,"The camera noticed a bed, a handbag and a backpack. 8 people are in view."
+screen_train,492243,train2017,1.0,False,False,False,True,0.9,False,"The camera noticed a TV, a mouse, a keyboard and a book. No people in view."
+screen_train,502553,train2017,1.0,False,True,False,True,0.6,False,"The camera noticed a bed and a backpack. One person is in view, close by."
+screen_train,506052,train2017,1.0,False,False,False,False,0.45,False,The camera noticed a phone. No people in view.
+screen_train,506515,train2017,1.0,False,True,True,True,0.72,False,The camera noticed a TV and a laptop. 2 people appear on screens.
+screen_train,515572,train2017,1.0,False,True,False,True,0.79,False,The camera noticed a kite. 2 people are in view.
+screen_train,519471,train2017,1.0,False,True,False,True,0.74,False,The camera noticed a laptop and a chair. 5 people are in view.
+screen_train,530284,train2017,1.0,False,True,True,True,0.81,False,"The camera noticed a TV. One person is in view, farther away. A person appears on a screen."
+screen_train,532234,train2017,1.0,False,True,False,True,0.85,False,The camera noticed a phone. 2 people are in view.
+screen_train,547082,train2017,1.0,False,False,False,False,0.45,False,The camera noticed a teddy bear. No people in view.
+screen_train,548109,train2017,1.0,False,True,False,True,0.88,False,The camera noticed a motorcycle. 6 people are in view.
+screen_train,553366,train2017,1.0,False,True,False,True,0.94,False,The camera noticed a elephant. 4 people are in view.
+screen_train,553493,train2017,1.0,False,True,False,True,0.76,False,"The camera noticed a laptop, a couch, a phone and a ball. 2 people are in view."
+screen_train,564572,train2017,1.0,False,True,False,True,0.82,False,"The camera noticed a laptop and a cup. One person is in view, close by."
+screen_train,566839,train2017,1.0,False,True,False,True,0.6,False,The camera noticed a horse and a truck. 2 people are in view.
+screen_train,573018,train2017,1.0,False,True,False,True,0.93,False,"The camera noticed a laptop, a bottle, a phone and a chair. 2 people are in view."
+screen_train,576672,train2017,1.0,False,True,True,True,0.83,False,"The camera noticed a laptop and a TV. One person is in view, close by. A person appears on a screen."
+screen_train,577725,train2017,1.0,False,True,True,True,0.82,False,The camera noticed a TV and a cup. 5 people appear on screens.
+screen_train,580459,train2017,1.0,False,False,False,True,0.82,False,"The camera noticed a TV, a pizza and a chair. No people in view."
+screen_val,8021,val2017,1.0,False,True,False,True,0.88,False,The camera noticed a tie. 3 people are in view.
+screen_val,187249,val2017,1.0,False,True,True,True,0.62,False,The camera noticed a TV and a plant. A person appears on a screen.
+screen_val,204186,val2017,1.0,False,True,False,True,0.82,False,The camera noticed a motorcycle. 5 people are in view.
+screen_val,342367,val2017,1.0,False,True,True,True,0.82,False,The camera noticed a laptop and a TV. 3 people appear on screens.
+screen_val,463802,val2017,1.0,False,True,False,True,0.86,False,"The camera didn't pick out any clear objects. One person is in view, close by."
+screen_val,479248,val2017,1.0,False,True,True,True,0.7,False,"The camera noticed a TV, a vase and a couch. A person appears on a screen."
+screen_val,514508,val2017,1.0,False,True,False,True,0.69,False,The camera noticed a book. 4 people are in view.

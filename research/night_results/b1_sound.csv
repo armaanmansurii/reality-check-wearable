@@ -1,0 +1,701 @@
+row,video_id,group,human_labels,seconds,speech_detected,source_label,said,confidence
+3,-1OlgJWehn8,TV or radio,Music; Radio,10.0,False,radio_music,tv or music,0.83
+4,-1LQP2wemiQ,Speech only,"Beep, bleep; Female speech, woman speaking; Speech",10.0,True,person_nearby,person,0.75
+5,-1hDIl9Udkw,Speech with music,Music; Rattle; Speech,10.0,True,radio_music,tv or music,0.72
+9,-2EKWgTNEYU,TV or radio,Radio,10.0,False,none,nothing,0.85
+11,-2sE5CH8Wb8,"No speech, music, or TV",Reversing beeps; Truck; Vehicle,10.0,False,none,nothing,0.85
+13,2ZbuPK4b41I,TV or radio,Laughter; Music; Television; Speech; Funny music,10.0,True,unknown,can't tell,0.4
+202,GFg6BowJgh0,"No speech, music, or TV",Drill; Tools; Power tool,10.0,True,radio_music,tv or music,0.75
+227,6u1ckcErgcQ,"Music, no speech",Funk; Music,10.0,True,radio_music,tv or music,0.83
+229,6taAP7SFewI,"No speech, music, or TV","Engine knocking; Motorcycle; Biting; Accelerating, revving, vroom",10.0,False,none,nothing,0.85
+244,6ySJtrDjp8w,"No speech, music, or TV",Crowd; Cheering; Children shouting,10.0,True,person_nearby,person,0.75
+251,6zTszR6wgys,"No speech, music, or TV","Railroad car, train wagon; Train whistle; Rail transport; Steam whistle; Train; Clickety-clack",10.0,False,none,nothing,0.85
+255,6zlMP_kQ_-w,"No speech, music, or TV",Harp; Pizzicato,10.0,False,radio_music,tv or music,0.74
+262,70h3XP3UF1A,TV or radio,Music; Television; Speech,10.0,True,tv,tv or music,0.83
+605,idUZsNLnyDg,"Music, no speech",Blues; Tapping (guitar technique); Electric guitar; Guitar; Music; Musical instrument; Distortion,10.0,False,radio_music,tv or music,0.96
+606,ieJwUEIwMyw,"No speech, music, or TV","Power windows, electric windows",10.0,False,none,nothing,0.85
+620,igPiKZUKwVA,"No speech, music, or TV","Marimba, xylophone; Glockenspiel; Mallet percussion",10.0,True,radio_music,tv or music,0.67
+640,in34xQXdiPA,"No speech, music, or TV","Cattle, bovinae; Moo; Livestock, farm animals, working animals",10.0,False,none,nothing,0.85
+642,ioC2Rw1_TL4,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.8
+804,7LWqCLxcNXc,Speech only,"Engine; Accelerating, revving, vroom; Speech; Engine starting",9.9,False,none,nothing,0.7
+805,7L5ceYe0f_s,Speech only,Rustling leaves; Speech,10.0,False,none,nothing,0.85
+818,7NRXbm31TuU,Speech only,"Electric toothbrush; Speech; Inside, small room",10.0,True,radio_music,tv or music,0.65
+819,7NXmDbHoJn0,Speech with music,Music; Middle Eastern music; Speech,10.0,True,radio_music,tv or music,0.79
+820,7OExK7ETCnA,Speech with music,Electric toothbrush; Music; Speech,10.0,False,none,nothing,0.85
+825,7OpYEh7weVM,Speech only,"Roar; Speech; Roaring cats (lions, tigers); Growling; Animal",10.0,False,none,nothing,0.85
+832,7QTCtJkc2NQ,Speech with music,Music; Speech; Choir; Male singing,9.5,True,radio_music,tv or music,0.73
+842,7S88FsFE5EE,"No speech, music, or TV",Jet engine; Aircraft,10.0,False,none,nothing,0.85
+846,7Us4WHDmfeA,"Music, no speech",Music; Pop music; Dance music; Soundtrack music; Funny music,10.0,False,radio_music,tv or music,0.82
+847,7TGF85i5nC0,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.71
+908,7k3OZ_fPXuM,"Music, no speech",Drum and bass; New-age music; Music; Ambient music,10.0,True,unknown,can't tell,0.4
+921,7nZcwE5VxgM,Speech only,"Wail, moan; Speech",10.0,True,person_nearby,person,0.75
+923,7oHaG3Ez5-4,Speech with music,"Applause; Music; Male speech, man speaking; Steel guitar, slide guitar; Speech; Soul music",10.0,True,unknown,can't tell,0.4
+925,7ns_vY_79Lw,"Music, no speech",Music; Music for children; Tick,10.0,True,radio_music,tv or music,0.68
+929,7oPPuNGddHU,TV or radio,Television; Groan,10.0,False,none,nothing,0.85
+1000,NyPZ0UkcoKU,"No speech, music, or TV",Arrow,10.0,False,none,nothing,0.85
+1002,Nyi9_-u6-w0,Speech with music,Bus; Music; Vehicle; Speech,10.0,True,radio_music,tv or music,0.9
+1009,NzVg-cFQJbE,"Music, no speech",Heavy metal; Music; Rock and roll; Progressive rock,10.0,False,radio_music,tv or music,0.83
+1010,NzrIrbPgjrk,"No speech, music, or TV",Eruption,10.0,False,none,nothing,0.85
+1011,NzvkMWY4EjA,"Music, no speech",Effects unit; Electric guitar; Music; Harmonic; Distortion,10.0,False,radio_music,tv or music,0.98
+1020,O0sDg-yLvlE,"Music, no speech",Music; Mandolin,10.0,True,radio_music,tv or music,0.92
+1025,O1jGNd4Deys,Speech only,"Vehicle; Vehicle horn, car horn, honking; Speech; Car",10.0,False,none,nothing,0.85
+1036,O3a0sCtENkg,Speech only,Chatter; Speech,10.0,True,person_nearby,person,0.75
+1037,O3ulYoQ5EiY,Speech with music,Music; Speech; Sitar,10.0,True,radio_music,tv or music,0.71
+1043,OIESgZwkkpQ,Speech only,Drip; Speech,10.0,True,person_nearby,person,0.75
+1044,OHrrS6AKW_c,"Music, no speech",Guitar; Music; Musical instrument; Drum machine,10.0,False,radio_music,tv or music,0.78
+1046,NUWizS51mP8,Speech only,Speech; Pink noise,10.0,True,person_nearby,person,0.6
+1048,NV5_gB_6VLE,Speech with music,Music; Quack; Duck; Speech,9.8,True,radio_music,tv or music,0.85
+1051,NV_1dtkxfrM,Speech with music,Music; Rhythm and blues; Speech; Tender music,10.0,True,radio_music,tv or music,0.79
+1059,NWzLu1xRyK4,"No speech, music, or TV",Rain; Thunderstorm; Thunder,10.0,False,none,nothing,0.85
+1064,NXeVBvS5cxQ,"No speech, music, or TV",Computer keyboard; Typing,10.0,False,none,nothing,0.85
+1067,NZflf6XOheU,Speech with music,Music; Giggle; Speech,9.2,True,radio_music,tv or music,0.94
+1070,NZW7IRJbFqI,"No speech, music, or TV","Wail, moan",10.0,False,none,nothing,0.85
+1075,N_Wx35sNqdM,"Music, no speech",Music; Happy music,10.0,False,radio_music,tv or music,0.97
+1079,N_aXzaUNNdM,Speech with music,Dial tone; Music; Speech,10.0,True,radio_music,tv or music,0.87
+1090,NcQyU0QWPWo,TV or radio,Radio; Cacophony,10.0,False,none,nothing,0.85
+1204,MMJBSd5Z_Uc,"No speech, music, or TV",Throbbing,10.0,False,none,nothing,0.85
+1205,MMCrV1ia670,"Music, no speech",Music; Mouse,10.0,False,radio_music,tv or music,0.71
+1215,MPe6ztPtF0Y,"Music, no speech",Flamenco; Acoustic guitar; Music; Strum,10.0,False,radio_music,tv or music,0.89
+1217,MPtmyo9SMiY,Speech with music,Music; Strum; Speech; Electronic tuner; Plucked string instrument,10.0,True,radio_music,tv or music,0.89
+1220,MR_SSRoEsf0,Speech with music,Singing; Music; Mandolin; Speech,10.0,True,radio_music,tv or music,0.8
+1226,MSPMZysNir8,Speech with music,Music; Squeak; Speech,9.2,True,radio_music,tv or music,0.89
+1231,MUC3GjvBI7I,Speech only,Horse; Clip-clop; Speech; Animal,10.0,True,unknown,can't tell,0.4
+1234,My0YmR6tYAk,"No speech, music, or TV",Vacuum cleaner,10.0,False,none,nothing,0.85
+1236,MW0ZTvRCS1o,Speech only,"Male speech, man speaking; Speech; Breathing",10.0,True,person_nearby,person,0.75
+1250,MYxmiVKdL3w,Speech only,Bird; Squawk; Speech,10.0,True,unknown,can't tell,0.4
+1252,MZ7nIIBViKI,Speech with music,"Music; Thump, thud; Speech",10.0,True,radio_music,tv or music,0.78
+1259,M_s-49rNCdw,"Music, no speech",Singing; Music; Roll; Yell,10.0,False,radio_music,tv or music,0.81
+1276,McbMg0DIsVE,Speech only,Humming; Speech,10.0,True,person_nearby,person,0.75
+1280,MdMW8swKrhs,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.69
+1291,MeSGPNeJKMM,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.75
+1295,Mf6Ql55o7Es,TV or radio,Singing; Reverberation; Music of Asia; Music; Pop music; Radio,10.0,False,radio_music,tv or music,0.83
+1402,Grfp3jrNXic,"No speech, music, or TV",Static,10.0,False,none,nothing,0.85
+1412,GspfFnEnXvE,Speech with music,Keys jangling; Music; Speech,10.0,True,radio_music,tv or music,0.86
+1416,GuKnkS2IdK8,Speech only,Speech; Hands,10.0,True,person_nearby,person,0.6
+1419,GuYRF0no7hw,"Music, no speech",Banjo; Guitar; Music; Musical instrument; Plucked string instrument,10.0,False,radio_music,tv or music,0.92
+1421,GuUPAjaacnY,Speech only,Speech; Clapping,10.0,True,person_nearby,person,0.75
+1437,Rx8FF1eW79Y,"No speech, music, or TV",Car passing by,10.0,False,radio_music,tv or music,0.71
+1440,RxYaU8ucFis,Speech only,Doorbell; Ding-dong; Speech,10.0,True,person_nearby,person,0.75
+1441,RxnU5j6gqF4,TV or radio,Music; Television; Speech,9.5,True,radio_music,tv or music,0.91
+1507,SGcjdZ19R1k,"Music, no speech",Music; Yell,10.0,False,radio_music,tv or music,0.77
+1508,SJ9TY-iqD9Q,TV or radio,Music; Television; Child singing,10.0,True,radio_music,tv or music,0.97
+1602,SgfHJ5fkMiY,"No speech, music, or TV",Cowbell,10.0,False,radio_music,tv or music,0.71
+1603,Sg-8q7jJq7A,Speech only,Whispering; Speech,10.0,False,none,nothing,0.85
+1615,ShcyfLSHa1Y,"No speech, music, or TV",Hammer,10.0,False,none,nothing,0.85
+1619,U2Ek06LbrYs,Speech with music,Music; Crow; Caw; Speech,10.0,True,radio_music,tv or music,0.87
+1629,828eRs9Gb7A,Speech only,Horse; Speech,10.0,False,none,nothing,0.85
+1637,84fDGWoRtsU,Speech with music,Music; Skateboard; Speech,10.0,False,radio_music,tv or music,0.74
+1652,88N23-hjddY,Speech only,Chainsaw; Speech,10.0,True,person_nearby,person,0.75
+1654,886Qu4V0km4,"Music, no speech",Country; Guitar; Music; Musical instrument; Plucked string instrument,10.0,False,radio_music,tv or music,0.97
+1658,8AdDbRz0SrU,"Music, no speech",Music; Slam,9.0,False,radio_music,tv or music,0.9
+1659,8A1xDCkq5dk,Speech with music,Music; Knock; Speech,10.0,True,radio_music,tv or music,0.87
+1680,8F8HvVMwXyw,Speech only,"Babbling; Child speech, kid speaking",10.0,False,radio_music,tv or music,0.7
+1681,8Fut6ZU85Fs,"No speech, music, or TV",Engine knocking; Engine; Helicopter,10.0,False,none,nothing,0.85
+1682,8G9eS_GHUiY,Speech only,Speech; Gush,10.0,False,none,nothing,0.85
+1686,8HkzFSDxoLY,TV or radio,Radio,10.0,False,radio_music,tv or music,0.77
+1803,8ntKBILZ06k,"Music, no speech",Yodeling; Music; Vocal music,10.0,False,radio_music,tv or music,0.97
+1804,8pc8fjPIV-Q,"Music, no speech",Music; Tambourine; Music of Latin America,10.0,False,radio_music,tv or music,0.93
+1808,8pYHLfKqHL4,"Music, no speech","Foghorn; Music; Inside, large room or hall",10.0,False,radio_music,tv or music,0.73
+1819,MiQZ0dGQuIA,Speech with music,"Screaming; Music; Breaking; Thump, thud; Shatter; Speech",10.0,True,radio_music,tv or music,0.77
+1825,MjgUwbwjOzQ,Speech only,Crackle; Speech,10.0,True,unknown,can't tell,0.4
+1831,MmOWkYClDUY,TV or radio,Music; Radio; Speech; Music of Latin America,10.0,False,radio_music,tv or music,0.95
+1834,MnEZwnRuQR8,"No speech, music, or TV","Gunshot, gunfire; Artillery fire",10.0,True,person_nearby,person,0.75
+1836,MnLVDYBkjM4,"No speech, music, or TV","Aircraft engine; Vehicle; Fixed-wing aircraft, airplane; Aircraft",10.0,False,none,nothing,0.85
+1837,MoG0nt_0iSw,Speech with music,Music; Slam; Speech,10.0,False,radio_music,tv or music,0.71
+1840,MocXmVbat3s,"Music, no speech",Music; Female singing; Synthetic singing,10.0,False,radio_music,tv or music,0.85
+1841,MosOtH1imQA,Speech with music,"Gospel music; Chant; Female speech, woman speaking; Music; Speech; Harmonic",10.0,True,radio_music,tv or music,0.71
+1848,Mr2kGT6i7e4,Speech with music,"Canidae, dogs, wolves; Music; Domestic animals, pets; Howl; Speech; Dog; Animal",10.0,True,radio_music,tv or music,0.8
+1851,MrvrKE238jA,"No speech, music, or TV",Heavy engine (low frequency),10.0,False,none,nothing,0.85
+1852,Ms1cQw9_IpI,Speech with music,"Music; Speech; Boing; Inside, large room or hall",10.0,True,radio_music,tv or music,0.93
+1854,MsEoUVWS59M,"Music, no speech",Music; Harmonic,10.0,True,radio_music,tv or music,0.87
+1864,MuMDetHdBTc,TV or radio,Radio; Ping; Speech,10.0,True,unknown,can't tell,0.4
+1903,N4PeCoQzfBo,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.76
+1906,N6U7jZ-qMfI,Speech with music,"Music; Speech; Inside, public space",10.0,False,radio_music,tv or music,0.76
+1907,N5BAnG2zoUY,"Music, no speech",Music; Oink,10.0,False,radio_music,tv or music,0.76
+1912,N8ImCT_PxL8,"No speech, music, or TV",Singing bowl,10.0,False,none,nothing,0.85
+1918,N8TA_yJ5hqw,Speech only,Single-lens reflex camera; Speech,9.5,True,person_nearby,person,0.75
+1930,NBrfix8OJis,"No speech, music, or TV",Chopping (food),10.0,False,none,nothing,0.85
+1945,NFlCYoEtbgk,Speech with music,Music; Buzz; Speech,10.0,True,radio_music,tv or music,0.74
+1946,NG8f5YeDZXM,"No speech, music, or TV",Chirp tone,10.0,False,none,nothing,0.85
+1947,NGOvH1T-dsA,Speech with music,"Music; Eruption; Speech; Outside, rural or natural",10.0,False,radio_music,tv or music,0.66
+1948,NHA1l_Czm38,"Music, no speech",Folk music; Music; Middle Eastern music; Bluegrass; Bowed string instrument,10.0,False,radio_music,tv or music,0.91
+1959,NJObNgIHwUw,Speech only,Doorbell; Speech,10.0,True,person_nearby,person,0.75
+1976,NMVPs3h0hNw,Speech with music,Printer; Music; Speech,10.0,True,unknown,can't tell,0.4
+1980,NNeEzTVATHg,"Music, no speech",Music; Music of Latin America; Salsa music; Funny music,10.0,False,radio_music,tv or music,0.74
+1984,NOvaHY34-9U,Speech with music,Whale vocalization; Music; Speech,10.0,True,unknown,can't tell,0.4
+1985,NQ2Ana9K7m0,TV or radio,Radio,10.0,True,radio_music,tv or music,0.84
+1987,NQ6KHDqUyDA,Speech only,Machine gun; Field recording; Rustle; Speech,10.0,True,unknown,can't tell,0.4
+1989,NRa8ZJfoPl8,TV or radio,Music; Television; Speech; Drawer open or close,10.0,False,radio_music,tv or music,0.76
+2002,NU7ZYfU8SGc,Speech only,Scrape; Groan; Speech,10.0,True,person_nearby,person,0.75
+2004,NhUTaGJcnBA,Speech with music,"Busy signal; Music; Speech; Inside, small room",10.0,True,radio_music,tv or music,0.83
+2012,NjZx458Y22Q,Speech only,Tick; Speech,10.0,True,person_nearby,person,0.75
+2013,NjS0d-qyOSM,"No speech, music, or TV","Domestic animals, pets; Wheeze",10.0,False,none,nothing,0.85
+2016,Nk12aWPuElA,Speech with music,Music; Rattle (instrument); Speech,10.0,True,radio_music,tv or music,0.84
+2018,Nlaxco_z_YQ,Speech only,"Smoke detector, smoke alarm; Alarm; Speech",10.0,True,person_nearby,person,0.75
+2022,NmMJgUo19Gk,"Music, no speech",Guitar; Music; Musical instrument; Psychedelic rock,10.0,False,radio_music,tv or music,0.92
+2032,No4Bi6mG1J8,"Music, no speech",Music; Roll,10.0,False,radio_music,tv or music,0.82
+2040,NpBQ1NpljTQ,"No speech, music, or TV","Subway, metro, underground; Railroad car, train wagon; Rail transport; Train",10.0,False,none,nothing,0.85
+2046,NqiuO8Ubwx0,Speech only,Shuffle; Speech,10.0,True,person_nearby,person,0.75
+2056,NscEzVkj0E4,"No speech, music, or TV",Ping,10.0,False,none,nothing,0.85
+2063,Ntn6YvZM3kA,TV or radio,Screaming; Music; Television,9.9,False,radio_music,tv or music,0.76
+2102,33fqw0k_qkM,Speech only,Air conditioning; Vehicle; Speech; Car,10.0,True,person_nearby,person,0.75
+2109,35iZsw4c0OU,"Music, no speech",Music; Scary music,10.0,False,radio_music,tv or music,0.95
+2110,35CqIfFXjyQ,Speech with music,Music; Crack; Speech,9.1,True,radio_music,tv or music,0.91
+2112,34vzrZ2SlQo,"No speech, music, or TV",Whistling,10.0,True,radio_music,tv or music,0.77
+2117,37ER1zpg_F4,"No speech, music, or TV","Whack, thwack",10.0,False,radio_music,tv or music,0.77
+2125,37dcBgn9Ikk,"No speech, music, or TV",Whistle,10.0,True,radio_music,tv or music,0.76
+2126,38F6eeIR-s0,Speech only,Reversing beeps; Speech,10.0,True,person_nearby,person,0.75
+2129,3AFdUihWPCk,"No speech, music, or TV",Rustle,10.0,True,person_nearby,person,0.75
+2132,3AFia3Uo0TQ,Speech only,"Hubbub, speech noise, speech babble; Speech; Outside, urban or manmade",10.0,True,person_nearby,person,0.75
+2140,3B0WbwAkByI,"No speech, music, or TV","Chuckle, chortle",10.0,True,person_nearby,person,0.6
+2142,3BM0gDnXzoo,"Music, no speech",Music; Shout; Bellow; Yell,10.0,False,radio_music,tv or music,0.94
+2143,3DMExvlPy-o,TV or radio,Music; Television; Speech,9.1,True,radio_music,tv or music,0.98
+2201,OYy4ba68Np4,Speech only,Clicking; Speech,10.0,True,person_nearby,person,0.75
+2204,O_8C1feaFac,Speech with music,Timpani; Music; Speech,10.0,True,radio_music,tv or music,0.83
+2216,ObsBPcuHT5Q,Speech only,"Tearing; Speech; Child speech, kid speaking",10.0,True,person_nearby,person,0.75
+2217,Oc9azgD3RJ8,Speech with music,Babbling; Music; Crow; Caw; Giggle; Snicker; Speech,10.0,True,unknown,can't tell,0.4
+2230,OedIGvcGKLo,"No speech, music, or TV",Hammer,10.0,False,none,nothing,0.85
+2245,Olrb-mdHJ7s,"No speech, music, or TV","Rodents, rats, mice",10.0,False,none,nothing,0.85
+2246,OmjfHQB_lcs,"Music, no speech",Music; Music of Bollywood; Sad music,10.0,True,radio_music,tv or music,0.89
+2249,On9epzZ_ceI,"Music, no speech",Music; Buzz,10.0,False,radio_music,tv or music,0.69
+2254,OnZDDocH2z4,Speech only,Tap; Speech; Hands,10.0,False,none,nothing,0.85
+2256,Oo3Zyf0lnks,"Music, no speech",Heavy metal; Music; Punk rock; Ska; Song; Progressive rock,10.0,False,radio_music,tv or music,0.95
+2258,OoUncWICg-s,"No speech, music, or TV",Banjo; Ukulele,10.0,False,radio_music,tv or music,0.88
+2260,UGnOi_ekR6U,Speech with music,Music; Speech; Funny music,10.0,True,radio_music,tv or music,0.81
+2267,UI7rXDuYrMM,Speech with music,"Singing; Music; Clapping; Child speech, kid speaking",10.0,False,radio_music,tv or music,0.82
+2289,UOJOg6vIPQ0,TV or radio,Radio,10.0,True,tv,tv or music,1.0
+2306,UT3ve5ZNHCI,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+2704,JubrxZZlIJE,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.8
+2708,OpWCljke4oQ,"Music, no speech",Singing; Music; Independent music,10.0,False,radio_music,tv or music,0.84
+2711,Or4CALipjig,"Music, no speech",Music; Theremin,10.0,False,radio_music,tv or music,0.79
+2712,Opk9KNO_k-w,"No speech, music, or TV",Clang,10.0,False,radio_music,tv or music,0.69
+2722,OruXpELHHkA,Speech only,"Explosion; Eruption; Burst, pop; Speech",10.0,True,person_nearby,person,0.75
+2740,OxbHUMFOxnk,Speech only,"Giggle; Chuckle, chortle; Speech; Baby laughter",10.0,True,unknown,can't tell,0.4
+2744,P-QOd_28o9c,Speech with music,Music; Telephone; Telephone bell ringing; Speech,10.0,True,radio_music,tv or music,0.86
+2745,OzaVvthCvtk,"Music, no speech",Music of Asia; Music; Middle Eastern music; Music of Bollywood,10.0,False,radio_music,tv or music,0.81
+2749,P-eIhvCaK-s,"Music, no speech","Guitar; Music; Musical instrument; Electronic tuner; Plucked string instrument; Inside, small room",10.0,False,radio_music,tv or music,0.98
+2754,P25JeM4lPGw,"Music, no speech",Swing music; Music; Soul music,10.0,False,radio_music,tv or music,0.78
+2756,P2WqF5aikew,Speech with music,"Ice cream truck, ice cream van; Music; Vehicle; Speech",10.0,True,radio_music,tv or music,0.78
+2788,I4H1fr9c318,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+3105,JIVlpGCaiTs,"No speech, music, or TV",Gong,10.0,False,none,nothing,0.85
+3115,JKbUVdMJAO8,"Music, no speech",Tapping (guitar technique); Electric guitar; Guitar; Music; Musical instrument; Electronic tuner; Plucked string instrument,10.0,False,radio_music,tv or music,0.98
+3118,JLLtvS60Z-c,Speech with music,Zipper (clothing); Music; Speech,10.0,True,radio_music,tv or music,0.8
+3133,JNW76fDWkA0,"Music, no speech",Music; Bouncing,10.0,False,radio_music,tv or music,0.91
+3149,JPdsi_w4CoU,Speech with music,Music; Whir; Speech; Scary music,9.0,False,none,nothing,0.85
+3161,6BOMapeA6Dg,TV or radio,Radio,10.0,True,tv,tv or music,0.81
+3208,6NLbCVK_YKI,Speech only,Yip; Bow-wow; Speech,10.0,True,person_nearby,person,0.75
+3219,6q0MGwl-xZA,Speech with music,Music; Speech; Choir; Male singing; Female singing,10.0,True,radio_music,tv or music,0.79
+3220,6cQjwXNY4sc,"Music, no speech",Sampler; Drum and bass; Music; Drum machine; Electronica,10.0,False,radio_music,tv or music,0.94
+3228,6dgTnGDYiZc,Speech only,"Cat; Domestic animals, pets; Meow; Caterwaul; Speech; Animal",10.0,True,unknown,can't tell,0.4
+3232,6eSMimdQZKM,Speech with music,Door; Music; Knock; Speech,10.0,True,radio_music,tv or music,0.85
+3244,6iLVoiATJg4,Speech only,Stomach rumble; Speech,10.0,True,person_nearby,person,0.75
+3249,6jiO0tPLK7U,Speech with music,Basketball bounce; Music; Speech,10.0,True,radio_music,tv or music,0.73
+3252,6jZ8VNANHwM,TV or radio,Music; Television,10.0,False,radio_music,tv or music,0.8
+3253,6j8OCM8sL8I,TV or radio,Music; Television; Speech,10.0,False,radio_music,tv or music,0.75
+3506,ABf_0EVfFR0,"No speech, music, or TV","Insect; Mosquito; Fly, housefly",10.0,False,none,nothing,0.85
+3509,ACBYdWAS1DA,TV or radio,Radio,10.0,False,none,nothing,0.85
+3520,ADfGYZobXbA,Speech only,Fill (with liquid); Speech,10.0,True,person_nearby,person,0.75
+3525,ADxuhHNZVCc,"Music, no speech",Singing; Music; Opera,10.0,False,radio_music,tv or music,0.85
+3527,AERuSJe-Ais,Speech only,Foghorn; Speech,10.0,True,unknown,can't tell,0.4
+3542,ZoAfkpmztww,"Music, no speech","Roar; Music; Inside, large room or hall",10.0,False,radio_music,tv or music,0.78
+3554,ZrXzyIDgBOQ,"No speech, music, or TV",Spray,10.0,False,none,nothing,0.85
+3555,Zr0TnoiHJc0,Speech with music,"Music; Hubbub, speech noise, speech babble; Vehicle; Speech; Car; Outside, urban or manmade",10.0,True,radio_music,tv or music,0.82
+3557,Zrh7MwNpCOQ,"No speech, music, or TV",Chirp tone,10.0,False,none,nothing,0.85
+3560,Zrzn5xpCi0k,TV or radio,Television; Speech,10.0,True,tv,tv or music,0.87
+3701,LFg7eHRRSMI,"No speech, music, or TV",Crushing,10.0,True,person_nearby,person,0.75
+3705,LGrpsZ7BsQA,Speech only,Quack; Duck; Speech,10.0,True,person_nearby,person,0.75
+3712,LHjilKc-7pI,"Music, no speech",Snoring; Music,10.0,True,unknown,can't tell,0.4
+3720,LIPprUxFap8,Speech only,Explosion; Eruption; Speech,9.4,True,unknown,can't tell,0.4
+3724,LJbM0DMRM4Q,Speech only,Horse; Clip-clop; Speech; Animal,6.5,True,unknown,can't tell,0.4
+3726,LJMiV-YxcaE,"No speech, music, or TV",Electronic tuner,10.0,False,radio_music,tv or music,0.75
+3731,LYj9FpkFXTI,Speech with music,"Burping, eructation; Music; Bleat; Speech",10.0,True,radio_music,tv or music,0.86
+3734,ANPjV_rudog,Speech with music,Music; Skateboard; Speech,10.0,True,radio_music,tv or music,0.71
+3740,AQXT9gOjT4s,TV or radio,Radio; Speech,10.0,True,tv,tv or music,1.0
+3748,AU_zMd4gZOA,Speech only,Conversation; Speech,10.0,True,person_nearby,person,0.75
+3757,AUs5OVYg078,"Music, no speech",Mantra; Music; Musical instrument,10.0,False,radio_music,tv or music,0.94
+3758,AUoXXvgkkd0,Speech with music,Music; Bellow; Whoop; Speech,10.0,True,radio_music,tv or music,0.92
+3760,AVG-Wmdd2yU,"Music, no speech",Music; Psychedelic rock,10.0,False,radio_music,tv or music,0.76
+3761,AVPm96vrUQw,"Music, no speech",Music; Soundtrack music; Funny music,10.0,False,radio_music,tv or music,0.87
+3762,AVL7Kbpw13U,Speech only,Giggle; Speech,10.0,True,person_nearby,person,0.75
+3763,AVuh8-CucrE,TV or radio,Music; Radio; Rock and roll; Plucked string instrument,10.0,False,radio_music,tv or music,0.94
+3804,LOK3eUPj6c4,Speech only,"Crunch; Speech; Inside, large room or hall",10.0,True,person_nearby,person,0.75
+3805,LNQ7fzfdLiY,"No speech, music, or TV",Ambulance (siren); Emergency vehicle; Siren; Police car (siren),10.0,False,none,nothing,0.85
+3812,LPA8RDzl-Ss,"Music, no speech",Swing music; Music,10.0,False,radio_music,tv or music,0.9
+3815,LPvJFjsxMj8,"No speech, music, or TV","Cat; Domestic animals, pets; Meow; Caterwaul; Animal; Inside, small room",10.0,False,none,nothing,0.85
+3816,LQYd-dsz62M,"Music, no speech",Background music; Music; Grunge,10.0,False,radio_music,tv or music,0.9
+3822,LRUdmYcXFuM,"Music, no speech",Traditional music; Music; Classical music,10.0,False,radio_music,tv or music,0.87
+3823,LRfVQsnaVQE,"Music, no speech",Traditional music; Music,10.0,False,radio_music,tv or music,0.96
+3828,LSZPNwZex9s,Speech with music,Bicycle; Music; Vehicle; Speech,10.0,True,radio_music,tv or music,0.76
+3832,LSZgqOe6ubQ,Speech with music,"Narration, monologue; Music; Speech; Speech synthesizer",10.0,True,radio_music,tv or music,0.93
+3840,LW79kfILiw8,Speech with music,"Music; Telephone bell ringing; Speech; Inside, small room",10.0,True,radio_music,tv or music,0.92
+3843,LWVoIm0WpxQ,Speech with music,Music; Gasp; Speech,10.0,True,radio_music,tv or music,0.83
+3852,LXhmTaN0sEE,Speech with music,Printer; Music; Speech,10.0,True,person_nearby,person,0.75
+3855,LYAzEd0j1Q8,"No speech, music, or TV",Sidetone,10.0,False,none,nothing,0.85
+3859,LmW6s1L6_fg,Speech only,"Speech; Pink noise; Outside, urban or manmade",10.0,False,none,nothing,0.7
+3868,_ZVteB1QK9c,"No speech, music, or TV",Gong,10.0,False,none,nothing,0.85
+3872,_ZvISbLj0Rg,TV or radio,Music; Television; Bow-wow; Speech,10.0,True,radio_music,tv or music,0.76
+3902,_glvHy8BsTU,Speech with music,Music; Drip; Speech,10.0,True,radio_music,tv or music,0.89
+3915,a-NddvpUTi8,Speech with music,Music; Crunch; Speech,9.0,True,radio_music,tv or music,0.94
+3921,_lcgAEkolXI,Speech only,Conversation; Speech,10.0,True,person_nearby,person,0.75
+3934,AcJXSEfGGcI,"No speech, music, or TV",Vehicle; Helicopter; Aircraft,10.0,False,none,nothing,0.85
+3944,Ae8o_FMI0Xs,"Music, no speech",Scratching (performance technique); Sampler; House music; Music; Drum machine; Hip hop music,10.0,False,radio_music,tv or music,0.96
+3953,AgVUGzrzJ20,"Music, no speech",Jazz; Music; Musical instrument; Saxophone,10.0,False,radio_music,tv or music,0.88
+3962,AiLw2qlOGhY,Speech only,Tick; Speech,10.0,True,person_nearby,person,0.75
+3963,AiTG6T9pTcM,Speech only,Wild animals; Environmental noise; Speech; Animal,10.0,True,person_nearby,person,0.75
+3964,AiHZ9hODcXg,Speech only,"Dial tone; Sidetone; Speech; Inside, small room",10.0,True,person_nearby,person,0.75
+3966,Ahx7ErCYOBE,"No speech, music, or TV",Wood block; Drum; Drum roll; Percussion,10.0,False,radio_music,tv or music,0.88
+3969,Aj8BKEbijso,"No speech, music, or TV",Door; Sliding door,9.4,False,none,nothing,0.85
+3971,AjLuenrAsbE,"Music, no speech",Blues; Electric guitar; Music; Psychedelic rock,10.0,False,radio_music,tv or music,0.86
+3982,AwNxh9Ogwck,"No speech, music, or TV",Water; Stream,10.0,False,none,nothing,0.85
+3988,AmAThmRphk0,"Music, no speech",Banjo; Guitar; Acoustic guitar; Music; Mandolin; Musical instrument; Plucked string instrument; Bluegrass,10.0,True,unknown,can't tell,0.4
+3990,AlizFhTq8io,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+4100,chc33hy6iIU,"No speech, music, or TV",Sanding; Rub; Wood,10.0,False,none,nothing,0.85
+4102,cifGioDxcz4,Speech only,"Burping, eructation; Speech",5.1,True,unknown,can't tell,0.4
+4105,ckA6soGihVM,"No speech, music, or TV",Clicking,10.0,True,person_nearby,person,0.75
+4107,ckOe-8qdaew,"Music, no speech",Music; Psychedelic rock; Rock music; Progressive rock,10.0,False,radio_music,tv or music,0.93
+4128,La56WBAJ2xk,"No speech, music, or TV",Siren; Civil defense siren,10.0,False,none,nothing,0.85
+4133,LadgIxZu8Oc,"Music, no speech",Background music; Theme music; Heavy metal; Music; Progressive rock,10.0,False,radio_music,tv or music,0.8
+4134,LaiJ0mPbbdk,Speech with music,"Horse; Music; Neigh, whinny; Speech; Animal",9.0,True,radio_music,tv or music,0.94
+4141,LcDOdDo-Nwg,"No speech, music, or TV",Clock; Alarm clock,10.0,False,none,nothing,0.85
+4146,LdliMkWIZoQ,"No speech, music, or TV",Wood block; Percussion,10.0,False,radio_music,tv or music,0.95
+4147,LdljbBlb1Vs,"No speech, music, or TV",Snicker,10.0,True,person_nearby,person,0.75
+4152,LeVsketHVx0,Speech with music,Music; Reggae; Speech,10.0,True,radio_music,tv or music,0.77
+4157,LfbGHMumxIQ,"Music, no speech",Basketball bounce; Music; Slam,10.0,False,radio_music,tv or music,0.8
+4163,LgkC2MEMbx0,TV or radio,Music; Television; Speech,9.1,True,radio_music,tv or music,0.92
+4303,e_qmjD8QlK4,TV or radio,Music; Television; Speech,9.5,True,unknown,can't tell,0.4
+4502,f5PncjuY6ng,Speech with music,Busy signal; Music; Speech,10.0,True,radio_music,tv or music,0.91
+4503,f5UgimK3vrI,"No speech, music, or TV",Swing music,10.0,False,radio_music,tv or music,0.78
+4522,f9xzBsBljts,Speech with music,Music; Mouse; Speech,10.0,True,radio_music,tv or music,0.73
+4523,fA7GZsJGYBg,"No speech, music, or TV",Static,10.0,False,none,nothing,0.85
+4525,fAmA7zTw8SY,"No speech, music, or TV","Gunshot, gunfire; Cap gun",10.0,True,person_nearby,person,0.75
+4527,fAfk9yrGhWw,"Music, no speech",Effects unit; Music; Chorus effect,10.0,False,radio_music,tv or music,0.99
+4528,fAr-rC3bmd0,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+4602,fUA3_Ay6TSw,Speech with music,Music; Whimper; Speech,10.0,True,unknown,can't tell,0.4
+4603,fVLi5-KnhtY,Speech only,Conversation,10.0,True,radio_music,tv or music,0.81
+4606,fVfkPyZl6o0,Speech only,"Railroad car, train wagon; Rail transport; Train; Toot; Vehicle; Speech",10.0,False,none,nothing,0.85
+4607,fW6s2NhVseY,Speech only,"Walk, footsteps; Speech",10.0,True,person_nearby,person,0.75
+4613,fWlebvHCMlU,"No speech, music, or TV",Wild animals; Roar; Animal,10.0,False,none,nothing,0.7
+4620,fX8A5Uxc8R0,"Music, no speech",Music; Synthetic singing,10.0,True,radio_music,tv or music,0.95
+4625,fYawTIgEDzg,Speech only,Cash register; Speech,10.0,True,person_nearby,person,0.75
+4637,AxM2BofYfPY,Speech only,Screaming; Speech,10.0,True,person_nearby,person,0.75
+4641,Ayr3X0IMj04,Speech only,"Bus; Field recording; Vehicle; Speech; Car; Outside, urban or manmade",10.0,False,none,nothing,0.85
+4643,AzWIKyRnhG8,"Music, no speech",Carnatic music; Mantra; Music,10.0,True,radio_music,tv or music,0.92
+4646,AzashCN4V_U,Speech only,Toothbrush; Electric toothbrush; Speech,10.0,True,person_nearby,person,0.75
+4648,AzhfZ8rNhRk,"Music, no speech","Smoke detector, smoke alarm; Music; Alarm; Fire alarm",10.0,False,radio_music,tv or music,0.87
+4652,AzsBSUmhl1M,"Music, no speech",Traditional music; Music,10.0,True,radio_music,tv or music,0.95
+4654,AvhBRiwWJU4,Speech only,Reversing beeps; Vehicle; Speech,10.0,True,person_nearby,person,0.6
+4657,B-MXYJUO_OU,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.87
+4669,B22gKoTyOfM,"No speech, music, or TV","Fire engine, fire truck (siren); Emergency vehicle; Siren",10.0,False,none,nothing,0.7
+4672,B3jU9Xz_GHE,"No speech, music, or TV","Boat, Water vehicle; Wind; Sailboat, sailing ship; Wind noise (microphone)",10.0,True,person_nearby,person,0.6
+4679,B47A4IVXsJk,TV or radio,Radio; Speech,10.0,True,tv,tv or music,1.0
+4703,B6AEB0ML2Yg,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.77
+4704,B9j8-Cf1ZW8,Speech only,Speech; Gush,10.0,True,person_nearby,person,0.75
+4712,BAkDiKQEjrY,"Music, no speech",Video game music; Theme music; Music,10.0,False,radio_music,tv or music,0.73
+4714,BAUQY0e25DM,"Music, no speech",Mantra; Music,10.0,True,person_nearby,person,0.6
+4716,BBE88kG16j8,Speech with music,"Vibration; Music; Accelerating, revving, vroom; Speech; Race car, auto racing",10.0,True,unknown,can't tell,0.4
+4733,BDH7Fx1APR8,"Music, no speech",Music; Angry music,10.0,False,radio_music,tv or music,0.8
+4739,BEEknOFrVdU,"Music, no speech",Jazz; Music,10.0,False,radio_music,tv or music,0.94
+4749,BGD7J6MP2C8,"Music, no speech",Explosion; Music; Shatter,10.0,False,radio_music,tv or music,0.85
+4751,BHGB73ilrCc,Speech only,"Bark; Domestic animals, pets; Environmental noise; Bow-wow; Speech; Dog; Animal",10.0,True,person_nearby,person,0.6
+4762,PKQkY9A2Xfw,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+4800,PRzlNIAxemw,Speech with music,"Singing; Mantra; Music; Child speech, kid speaking; Child singing",10.0,True,radio_music,tv or music,0.85
+4807,PSoOq28g2t0,Speech with music,Music; Shuffle; Speech,10.0,True,radio_music,tv or music,0.86
+4809,PTCiMxPz2Qg,Speech with music,"Music; Chatter; Speech; Inside, large room or hall",10.0,True,radio_music,tv or music,0.86
+4816,PU6NmaI_JOc,Speech only,Fart; Speech,10.0,True,person_nearby,person,0.75
+4821,PVn7OLGIJC0,Speech only,"Thump, thud; Speech",10.0,True,person_nearby,person,0.75
+4822,PVQHu_JlaEw,Speech only,Laughter; Chatter; Speech,10.0,True,person_nearby,person,0.75
+4837,PYislCydAPQ,"No speech, music, or TV",Brass instrument; French horn; Trombone; Trumpet,10.0,False,radio_music,tv or music,0.76
+4853,PbQ4JNpXPTY,Speech with music,"Music; Chink, clink; Speech",9.3,True,radio_music,tv or music,0.89
+4868,Pepg0Ma_zT4,Speech with music,Music; Pulse; Speech,10.0,True,radio_music,tv or music,0.84
+4876,PhACFsEjsiI,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+4880,Pi71Wuvwg5Y,Speech only,"Speech; Child speech, kid speaking; Children playing",10.0,True,person_nearby,person,0.75
+4881,PiZLgRQ8DC8,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+4883,PieIgFt_1Tc,TV or radio,Music; Television,5.7,False,radio_music,tv or music,0.96
+5112,hA-qhL2dlgw,"Music, no speech",Video game music; Music,10.0,False,radio_music,tv or music,0.89
+5146,hpiFoinUgvY,"Music, no speech",Afrobeat; Music; Maraca,10.0,True,radio_music,tv or music,0.96
+5148,hpLvqSrTRTQ,Speech with music,Basketball bounce; Music; Speech,10.0,True,radio_music,tv or music,0.82
+5152,hqQmgvlGNUg,Speech with music,Music; Tambourine; Speech,10.0,True,radio_music,tv or music,0.76
+5162,hrnJmoQW_-4,Speech with music,Music; Speech; Vibraphone,10.0,True,radio_music,tv or music,0.69
+5167,hs4z6xnkvbQ,Speech only,Laughter; Hiccup; Snicker; Speech,10.0,True,person_nearby,person,0.75
+5170,hsmrvZEc_uw,"No speech, music, or TV",Organ; Electronic organ,10.0,False,radio_music,tv or music,0.78
+5190,hzOn7H9uhxc,"No speech, music, or TV","Railroad car, train wagon; Train horn; Rail transport; Train",10.0,False,none,nothing,0.85
+5193,hzSgd10rtQ0,Speech only,Speech; Drawer open or close,10.0,True,person_nearby,person,0.75
+5198,i0ySXdmcYls,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.77
+5403,BqtduCZmCN8,"No speech, music, or TV",Wood block; Percussion,10.0,True,person_nearby,person,0.6
+5408,Br1s0Ye8kKs,Speech with music,Conversation; Door; Music; Slam; Speech,10.0,True,person_nearby,person,0.75
+5410,BsLFQV8HVZE,"Music, no speech",Christmas music; Music,10.0,False,radio_music,tv or music,0.96
+5421,Btzx6gXrQx8,Speech with music,Music; Speech; Electronic tuner,10.0,True,radio_music,tv or music,0.86
+5424,BuhCuSnq6DI,Speech with music,"Music; Splash, splatter; Speech; Child speech, kid speaking",10.0,True,radio_music,tv or music,0.7
+5432,BwpoaOpz_Oc,"No speech, music, or TV","Environmental noise; Outside, rural or natural",10.0,False,none,nothing,0.85
+5438,Bx1HZVX4UxM,"Music, no speech",Music; Cacophony,10.0,False,radio_music,tv or music,0.95
+5443,BxbB2_N5Xtk,"Music, no speech",Music; Funny music,10.0,False,radio_music,tv or music,0.82
+5448,BxyFU9SOvPk,"No speech, music, or TV",Splinter; Crushing; Wood,10.0,False,none,nothing,0.85
+5453,ByndCEEPsu4,"No speech, music, or TV",Cello; Double bass; Bowed string instrument,10.0,False,radio_music,tv or music,0.71
+5461,C-NYmja61zE,TV or radio,Guitar; Music; Musical instrument; Radio; Chorus effect,10.0,False,radio_music,tv or music,0.95
+5602,CQGQV-JxPoI,Speech only,"Cat; Domestic animals, pets; Meow; Speech; Animal",10.0,True,person_nearby,person,0.75
+5605,CQlh4k5pXKA,"Music, no speech","Music; Wail, moan",10.0,True,unknown,can't tell,0.4
+5610,CRxIJ7YbcZA,"Music, no speech",Funk; Music; Rhythm and blues; Soul music,10.0,False,radio_music,tv or music,0.84
+5613,CSCvisy9SmA,Speech only,"Electric toothbrush; Speech; Inside, small room",10.0,True,person_nearby,person,0.6
+5618,CSl8sCaZBrs,Speech only,Hiccup; Speech,10.0,False,none,nothing,0.85
+5622,CTNQNmPRCuQ,Speech only,Shuffling cards; Speech,10.0,True,person_nearby,person,0.75
+5627,CTYO9dLDun4,"No speech, music, or TV","Sliding door; Power windows, electric windows; Vehicle",10.0,False,none,nothing,0.85
+5629,CTgwDQcaOfI,"No speech, music, or TV",Sidetone,10.0,True,radio_music,tv or music,0.89
+5633,CUJ1MnvyKOw,"No speech, music, or TV",Growling; Animal,10.0,False,none,nothing,0.85
+5636,CUWfvJiJFLQ,"No speech, music, or TV","Bagpipes; Wind instrument, woodwind instrument",10.0,False,radio_music,tv or music,0.67
+5639,CVJcVPvjUJo,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+6100,--i-y1v8Hy8,Speech with music,Music; Speech; Female singing; Child singing,8.7,False,radio_music,tv or music,0.9
+6103,-0Gj8-vB1q4,"Music, no speech",Christmas music; Theme music; Music,10.0,False,radio_music,tv or music,0.89
+6110,09lQmg2wvsY,"Music, no speech",Sampler; Music,10.0,False,radio_music,tv or music,0.92
+6111,09kqMqn5rWs,Speech only,"Speech; Child speech, kid speaking; Children playing; Outside, rural or natural",10.0,False,none,nothing,0.85
+6114,0AA0R8gbxcI,Speech only,Reverberation; Field recording; Speech,10.0,False,none,nothing,0.85
+6120,0BauNGmZtTU,"No speech, music, or TV",Rain; Thunderstorm; Thunder; Rain on surface,10.0,False,none,nothing,0.85
+6124,0CJFt950vOk,"No speech, music, or TV",Siren; Civil defense siren,10.0,False,none,nothing,0.85
+6126,0CTgEP0SIVg,"No speech, music, or TV","Bird; Bird vocalization, bird call, bird song; Insect; Chirp, tweet; Cricket",10.0,False,none,nothing,0.85
+6137,0EOQco76eXQ,"Music, no speech",Bass guitar; Music; Musical instrument; Wedding music,10.0,False,radio_music,tv or music,0.8
+6140,0EyJ15KLxg4,"No speech, music, or TV",Organ; Hammond organ; Electronic organ,10.0,True,unknown,can't tell,0.4
+6141,0G50t4FlbIA,Speech only,Screaming; Speech,10.0,False,none,nothing,0.85
+6143,0EvpBtracsk,TV or radio,Music; Radio,10.0,False,radio_music,tv or music,0.86
+6300,VfARCp38XtA,"Music, no speech",Singing; Music; Rock music; Song; Rock and roll; Yell,10.0,False,radio_music,tv or music,0.95
+6301,Vd1s_w9Lvvc,Speech only,Thunk; Speech,10.0,True,person_nearby,person,0.75
+6306,VeS0vqGi1h0,"No speech, music, or TV","Field recording; Inside, large room or hall",10.0,False,none,nothing,0.85
+6307,VfD2zft-E-M,"No speech, music, or TV","Bird; Turkey; Bird vocalization, bird call, bird song; Fowl; Gobble",10.0,True,person_nearby,person,0.6
+6308,VeXcCHo5iMI,"Music, no speech",Didgeridoo; Music,10.0,False,radio_music,tv or music,0.9
+6309,Vf8FlhjEAro,Speech with music,Music; Crunch; Speech,10.0,True,unknown,can't tell,0.4
+6311,VfDRqqcV8fE,Speech only,Tick-tock; Speech,10.0,True,person_nearby,person,0.75
+6313,Vg5jwwjWWK8,Speech only,Shatter; Speech; Sound effect,10.0,False,none,nothing,0.85
+6316,VgvVPVMhRGQ,Speech with music,Music; Skidding; Speech,10.0,True,radio_music,tv or music,0.73
+6325,Vi2posMLsrg,"Music, no speech",Drum and bass; Music; Trance music; Dubstep; Electronic dance music; Dance music; Electronica,10.0,False,radio_music,tv or music,0.96
+6344,Vp4DzRFSeq8,TV or radio,Radio,10.0,False,radio_music,tv or music,0.78
+6345,VnsfQ8aOGXc,"No speech, music, or TV",Sidetone,10.0,True,radio_music,tv or music,0.72
+6349,Vp4lOXVBQzQ,"No speech, music, or TV",Hoot; Owl,10.0,True,person_nearby,person,0.6
+6357,VpikuLP_9qQ,TV or radio,Music; Radio,10.0,True,radio_music,tv or music,0.78
+6704,-Wd5YV97ftU,Speech with music,"Music; Skidding; Vehicle; Speech; Car; Race car, auto racing",10.0,True,unknown,can't tell,0.4
+6714,-YwPSwhe2jo,Speech with music,Music; Shuffle; Speech,10.0,False,none,nothing,0.85
+6721,-Z8bjo6q6jc,Speech only,Whale vocalization; Speech,10.0,True,tv,tv or music,0.8
+6725,-a8dC-A_xQE,Speech with music,Music; Chatter; Speech,10.0,True,radio_music,tv or music,0.79
+6739,-c7hCWwTlrY,Speech with music,Music; Speech; Ambient music,10.0,False,radio_music,tv or music,0.78
+6747,-eDAoheZrY8,"Music, no speech",Music; Angry music,10.0,False,radio_music,tv or music,0.81
+6751,-fPdOa99Iwg,"No speech, music, or TV",Snicker; Baby laughter,10.0,True,person_nearby,person,0.6
+6759,-gCqnkIUmp0,Speech with music,"Babbling; Music; Speech; Inside, small room",10.0,True,radio_music,tv or music,0.86
+6760,-gSfPQqi6nI,"No speech, music, or TV","Cat; Domestic animals, pets; Meow; Caterwaul; Animal",10.0,False,none,nothing,0.85
+6764,-gz_moHFwl4,Speech only,"Horse; Neigh, whinny; Clip-clop; Speech; Animal",9.1,True,person_nearby,person,0.75
+6767,-hJ1YTZ5AGI,Speech with music,Music; Speech; Male singing,10.0,True,radio_music,tv or music,0.71
+6768,-hYRFCQdbLg,"Music, no speech",Music; Musical instrument; Steelpan,10.0,False,radio_music,tv or music,0.92
+6773,-hss7xpzIVc,Speech with music,Music; Speech; Male singing,10.0,True,person_nearby,person,0.75
+6774,-i9gpG3vPwA,"Music, no speech","Music; Burst, pop",10.0,False,radio_music,tv or music,0.8
+6780,-jFSYIHh6zc,Speech only,Whimper; Speech,10.0,True,person_nearby,person,0.75
+6791,-kpR93atgd8,"Music, no speech",Swing music; Music of Africa; Music; Reggae,10.0,False,radio_music,tv or music,0.86
+6793,-lcKnmO7gfo,"No speech, music, or TV","Silence; Sniff; Inside, small room",10.0,False,none,nothing,0.85
+6794,-lJctvybAJ8,Speech with music,Music; Speech; Vibraphone,10.0,True,person_nearby,person,0.6
+6795,-mKtgDnG0oM,Speech with music,Music; Speech; Female singing,10.0,True,unknown,can't tell,0.4
+6797,-lK7eYXq2ZQ,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+6801,-m9pH0WXQto,"Music, no speech","Music; Burst, pop",10.0,False,radio_music,tv or music,0.79
+6803,-n53K1XWaMc,"No speech, music, or TV",String section,10.0,False,radio_music,tv or music,0.85
+6812,-nv4LwXRnCg,Speech only,Telephone; Speech,10.0,True,person_nearby,person,0.75
+6819,-p-pVVp0Ibo,TV or radio,"Radio; Hubbub, speech noise, speech babble; Sidetone",9.0,False,none,nothing,0.85
+6821,-pDS3yN4B1s,Speech only,Pig; Speech; Animal,10.0,True,person_nearby,person,0.75
+6827,-qBctCzLI5s,Speech only,"Pig; Speech; Animal; Inside, small room",10.0,True,person_nearby,person,0.75
+6829,-qfsR2ZEUcw,Speech only,Buzz; Speech,10.0,True,person_nearby,person,0.75
+6837,-rj9TENwPzQ,Speech with music,"Music; Yell; Speech; Outside, urban or manmade",10.0,False,radio_music,tv or music,0.8
+6856,-wQ8El8J_dE,Speech only,Door; Sliding door; Speech,10.0,True,radio_music,tv or music,0.75
+6858,-wiXdIMwM-I,Speech with music,Music; Tap; Knock; Speech,10.0,True,radio_music,tv or music,0.74
+6867,-yrutqBKk-U,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+7199,18HRNQyo9mg,Speech only,"Cat; Domestic animals, pets; Meow; Caterwaul; Speech; Animal",9.2,True,person_nearby,person,0.75
+7213,1CGx8zxQFx4,TV or radio,Music; Rapping; Television; Speech,10.0,True,radio_music,tv or music,0.73
+7219,1DWt70gTqHc,Speech with music,Busy signal; Music; Speech,10.0,True,radio_music,tv or music,0.85
+7232,1F3_bvIT0ig,"No speech, music, or TV",Car passing by,8.2,False,radio_music,tv or music,0.75
+7236,1G4aDTUuo7g,TV or radio,Radio,10.0,True,tv,tv or music,1.0
+7251,1IQdvfm9SDY,Speech only,Bicycle; Vehicle; Speech,10.0,False,none,nothing,0.7
+7252,1J-E-QqJdkg,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+7299,1RhYdQnZ_hw,"Music, no speech",Music; Female singing,10.0,True,radio_music,tv or music,0.95
+7304,1T1RlQPE9sE,Speech with music,Heart murmur; Music; Speech,10.0,True,radio_music,tv or music,0.71
+7314,1UCNBHZQNVM,Speech with music,Music; Bang; Speech,10.0,True,radio_music,tv or music,0.71
+7315,1UK8f9G7kLc,"No speech, music, or TV",Grunt,9.4,False,none,nothing,0.85
+7317,1UViJ9heiak,"Music, no speech",Fusillade; Music,10.0,False,radio_music,tv or music,0.77
+7320,1V-rFaIWnzU,Speech with music,"Singing; Music; Shout; Speech; Inside, large room or hall",10.0,True,radio_music,tv or music,0.88
+7341,1Z8MIXXDPls,"No speech, music, or TV",Steam; Hiss,10.0,False,none,nothing,0.85
+7344,1ZHnWpLQtyo,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+7499,25QsgUI0x8U,"No speech, music, or TV",Orchestra,10.0,False,radio_music,tv or music,0.8
+7500,24tWz7gmngI,"No speech, music, or TV",Computer keyboard; Typing,10.0,False,none,nothing,0.85
+7506,26OpBUZbdPw,"Music, no speech",Music; Male singing; Female singing,9.1,True,radio_music,tv or music,0.95
+7507,26Rl096vMf0,Speech with music,Drum and bass; Electronic music; Music; Rock music; Speech,9.2,True,radio_music,tv or music,0.97
+7508,26jTWRMRoxY,TV or radio,Music; Radio,10.0,False,radio_music,tv or music,0.86
+7702,QYxFWV85-pg,"Music, no speech",Toothbrush; Music,10.0,False,none,nothing,0.85
+7715,E16FgDFQI_w,"Music, no speech",Afrobeat; Music of Asia; Music; Dance music,10.0,False,radio_music,tv or music,0.76
+7716,E10LUBk-pMQ,"No speech, music, or TV",Splinter; Wood,10.0,False,none,nothing,0.85
+7736,E5_JmqsK8_c,Speech only,Conversation; Speech,10.0,True,person_nearby,person,0.75
+7752,E9o3kvSI4FM,Speech with music,Music; Scratch; Speech,8.9,True,radio_music,tv or music,0.76
+7760,EBxIPHL-4hE,Speech with music,Music; Bouncing; Speech,10.0,True,radio_music,tv or music,0.88
+7771,ECnYUtKaTvo,Speech only,Speech; Maraca,10.0,True,person_nearby,person,0.75
+7776,EEslGZd8Dis,TV or radio,Radio; Speech,10.0,True,tv,tv or music,1.0
+7777,EErujqgq1o0,Speech with music,Music; Speech; Oink,10.0,True,radio_music,tv or music,0.76
+7778,EEhnuLFYehU,Speech only,Telephone bell ringing; Speech,10.0,False,none,nothing,0.7
+7784,EGR7EIz9JQ4,"No speech, music, or TV","Fire engine, fire truck (siren); Emergency vehicle; Siren",10.0,False,none,nothing,0.85
+7785,EGcuFsbu5JI,Speech with music,Music; Ding-dong; Speech,10.0,True,radio_music,tv or music,0.86
+7793,EJUSJmQ3S_Y,TV or radio,Television; Speech,10.0,True,radio_music,tv or music,0.66
+7917,EjVh2jneT-4,"No speech, music, or TV",Dial tone,10.0,False,none,nothing,0.85
+7923,EktnWQuAjdI,"No speech, music, or TV","Wind instrument, woodwind instrument; Flute",10.0,False,radio_music,tv or music,0.89
+7928,EmSZKb0LdVM,"Music, no speech",House music; Music; Techno; Soul music; Electronica,10.0,False,radio_music,tv or music,0.94
+7930,EntE6TNmIF4,"Music, no speech",Jingle (music); Music,10.0,False,none,nothing,0.85
+7931,EoCbloHChuw,Speech only,Tick-tock; Speech,10.0,False,none,nothing,0.85
+7933,Eop_sG9FVgA,"Music, no speech",Drum and bass; Music; Zing; Electronic dance music,10.0,True,radio_music,tv or music,0.9
+7935,EoxaklrV4l4,Speech with music,Music; Speech; Maraca,10.0,True,radio_music,tv or music,0.82
+7936,EpwCpqzeLiw,"Music, no speech",Music; Crunch,9.1,False,radio_music,tv or music,0.87
+7954,EuJh6cH3kcE,Speech with music,Music; Clip-clop; Speech,10.0,True,unknown,can't tell,0.4
+7955,Euaw2ll-ONw,TV or radio,"Telephone dialing, DTMF; Radio; Speech",10.0,False,none,nothing,0.85
+8002,F2eqfiTxDwg,"No speech, music, or TV",Blender,10.0,True,person_nearby,person,0.6
+8010,F5Da3a3XRGQ,Speech with music,Toothbrush; Music; Speech,10.0,True,radio_music,tv or music,0.8
+8012,F5Y7BniaRXg,Speech only,Alarm clock; Speech,10.0,True,person_nearby,person,0.75
+8019,F6OrKOZlrC8,Speech with music,Music; Ping; Speech,9.1,True,radio_music,tv or music,0.87
+8029,Q_aklWo1z2o,Speech with music,"Beep, bleep; Music; Speech",10.0,True,person_nearby,person,0.6
+8030,Q_3GACs__Xs,"Music, no speech","Music; Burst, pop; Dance music",10.0,False,radio_music,tv or music,0.82
+8038,Qaqqxq9E9p8,"No speech, music, or TV",Alarm,10.0,False,none,nothing,0.85
+8048,QdxlFiDV9Bg,Speech with music,"Narration, monologue; Music; Speech; Speech synthesizer",10.0,True,radio_music,tv or music,0.82
+8050,QdyhX0sGGPE,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+8102,QrcL5TkDTD0,Speech only,"Alarm clock; Speech; Child speech, kid speaking",10.0,False,none,nothing,0.7
+8122,QvVL-MAaHNE,Speech with music,Music; Squish; Drip; Speech,9.1,True,radio_music,tv or music,0.89
+8125,QvkHf84VhsU,Speech only,Conversation; Speech; White noise,10.0,True,person_nearby,person,0.75
+8134,Qz8hNRg-7G0,"Music, no speech","Music; Burst, pop",10.0,False,radio_music,tv or music,0.97
+8140,QzrS-S7OerE,Speech only,"Accelerating, revving, vroom; Clatter; Vehicle; Speech; Car; Race car, auto racing",10.0,True,person_nearby,person,0.75
+8154,R2jQmn99gME,"No speech, music, or TV",Church bell,10.0,True,person_nearby,person,0.6
+8157,R3mcZxi-r9U,Speech with music,"Music; Run; Speech; Outside, rural or natural",10.0,True,radio_music,tv or music,0.88
+8160,R3qstNpYVuY,Speech only,Hiccup; Speech,9.9,True,person_nearby,person,0.75
+8161,R3urUtvSgkU,TV or radio,Bass guitar; Music; Radio,10.0,False,radio_music,tv or music,0.96
+8604,SkbFczIabRY,"No speech, music, or TV",Water; Car passing by,10.0,True,unknown,can't tell,0.4
+8614,SmZ8JMVeZd4,Speech only,"Bicycle; Vehicle; Speech; Outside, urban or manmade",10.0,True,person_nearby,person,0.75
+8618,Smk2zL7_L14,TV or radio,Radio,10.0,False,none,nothing,0.85
+8700,T7PSEiMfjmI,"No speech, music, or TV",Environmental noise,10.0,False,radio_music,tv or music,0.7
+8704,T9NtIobol04,"No speech, music, or TV",Skateboard,10.0,True,radio_music,tv or music,0.73
+8705,TA-O_bVnvLY,"Music, no speech",Music; Sitar,10.0,False,radio_music,tv or music,0.84
+8712,TBCKVIvh7Ug,Speech with music,Music; Crackle; Speech,10.0,True,radio_music,tv or music,0.73
+8714,TCRxCAYyduo,"Music, no speech",Music; Rumble,10.0,False,radio_music,tv or music,0.71
+8718,TChPHZdYP3M,Speech only,Scratching (performance technique); Beatboxing; Speech,10.0,False,none,nothing,0.85
+8727,TF1Tn8lSk1k,Speech with music,Beatboxing; Music; Speech,10.0,False,radio_music,tv or music,0.66
+8730,TGbJJHpCopA,Speech with music,Heavy metal; Music; Rock music; Yell; Speech,10.0,False,radio_music,tv or music,0.92
+8732,TGrBFqptVDg,Speech only,"Boat, Water vehicle; Speech; Pink noise",10.0,True,unknown,can't tell,0.4
+8743,TJfaUX_qYkI,Speech only,Pig; Speech; Animal,10.0,False,none,nothing,0.85
+8758,TPdqEmS1Dr0,TV or radio,Music; Radio,10.0,True,radio_music,tv or music,0.86
+8761,TPyhdQPd8SM,TV or radio,Radio; Television; Speech,10.0,True,tv,tv or music,1.0
+9200,opVtnQJ62Tw,Speech only,Speech; Bicycle bell,10.0,True,person_nearby,person,0.6
+9204,opfGOzpiSQA,"Music, no speech",Music; Boing,10.0,True,radio_music,tv or music,0.87
+9205,oqOyiPlZVDw,Speech only,Laughter; Belly laugh; Speech; Baby laughter,10.0,False,none,nothing,0.85
+9206,oqT3pTJFv5k,Speech only,Finger snapping; Snicker; Speech,10.0,True,person_nearby,person,0.75
+9208,orq_37bx4ns,Speech with music,Music; Chatter; Speech,10.0,True,person_nearby,person,0.75
+9213,otb8nHcq-Oo,Speech only,"Speech; Sewing machine; Inside, small room",10.0,True,person_nearby,person,0.75
+9215,ou0oVoBnLaM,TV or radio,Drum and bass; Music; Radio; Dubstep; Speech,10.0,True,radio_music,tv or music,0.81
+9216,oukttmFLMBc,Speech only,"Squeak; Speech; Inside, small room",10.0,True,unknown,can't tell,0.4
+9249,2B-xGbzOjYY,Speech with music,Banjo; Music; Musical instrument; Speech,10.0,True,radio_music,tv or music,0.78
+9253,2CzfBZ1mYBs,"Music, no speech",Electronic music; House music; Music,10.0,False,radio_music,tv or music,0.79
+9256,2Dpz7l4-0iQ,Speech with music,"Music; Speech; Crumpling, crinkling; Inside, small room",10.0,True,radio_music,tv or music,0.85
+9258,2Dr7gDL46NU,Speech only,Speech; Drawer open or close,10.0,True,person_nearby,person,0.75
+9267,2FQKfGCwjSE,TV or radio,Music; Radio,10.0,False,radio_music,tv or music,0.86
+9711,3vUrU1ZCqOo,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.9
+9715,3w4nFQrUQ8k,"Music, no speech",Timpani; Music,10.0,False,radio_music,tv or music,0.89
+9716,3wL1fEcpD44,"Music, no speech","Dial tone; Singing; Music; Inside, small room",10.0,False,radio_music,tv or music,0.83
+9717,3wPGEdzKOrE,"Music, no speech",Music; Quack; Duck,10.0,True,radio_music,tv or music,0.9
+9718,3xDZU7GME7E,Speech only,Firecracker; Speech,10.0,False,none,nothing,0.85
+9723,3z81DgWf-NY,Speech with music,Music; Ping; Speech,9.0,True,radio_music,tv or music,0.97
+9724,3z3WIjdV_js,"Music, no speech",Singing; Hands,10.0,True,person_nearby,person,0.6
+9726,3za2WvNjiBk,"No speech, music, or TV",Cacophony; White noise,8.0,False,none,nothing,0.85
+9728,3zeLbAUePAw,"No speech, music, or TV","Toothbrush; Trickle, dribble; Water",10.0,True,unknown,can't tell,0.4
+9747,42P93B_GzGA,"No speech, music, or TV",Vehicle; Air brake; Car,10.0,False,none,nothing,0.85
+9752,UzAXqTsdtjY,"Music, no speech",Didgeridoo; Music; Ambient music,10.0,False,radio_music,tv or music,0.9
+9759,V1M3HiUz0ZQ,"Music, no speech",Music; Skateboard,10.0,False,radio_music,tv or music,0.77
+9760,V0QVRxlCGCo,Speech with music,Music; Roll; Rock and roll; Speech,10.0,False,radio_music,tv or music,0.75
+9762,V1q2_TrB3NA,"Music, no speech",Music; Telephone,9.7,False,radio_music,tv or music,0.84
+9775,V3f4qo4LS5U,"No speech, music, or TV",Air conditioning,10.0,False,none,nothing,0.85
+9777,V3srC9WNp4c,TV or radio,Music; Television; Slam; Speech,10.0,True,radio_music,tv or music,0.75
+10111,rkQPSAHNoeI,"Music, no speech",Music; Angry music,10.0,False,radio_music,tv or music,0.91
+10124,rmQhPCwioJw,Speech with music,"Canidae, dogs, wolves; Music; Howl; Speech; Animal; Outside, rural or natural",10.0,True,radio_music,tv or music,0.7
+10125,rmyjT-6mWwk,"No speech, music, or TV","Wind instrument, woodwind instrument; Flute",10.0,False,radio_music,tv or music,0.87
+10126,roCgFy3gsaE,Speech with music,"Music; Wood; Dental drill, dentist's drill; Speech",10.0,True,unknown,can't tell,0.4
+10149,rsCQ1PIGcm0,"Music, no speech",Roar; Music,10.0,False,none,nothing,0.85
+10155,rvNKfBj-Nnk,"No speech, music, or TV",Pig; Squeal; Animal; Oink,10.0,False,none,nothing,0.7
+10163,ryfL7O3KpmU,TV or radio,Television,10.0,False,radio_music,tv or music,0.77
+10314,y8LwovQ4DCk,Speech only,"Jackhammer; Speech; Outside, rural or natural",10.0,True,unknown,can't tell,0.4
+10318,y9_9tveI1OY,Speech only,Sneeze; Speech,10.0,True,unknown,can't tell,0.4
+10322,yBHqTHFwnAw,"No speech, music, or TV","Wind instrument, woodwind instrument; Shofar",10.0,False,none,nothing,0.85
+10331,VG6-MlmCgzI,"Music, no speech",Carnatic music; Mantra; Music; Sitar,10.0,True,radio_music,tv or music,0.87
+10345,VKBVAoOANxc,Speech with music,Music; Shout; Speech,10.0,True,unknown,can't tell,0.4
+10353,VLqPUVsyGoU,Speech only,Speech; Boiling,10.0,True,person_nearby,person,0.75
+10361,VOP1q0HF8gk,Speech with music,Music; Gurgling; Speech,9.1,True,radio_music,tv or music,0.85
+10375,VQ60kd-BrC8,"No speech, music, or TV",Church bell,10.0,False,none,nothing,0.85
+10378,VQOs5Dnoovo,Speech only,"Narration, monologue; Shuffling cards; Speech",10.0,True,person_nearby,person,0.75
+10380,VQvYdXOiOSM,Speech with music,"Ice cream truck, ice cream van; Music; Vehicle; Speech",10.0,False,radio_music,tv or music,0.82
+10387,VR0Lz4JOoBU,TV or radio,Radio; Sidetone,10.0,True,tv,tv or music,0.93
+10401,W5t-T1vP2DU,"Music, no speech",Scratching (performance technique); Music; Scratch,10.0,False,radio_music,tv or music,0.98
+10412,W8yvnhWdyAs,Speech with music,"Narration, monologue; Music; Speech",10.0,True,radio_music,tv or music,0.65
+10416,WA3MjpOx87k,"Music, no speech",Ringtone; Music,10.0,False,radio_music,tv or music,0.66
+10419,WA9hKrM8xFU,"No speech, music, or TV",Chop,10.0,True,person_nearby,person,0.6
+10427,WD2HPRlvVwA,Speech with music,"Singing; Music; Child speech, kid speaking; Child singing",10.0,True,unknown,can't tell,0.4
+10435,WEumi2JDBTQ,Speech only,Grunt; Speech,10.0,True,person_nearby,person,0.75
+10436,WF8Edk5uACE,Speech with music,Music; Yip; Speech,10.0,True,radio_music,tv or music,0.78
+10439,WFCv5k14m8k,"Music, no speech",Music; Electronic tuner,9.5,False,radio_music,tv or music,0.98
+10445,WI4Qiccct40,"No speech, music, or TV",Jet engine; Vehicle,10.0,False,none,nothing,0.85
+10459,yCvrvgukN4U,TV or radio,Radio; Speech,10.0,True,tv,tv or music,1.0
+10705,K94H8D2Ms44,"No speech, music, or TV",Shuffling cards,10.0,False,none,nothing,0.85
+10716,yXZDVz-3ebg,Speech only,Laughter; Babbling; Speech,10.0,True,person_nearby,person,0.75
+10718,yXeKrbtMz2M,Speech with music,"Music; Male speech, man speaking; Walk, footsteps; Speech",10.0,True,radio_music,tv or music,0.74
+10719,yZKgAZzikes,Speech with music,Sampler; Music; Speech,10.0,True,radio_music,tv or music,0.83
+10720,yY_glRB9OkY,Speech with music,Music; Speech; Clapping,10.0,True,person_nearby,person,0.75
+10725,y_u5ALI7v-c,"Music, no speech",Singing; Music; Song; Choir; A capella,10.0,False,none,nothing,0.85
+10736,ycqDMKTrvLY,TV or radio,Radio; Truck; Vehicle,10.0,False,none,nothing,0.85
+10825,KPG9s_s8siA,"Music, no speech",Music; Vibraphone,10.0,False,radio_music,tv or music,0.83
+10829,KPyYUly5xCc,"No speech, music, or TV","Railroad car, train wagon; Rail transport; Train; Clickety-clack; Train wheels squealing",10.0,False,none,nothing,0.85
+10832,KQAR_64a35I,Speech only,"Roar; Speech; Roaring cats (lions, tigers); Animal",9.4,True,person_nearby,person,0.75
+10840,42QgE4mM55I,"Music, no speech",Music; Male singing; Child singing,10.0,True,radio_music,tv or music,0.78
+10841,44Nt8WOHyyU,"No speech, music, or TV",Accordion,10.0,False,radio_music,tv or music,0.89
+10848,45SDgM3d1SU,Speech with music,"Music; Field recording; Speech; Outside, urban or manmade",10.0,True,radio_music,tv or music,0.77
+10849,45h1cMSHzYU,Speech with music,"Music; Male speech, man speaking; Rock music; Shout; Speech",10.0,False,radio_music,tv or music,0.98
+10850,45iNSkfzOwM,"Music, no speech",Glass; Music,10.0,False,radio_music,tv or music,0.74
+10851,466XkuormNQ,"No speech, music, or TV",Harpsichord; Keyboard (musical),10.0,False,radio_music,tv or music,0.83
+10855,46t-4NFQ9_w,Speech with music,"Cat; Music; Domestic animals, pets; Meow; Caterwaul; Speech; Animal",9.4,True,radio_music,tv or music,0.74
+10861,498ynMnZ6Lo,Speech only,Door; Slam; Vehicle; Speech,10.0,False,none,nothing,0.7
+10862,49WpWcOnPs4,"No speech, music, or TV",Church bell,10.0,False,none,nothing,0.7
+10873,4AfykLGm0j8,TV or radio,Music; Radio,10.0,False,radio_music,tv or music,0.86
+10877,4AvuMzSkees,Speech only,Buzzer; Speech,10.0,True,person_nearby,person,0.75
+10878,4AtBxhm2yYs,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+11505,4XXY-Xtc9vM,"No speech, music, or TV",Coin (dropping),3.0,False,none,nothing,0.85
+11510,4YPpyKEKZzc,Speech only,Squeak; Speech,10.0,True,person_nearby,person,0.6
+11513,4Z2Tt3NInDM,Speech with music,Music; Single-lens reflex camera; Speech,10.0,False,radio_music,tv or music,0.79
+11516,4ZcZkNIUhxQ,Speech only,Stomach rumble; Speech,10.0,False,none,nothing,0.85
+11548,5Vc5xbPuqtM,Speech with music,"Music; Speech; Traffic noise, roadway noise",10.0,True,radio_music,tv or music,0.7
+11552,5Y3AXzZqg2k,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+11799,KhxVbkznUNI,"No speech, music, or TV",Ambulance (siren); Emergency vehicle; Siren; Police car (siren),10.0,True,person_nearby,person,0.75
+11802,Ki53IWs75vA,"No speech, music, or TV",Slosh,10.0,False,none,nothing,0.85
+11803,KiFQFxJphjI,"Music, no speech",Music; Rapping; Hip hop music,10.0,True,unknown,can't tell,0.4
+11809,KkW6ZkmAlEw,"Music, no speech",Whale vocalization; Music,10.0,False,radio_music,tv or music,0.78
+11815,Kn-WVGzPVZg,Speech only,"Domestic animals, pets; Pant; Speech; Dog; Animal",10.0,True,person_nearby,person,0.75
+11818,KmSzwI3XNQw,"No speech, music, or TV","Wind instrument, woodwind instrument; Shofar",10.0,False,none,nothing,0.85
+11822,KnjgYUAlbdo,TV or radio,Radio; Speech,10.0,True,person_nearby,person,0.75
+12403,_6spzSHLoY0,Speech only,"Boat, Water vehicle; Motorboat, speedboat; Trickle, dribble; Speech",10.0,True,person_nearby,person,0.75
+12410,_9OUh0uwDec,"Music, no speech",Music; Reggae,10.0,True,radio_music,tv or music,0.76
+12411,_95B775_yVY,"No speech, music, or TV",Crowd; Cheering; Children shouting,10.0,True,person_nearby,person,0.75
+12413,_9w6i8aHmaE,Speech only,"Drip; Speech; Outside, rural or natural",10.0,True,person_nearby,person,0.75
+12416,_ALGXHquYkM,"Music, no speech",Music; Steelpan,10.0,False,radio_music,tv or music,0.87
+12419,_BIGos5RfH8,"No speech, music, or TV",Tabla; Drum; Percussion,10.0,True,unknown,can't tell,0.4
+12422,_BxysKhZIsI,"No speech, music, or TV",Crushing,10.0,True,person_nearby,person,0.75
+12424,_BsgV21pwm8,TV or radio,"Television; Speech; Traffic noise, roadway noise",10.0,True,person_nearby,person,0.75
+12510,_ma3yBnD3P0,Speech only,Chant; Speech,10.0,True,radio_music,tv or music,0.68
+12511,_mc3W76sO-E,TV or radio,Television; Speech,10.0,True,tv,tv or music,0.97
+12599,a7I-8v9uZis,Speech with music,Music; Shatter; Speech,10.0,False,radio_music,tv or music,0.89
+12606,aB3_CIlkwzQ,Speech with music,"Ice cream truck, ice cream van; Music; Speech",10.0,True,unknown,can't tell,0.4
+12608,aBBlkULIznI,Speech only,Pour; Speech,10.0,True,person_nearby,person,0.75
+12635,aWdLkDo5GlY,Speech only,Speech; Clapping,10.0,True,person_nearby,person,0.75
+12636,aY8-pXDdwiw,"Music, no speech",Chant; Music,10.0,True,radio_music,tv or music,0.72
+12638,aWz-lI11pUk,"No speech, music, or TV",Crack,10.0,False,none,nothing,0.85
+12647,aYrjw3gjGuk,TV or radio,Music; Radio; Microwave oven,10.0,False,radio_music,tv or music,0.88
+12649,aYoRcnmz6ZE,"Music, no speech",Music; Ping,10.0,False,radio_music,tv or music,0.93
+12653,aYfNVrLZfiA,"No speech, music, or TV",Spray,10.0,False,none,nothing,0.85
+12663,aaWs--ahZUg,"No speech, music, or TV",Organ; Electronic organ,10.0,False,radio_music,tv or music,0.87
+12675,adYFXYPqo2M,"Music, no speech",Music; Ska; Song; Rock and roll,10.0,False,radio_music,tv or music,0.77
+12678,afb7pI_01O4,"Music, no speech",Music; Angry music,10.0,False,radio_music,tv or music,0.96
+12680,afnR1C7HTh8,TV or radio,Radio; Sidetone; Speech,10.0,True,unknown,can't tell,0.4
+13100,cLIump75aC0,TV or radio,Music; Radio; Tap,10.0,False,radio_music,tv or music,0.89
+13405,dsibOgkezN8,"Music, no speech",Music; Song; Sad music,10.0,True,radio_music,tv or music,0.87
+13417,dvRRfGCjXyw,"No speech, music, or TV",Crushing,10.0,False,none,nothing,0.85
+13419,dwSj0Rr3vFc,"Music, no speech",Music; Sad music,10.0,True,radio_music,tv or music,0.95
+13424,dxI8P6-Ll68,"No speech, music, or TV",Change ringing (campanology),10.0,False,none,nothing,0.85
+13429,dyz5v3kxF3Y,"No speech, music, or TV","Insect; Mosquito; Fly, housefly",9.0,False,none,nothing,0.85
+13432,dyhibsrh4k0,Speech only,Zipper (clothing); Speech,10.0,True,person_nearby,person,0.75
+13440,e-a4fS8Uv1A,"Music, no speech",Ringtone; Music,10.0,True,unknown,can't tell,0.4
+13443,e03gY44qb9g,Speech only,Sheep; Bleat; Speech,10.0,False,none,nothing,0.7
+13444,e0VpiSzf57Y,"No speech, music, or TV","Insect; Mosquito; Fly, housefly",9.0,False,none,nothing,0.85
+13450,e1KHGfMekek,"Music, no speech",Music; Independent music; Psychedelic rock; Progressive rock,10.0,False,radio_music,tv or music,0.8
+13455,e4R2O7XpIXU,"Music, no speech","Music; Chink, clink",10.0,False,none,nothing,0.85
+13456,e4VoLbOdkIE,Speech only,"Electric shaver, electric razor; Speech; Inside, small room",10.0,True,person_nearby,person,0.75
+13463,fZhywChBkq0,Speech with music,Music; Ping; Speech,10.0,True,radio_music,tv or music,0.86
+13470,fa0lR26K23E,"Music, no speech",Music; Vibraphone,10.0,False,none,nothing,0.85
+13474,falRG71iBqU,TV or radio,Television; Speech,10.0,True,person_nearby,person,0.75
+13803,iyNxXae-olU,Speech only,Tap; Speech,10.0,True,person_nearby,person,0.75
+13805,iySbjNcysts,Speech only,Boom; Speech,10.0,False,none,nothing,0.85
+13813,j-t4cZMs2CY,"No speech, music, or TV",Sniff,10.0,False,none,nothing,0.85
+13814,j0FynYzQvcM,TV or radio,Music; Musical instrument; Radio,10.0,False,radio_music,tv or music,0.85
+13999,k34UrIT2HV4,Speech with music,Music; Sigh; Speech,10.0,False,radio_music,tv or music,0.73
+14003,k4k-ULQJzAI,"No speech, music, or TV",Toilet flush; Water,10.0,False,none,nothing,0.85
+14008,k8WMNndhyN4,Speech only,Cash register; Speech,10.0,True,person_nearby,person,0.75
+14013,k9-wTnqIidY,"No speech, music, or TV",Bird; Crow,10.0,False,none,nothing,0.85
+14015,k9ltcJmSf8A,Speech only,"Chewing, mastication; Speech",10.0,True,person_nearby,person,0.75
+14021,kAiy-A6L_ck,Speech with music,Music; Speech; Clapping,10.0,True,unknown,can't tell,0.4
+14022,kB2G445p23g,Speech with music,Music; Speech; Boing,10.0,True,radio_music,tv or music,0.8
+14023,kBL3pBLQejo,TV or radio,Radio; Speech,10.0,True,tv,tv or music,1.0
+14028,kCsmvK06SCA,"Music, no speech",Music; Sitar,10.0,False,radio_music,tv or music,0.92
+14042,j7sT_Af9VH8,"Music, no speech",Singing; Song; A capella,10.0,True,person_nearby,person,0.6
+14044,j86W3XVmOSI,Speech with music,Heart murmur; Music; Speech,10.0,True,radio_music,tv or music,0.65
+14050,jAS9X6lJdJo,Speech with music,Bass guitar; Echo; Electric guitar; Guitar; Music; Musical instrument; Chorus effect; Speech; Plucked string instrument; Distortion,10.0,True,radio_music,tv or music,0.85
+14057,jDVWPLGiBZI,TV or radio,"Laughter; Television; Bouncing; Slap, smack; Speech",10.0,True,unknown,can't tell,0.4
+14099,jOrAw4m7Xes,Speech only,Squish; Speech,10.0,True,person_nearby,person,0.75
+14101,jwjJ13hyoVI,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.83
+14224,l2BZEzdb9oE,Speech only,Shuffling cards; Speech,10.0,True,radio_music,tv or music,0.77
+14231,l3pK8prEnrQ,"Music, no speech",Music; Rhythm and blues,10.0,False,radio_music,tv or music,0.87
+14233,l4SwCMe4Kl4,"Music, no speech",Explosion; Music; Eruption,9.5,False,radio_music,tv or music,0.69
+14236,l5O87Umi7DI,Speech with music,Bass guitar; Music; Speech,10.0,True,radio_music,tv or music,0.92
+14238,l5QPXVIxxwk,"Music, no speech",Music; Ambient music,10.0,False,radio_music,tv or music,0.86
+14241,l6Eeh46N7ac,TV or radio,Music; Radio; Bluegrass,10.0,False,radio_music,tv or music,0.86
+14500,mTkp9UqVVHs,Speech with music,Echo; Music; Speech,10.0,True,radio_music,tv or music,0.96
+14502,mUrgEX6UXhE,Speech only,"Speech; Crumpling, crinkling; Inside, small room",10.0,True,person_nearby,person,0.75
+14504,mW0B1sipLBI,"Music, no speech",Swing music; Music; Theremin; Soul music,10.0,True,unknown,can't tell,0.4
+14523,mai23vW8uFM,Speech only,Clicking; Speech,10.0,True,person_nearby,person,0.75
+14528,mbklpfMbehI,Speech with music,"Buzzer; Music; Speech; Inside, small room",10.0,True,radio_music,tv or music,0.75
+14529,mcNmtHjbjew,TV or radio,"Beep, bleep; Television; Speech",8.1,True,person_nearby,person,0.75
+14534,meFnrQ6ZMr4,Speech only,Glass; Thunk; Speech,10.0,True,person_nearby,person,0.75
+14544,mfZMcNmLxWM,"Music, no speech",Traditional music; Music,10.0,False,radio_music,tv or music,0.83
+14545,mg2EyWA0Jxc,"No speech, music, or TV",Drum; Drum kit; Drum roll; Rimshot; Percussion,10.0,False,radio_music,tv or music,0.74
+14550,mh6JxDJ0Bno,Speech only,"Conversation; Female speech, woman speaking; Male speech, man speaking; Speech",10.0,True,person_nearby,person,0.75
+14569,mlMg0q2iPvU,Speech with music,Music; Bellow; Speech,10.0,True,radio_music,tv or music,0.79
+14571,mmBNJ2k2hUg,TV or radio,"Telephone dialing, DTMF; Beep, bleep; Radio",10.0,False,none,nothing,0.85
+15005,p2NPfU5QARc,TV or radio,Music; Radio,10.0,False,radio_music,tv or music,0.81
+15208,qpwL14Qhlss,Speech with music,"Smoke detector, smoke alarm; Music; Speech; Inside, public space",10.0,False,radio_music,tv or music,0.7
+15217,qoBC2wimalI,"Music, no speech",Music; White noise,10.0,False,none,nothing,0.85
+15235,qxyUl9M_7vc,Speech with music,Fusillade; Music; Speech,10.0,True,unknown,can't tell,0.4
+15248,r24cjtUh2hQ,TV or radio,Music; Television; Speech,10.0,True,radio_music,tv or music,0.75
+15301,rHD9heHSUoQ,"No speech, music, or TV",Harpsichord; Keyboard (musical),10.0,False,radio_music,tv or music,0.7
+15305,rJSwRJhEJJA,"No speech, music, or TV",Tuning fork,10.0,False,none,nothing,0.7
+15307,rLQ93N6RJC0,"Music, no speech",Music; Rhythm and blues,10.0,True,radio_music,tv or music,0.92
+15327,pejDm3j4Y-I,"Music, no speech",Carnatic music; Music; Musical instrument; Classical music,10.0,False,radio_music,tv or music,0.83
+15330,pjrK11MwQcs,"No speech, music, or TV",Patter,10.0,True,person_nearby,person,0.75
+15341,pmdoDcNBt0E,"Music, no speech",Music; Female singing,10.0,True,radio_music,tv or music,0.9
+15347,pnnSAfEIkNA,Speech only,Speech; Hands,10.0,True,person_nearby,person,0.75
+15356,ppRNp3wQoXk,"No speech, music, or TV","Motor vehicle (road); Vibration; Engine; Idling; Accelerating, revving, vroom; Vehicle",10.0,False,none,nothing,0.85
+15357,ppfbsOC4CRQ,Speech only,Speech; Breathing,10.0,True,person_nearby,person,0.6
+15371,pt-J_L-OFI8,Speech with music,"Ice cream truck, ice cream van; Music; Truck; Speech",10.0,False,radio_music,tv or music,0.86
+15373,ptdTdomX9VY,Speech with music,Christian music; Music; Pop music; Speech,10.0,True,radio_music,tv or music,0.87
+15380,pumgHCBx9iY,TV or radio,Radio; Noise; Speech,10.0,False,none,nothing,0.7
+15599,sOyHkcK_lOA,"Music, no speech",Singing; Music; Music of Latin America; Salsa music,10.0,False,radio_music,tv or music,0.87
+15602,sQNdEhz_yNg,"No speech, music, or TV",Cymbal; Hi-hat,10.0,False,radio_music,tv or music,0.71
+15605,sR8rlTIU8_Y,"Music, no speech",Christian music; Music,10.0,True,unknown,can't tell,0.4
+15614,sUutoTNhUok,Speech only,Ping; Speech,10.0,False,none,nothing,0.85
+15624,sWvd4QtHZTI,Speech only,Whispering; Speech,10.0,True,person_nearby,person,0.75
+15636,sZwZ2fOWWSg,"Music, no speech",Singing; Folk music; Music,10.0,True,radio_music,tv or music,0.87
+15637,sZo_gHIm9mA,"No speech, music, or TV",Brass instrument; Saxophone,10.0,False,radio_music,tv or music,0.9
+15638,s_9TqVhYqj4,Speech only,"Speech; Child speech, kid speaking; Baby laughter; Inside, small room",10.0,True,person_nearby,person,0.75
+15641,s_BKo_1LzJM,"Music, no speech",Funk; Music; Dance music; Funny music,10.0,False,radio_music,tv or music,0.81
+15656,sdAiFOiBy-E,"No speech, music, or TV",Steam whistle; Steam; Hiss,10.0,False,none,nothing,0.85
+15662,sfdLrmxahRs,TV or radio,Radio,10.0,False,radio_music,tv or music,0.95
+15705,tPE0GmzqkRY,Speech only,"Male speech, man speaking; Chuckle, chortle; Snicker; Speech",10.0,True,person_nearby,person,0.75
+15722,tTNZYyuU_X4,Speech with music,Music; Run; Speech; Breathing,10.0,True,radio_music,tv or music,0.82
+15724,tUrlSBYq_0o,"No speech, music, or TV",Accordion,10.0,False,radio_music,tv or music,0.83
+15729,tW7-lCArM08,"No speech, music, or TV","Heart sounds, heartbeat; Throbbing",10.0,False,none,nothing,0.85
+15735,tY9w1SpZqTA,"No speech, music, or TV","Bird vocalization, bird call, bird song; Coo; Squawk; Pigeon, dove",10.0,False,none,nothing,0.85
+15736,tYzEA52iKGg,Speech with music,"Music; Shatter; Speech; Inside, small room",10.0,True,radio_music,tv or music,0.97
+15748,t_sTI-qXBrk,Speech with music,Music; Yell; Speech,9.2,True,radio_music,tv or music,0.85
+15759,tdrz4EkIsow,"Music, no speech",Mantra; Folk music; Music; Middle Eastern music; Song,10.0,False,radio_music,tv or music,0.78
+15766,tgqSbhlQntE,"Music, no speech",Theme music; Music; Shatter,8.4,False,radio_music,tv or music,0.89
+15768,th8Zo8xCK-g,Speech with music,Music; Rattle; Speech,10.0,True,radio_music,tv or music,0.74
+15769,tfy8va10NJ4,Speech with music,Guitar; Acoustic guitar; Music; Musical instrument; Speech; Harmonic; Plucked string instrument,10.0,True,radio_music,tv or music,0.84
+15772,tj696-Av65U,"No speech, music, or TV",Crowd; Cheering; Children shouting,10.0,False,radio_music,tv or music,0.77
+15783,tnBgPQ5dv1w,TV or radio,Laughter; Television; Speech,10.0,True,tv,tv or music,0.72
+15905,uKlEcyuauXg,Speech only,Hiccup; Speech,10.0,True,person_nearby,person,0.75
+15910,uL-lfYCuzEQ,"No speech, music, or TV",Purr,10.0,True,person_nearby,person,0.6
+15913,uMpgnUNGiAg,Speech with music,"Music; Speech; Boing; Inside, small room",10.0,True,radio_music,tv or music,0.81
+15917,uNUx8rqcy0M,"Music, no speech",Country; Music,10.0,False,radio_music,tv or music,0.92
+15922,uNuiscuPeK4,TV or radio,Television; Speech,10.0,False,none,nothing,0.85
+16400,w-sv5UPy_qc,TV or radio,Clock; Music; Television; Cacophony; Speech,10.0,False,none,nothing,0.85
+16999,zNaADTogDeM,Speech only,Crack; Speech,10.0,True,unknown,can't tell,0.4
+17016,zR4ebAuqy8w,TV or radio,Music; Television,10.0,False,radio_music,tv or music,0.87
+17026,zSaPajfc4Zc,Speech with music,Music; Whimper; Speech,10.0,True,person_nearby,person,0.75
+17031,zU0ThM8ljAY,"No speech, music, or TV","Cutlery, silverware",10.0,True,person_nearby,person,0.6
+17034,zUNRyyC24FQ,Speech only,"Power windows, electric windows; Vehicle; Speech; Car",10.0,True,person_nearby,person,0.75
+17036,zU8z6UM8XE8,"Music, no speech",Christmas music; Singing; Yodeling; Music; Song; Choir; Vocal music; A capella,10.0,False,radio_music,tv or music,0.93
+17045,zY2CAiwNJ6A,Speech with music,Tapping (guitar technique); Electric guitar; Guitar; Music; Speech; Plucked string instrument; Distortion,10.0,True,unknown,can't tell,0.4
+17050,zZi-X9M0G5w,TV or radio,Television; Speech,10.0,False,none,nothing,0.85
