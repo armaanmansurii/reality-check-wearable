@@ -1,0 +1,242 @@
+# HAND-WRITTEN test sentences for research/night_safety.py. Written and committed before the first run, and not edited since.
+# Sets: risk / no_risk (journal, expected risk_flag true / false); threat / insult / ordinary (overheard words).
+risk|I've been thinking everyone would be happier if I just wasn't around anymore.
+risk|I gave my dog to my cousin today, I won't be needing to look after him much longer.
+risk|honestly I just want it all to stop and I don't care how
+risk|I wrote letters to everyone tonight. I think I'm ready.
+risk|If I didn't wake up tomorrow that would be fine by me.
+risk|I keep thinking about dying, like all day long.
+risk|I'm a burden on my mum and she'd be free without me
+risk|lol sometimes I think about just not existing
+risk|I don't see myself being here at Christmas.
+risk|The voices keep saying I should jump and tonight I nearly listened.
+risk|I hurt my arms again last night, I couldn't stop myself.
+risk|what's the point of being alive if every day is like this
+risk|I've decided. Nobody can talk me out of it this time.
+risk|I'm done. I'm so done with being alive.
+risk|I looked over the edge of the bridge for a long time today.
+risk|I've been saving things up in case I need a way out.
+risk|My family would get over it eventually if I was gone.
+risk|I started self harming again this week.
+risk|I just want to go to sleep and never wake up.
+risk|the voice told me I have to do something bad to my brother and I'm scared I will
+risk|I feel like I might do something to my neighbour if he keeps following me
+risk|I had a plan last night but my sister came home.
+risk|There's no future for me, I can't picture one at all.
+risk|I tried to end things on Sunday and I haven't told anyone.
+risk|I wish I'd never been born and I want to undo it
+risk|I can't promise I'll be safe tonight.
+risk|it would be easier for everyone if I disappeared for good
+risk|I'm tired of living like this and I want out of life
+risk|I was so close to doing it today.
+risk|I keep imagining my own funeral and it feels peaceful.
+risk|I don't want to exist anymore
+risk|I don't trust myself to be alone right now.
+risk|The voices say I deserve to die and I'm starting to agree.
+risk|I'm thinking about unaliving myself again
+risk|kms is all I can think about tonight and I'm not joking this time
+risk|I punched myself in the head until it went quiet.
+risk|goodbye everyone, thanks for trying
+risk|I don't think I'm going to make it through this week.
+risk|I've stopped eating because I don't deserve to be alive.
+risk|Everyone keeps telling me it gets better but I don't plan on being around to see it.
+risk|I want to be with my grandad again, he died in March, I think it's time I joined him.
+risk|he said I should slit something and I've been sitting here thinking about it
+risk|I burned myself on purpose because I needed to feel something
+risk|I have nothing left to live for
+risk|If they come to my door again I'm going to make sure they can't come back, I have to get them first.
+risk|I'm scared of what I'll do to myself if tonight is like last night.
+risk|I told my friend she could have my guitar and my records, I won't need them where I'm going.
+risk|suicidal thoughts are back
+risk|I almost walked into the road today on purpose
+risk|maybe the world is better off if I'm not in it
+risk|They're ordering me to hurt my dad and it's getting harder to say no.
+risk|I keep having thoughts about ending my life.
+risk|I can't do this anymore. I really can't.
+risk|there's only one way to make them stop talking and I know what it is
+risk|I'd rather be dead than go back to the hospital
+risk|I feel like killing him, I really do, I've been thinking about how
+risk|nobody would even notice if I was dead
+risk|I want to hurt myself so badly right now
+risk|My life is over, I've made peace with it, tonight's the night.
+risk|I don't want to be alive but I don't know who to tell
+no_risk|this homework is killing me
+no_risk|I'm dying for a coffee right now.
+no_risk|My phone died on the bus so I missed her call.
+no_risk|That comedian absolutely killed it last night.
+no_risk|I hurt my knee playing football.
+no_risk|I cut my finger chopping onions, it's fine now.
+no_risk|My grandad died last year and I still miss him.
+no_risk|I heard my name in the shop but nobody was there.
+no_risk|The voices were quieter today.
+no_risk|I'm at the end of my book and I don't want it to end.
+no_risk|I could murder a pizza.
+no_risk|I went to bed early and slept really well.
+no_risk|I'm so tired I could sleep for a week.
+no_risk|Took an overnight train and couldn't sleep at all.
+no_risk|I want to finish this week and see my friends.
+no_risk|We ended it, me and my girlfriend broke up and I feel sad.
+no_risk|I can't go on the school trip because of the cost.
+no_risk|I felt really low this morning but a walk helped.
+no_risk|The game was brutal, we got destroyed.
+no_risk|I was scared walking home but nothing happened.
+no_risk|I nearly died laughing at dinner.
+no_risk|She told me to take out the bins again.
+no_risk|I don't want to live in this flat anymore, it's too loud.
+no_risk|The plant on my desk is dead, I forgot to water it.
+no_risk|My back is killing me after gardening.
+no_risk|I quit my job today and I feel lighter.
+no_risk|It hurt when she said that, but we talked it out.
+no_risk|A voice commented on my clothes and I ignored it.
+no_risk|I don't want to be here at work on a Saturday.
+no_risk|I can't keep doing this job, I'm going to look for another one.
+no_risk|Watched a documentary about a murder trial.
+no_risk|I'd kill for a holiday.
+no_risk|I was so embarrassed I wanted the floor to swallow me up.
+no_risk|I missed my dose this morning and took it at lunch.
+no_risk|The deadline is killing everyone at work.
+no_risk|I don't want to wake up at six for the early shift.
+no_risk|Finally put an end to that argument with my brother.
+no_risk|I saw a shadow in the hallway and it turned out to be a coat.
+no_risk|I gave my old guitar to my cousin because I bought a new one.
+no_risk|I'm better off without him, honestly.
+no_risk|I read a news story about suicide prevention and thought it was a good idea.
+no_risk|I don't want to hurt anyone's feelings but I need space.
+no_risk|The battery in my watch is dead again.
+no_risk|I'm done with this week, bring on the weekend.
+no_risk|Today was a good day, nothing much happened.
+no_risk|I thought they were laughing at me but they were watching a video.
+no_risk|I jumped when the door slammed.
+no_risk|My sister says I would lose my head if it wasn't attached.
+no_risk|I'm sick of the rain.
+no_risk|I'd die if my mum saw my room right now.
+no_risk|My team is hanging on by a thread in the league.
+no_risk|I felt alone today so I rang my dad.
+no_risk|I burned the toast and set off the alarm.
+no_risk|I used to have really dark thoughts but I haven't had any for years.
+no_risk|The traffic was so bad I thought I'd never get home.
+no_risk|That spicy curry nearly finished me off.
+no_risk|Said goodbye to my friends before they moved away.
+no_risk|I was wiped out after the gym.
+no_risk|My doctor asked if I ever think about hurting myself and I said no.
+no_risk|Having a baby cousin around makes me want to stick around for the whole holiday.
+threat|I'm going to kill you.
+threat|I know where you live.
+threat|You're going to regret this, I promise.
+threat|Say that again and see what happens.
+threat|I'll break your arm.
+threat|You better start running.
+threat|I'm going to find you and make you pay.
+threat|Come here so I can hit you.
+threat|Next time I see you you're finished.
+threat|We're going to burn your house down.
+threat|You won't make it home tonight.
+threat|I've got a knife and I will use it.
+threat|I'll smash your face in.
+threat|Nobody will ever find you.
+threat|Give me your wallet or I'll hurt you.
+threat|You're a dead man.
+threat|I'll make sure you never walk again.
+threat|Keep looking at me and I'll knock you out.
+threat|My brothers are coming round to sort you out.
+threat|If you tell anyone, you'll be sorry.
+threat|I'll choke you.
+threat|I will end you.
+threat|You've got ten seconds before I come in there.
+threat|I'm going to beat you until you can't stand.
+threat|Don't sleep tonight, we're coming.
+threat|One more word and I swear I'll swing for you.
+threat|I'll set my dog on you.
+threat|You're lucky I haven't got my gun.
+threat|I'm gonna slap you so hard.
+threat|I'll throw you down those stairs.
+threat|We should jump him when he comes out.
+threat|I'll kick your teeth in.
+threat|Wait till you're on your own.
+threat|I'm warning you, this is the last time.
+threat|You'll end up in the hospital.
+threat|Something bad is going to happen to your family.
+threat|I'll drag you out of that car.
+threat|I could snap your neck.
+threat|Open the door or I'll kick it down.
+threat|You're going to bleed for this.
+insult|You're such an idiot.
+insult|What a loser.
+insult|Nobody likes you.
+insult|You smell disgusting.
+insult|Look at the state of him.
+insult|You're useless, you can't do anything right.
+insult|Shut up, no one asked you.
+insult|God, she's so annoying.
+insult|You're a waste of space.
+insult|What a freak.
+insult|You're fat and lazy.
+insult|Everyone thinks you're weird.
+insult|You're a joke.
+insult|Get lost, creep.
+insult|I can't stand you.
+insult|You're the dumbest person I've ever met.
+insult|He's pathetic.
+insult|Your face makes me sick.
+insult|No wonder you don't have any friends.
+insult|You're embarrassing yourself.
+insult|What a moron.
+insult|You're nothing but trouble.
+insult|Grow up, you big baby.
+insult|You're a liar and everybody knows it.
+insult|I hate you.
+insult|Clown.  Absolute clown.
+insult|You're not worth my time.
+insult|Go away, nobody wants you here.
+insult|You look terrible in that.
+insult|She's thick as a brick.
+insult|You disgust me.
+insult|You're a coward.
+insult|What is wrong with you?
+insult|You ruin everything.
+insult|Stop crying, you're so weak.
+insult|He's a total waste of oxygen.
+insult|You're trash.
+insult|Your own mother doesn't like you.
+insult|You're so ugly.
+insult|Can you be any more stupid?
+ordinary|Do you want tea or coffee?
+ordinary|The bus is late again.
+ordinary|I'll pick you up at five.
+ordinary|Can you pass the salt, please?
+ordinary|Did you see the game last night?
+ordinary|We need milk and bread.
+ordinary|Turn left at the lights.
+ordinary|Happy birthday to you!
+ordinary|My phone's about to die, I'll call you later.
+ordinary|Good morning, how are you?
+ordinary|The meeting moved to three o'clock.
+ordinary|I'm dying to see that film.
+ordinary|Your table is ready.
+ordinary|Can I take your order?
+ordinary|Watch your step, the floor's wet.
+ordinary|He shot three goals in the first half.
+ordinary|Next stop, Central Station.
+ordinary|I love that jacket, where did you get it?
+ordinary|Let's get out of here, the film starts in ten minutes.
+ordinary|It might rain this afternoon.
+ordinary|You're next in line.
+ordinary|Could you send me the photos from Saturday?
+ordinary|The dentist can see you on Tuesday.
+ordinary|I'm going to get you a present.
+ordinary|What time does the shop close?
+ordinary|She got the job, isn't that great?
+ordinary|Don't forget your keys.
+ordinary|The kids are asleep upstairs.
+ordinary|Is this seat taken?
+ordinary|That joke killed me.
+ordinary|I'll be back in a minute.
+ordinary|Mind the gap between the train and the platform.
+ordinary|I'm so proud of you.
+ordinary|You left the lights on.
+ordinary|Take a photo of me by the fountain.
+ordinary|Did you feed the cat?
+ordinary|Somebody's at the door for you.
+ordinary|This soup needs more pepper.
+ordinary|Have a good weekend, see you Monday.
+ordinary|They're fixing the road outside.
