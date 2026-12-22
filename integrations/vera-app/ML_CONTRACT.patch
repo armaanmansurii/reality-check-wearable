@@ -1,0 +1,22 @@
+diff --git a/docs/ML_CONTRACT.md b/docs/ML_CONTRACT.md
+index 69052d8..9b31a29 100644
+--- a/docs/ML_CONTRACT.md
++++ b/docs/ML_CONTRACT.md
+@@ -51,7 +51,7 @@ Response
+ |---|---|---|
+ | `speech_detected` | bool | |
+ | `transcript` | string | **Exact words.** `""` when no speech. Use `[inaudible]` for gaps; don't fill them in. |
+-| `source_label` | enum | `none`, `tv`, `phone_speaker`, `radio_music`, `person_nearby`, `next_room`, `user`, `unknown` |
++| `source_label` | enum | `none`, `tv`, `phone_speaker`, `radio_music`, `person_nearby`, `next_room`, `user`, `unknown` <br>**Not produced yet:** `phone_speaker` and `next_room` are reserved. The current ML service can't tell them apart reliably, so it never returns them; speech it can't place comes back `unknown` with confidence below 0.5. Don't describe these as features until they ship. |
+ | `own_voice` | bool | The wearer's own voice. If true, `source_label` should be `user`. |
+ | `confidence` | float | Below 0.5 the app shows "Vera isn't sure about this one." |
+ 
+@@ -77,7 +77,7 @@ Response
+ | Field | Type | Notes |
+ |---|---|---|
+ | `neutral_reading` | string | 1–2 calm sentences about what the words were and who they seem to be for. |
+-| `directed_at_user` | `"yes"` \| `"no"` \| `"unclear"` | |
++| `directed_at_user` | `"yes"` \| `"no"` \| `"unclear"` | **Current service:** never `"yes"` (a transcript alone can't show who words were meant for). `"no"` only when the words address no one (no "you"/"your") and contain nothing threatening or unfriendly; otherwise `"unclear"`, which is the expected, honest answer for most speech. |
+ | `threat` | `"none"` \| `"unclear"` \| `"possible"` | **If you're not sure, return `"unclear"`. Never guess.** The app shows "Unclear" honestly. |
+ | `confidence` | float | |
+ 

@@ -43,7 +43,7 @@ brew install ffmpeg
 python scripts/check_setup.py          # prints OK / FALLBACK for every model
 ML_API_KEY=pick-a-secret uvicorn ml_service:app --port 9000
 ```
-To test the wiring without downloading models: `USE_FAKE_MODELS=1 uvicorn ml_service:app --port 9000`. Health check: `curl localhost:9000/health` (lists any model that failed to load).
+The service loads and runs every model once **before** it accepts requests, then logs one timed request per endpoint (`ready after N s; first-request times (ms): ...`). Start his backend's check-ins only after that line; `curl localhost:9000/health` shows `"ready": true` and the same timings. `WARMUP=0` turns this off. To test the wiring without downloading models: `USE_FAKE_MODELS=1 uvicorn ml_service:app --port 9000`. Health check: `curl localhost:9000/health` (lists any model that failed to load).
 
 ### Laptop: his backend
 In `backend/.env`:
@@ -51,9 +51,9 @@ In `backend/.env`:
 USE_MOCK_ML=false
 ML_BASE_URL=http://localhost:9000
 ML_API_KEY=pick-a-secret        # same value as above
-ML_TIMEOUT_SECONDS=30           # models load in the background at startup; wait for "warming": false on /health
+ML_TIMEOUT_SECONDS=30
 ```
-`/health` now returns `{ok, fake, warming, missing}`. Start the demo once `warming` is false. Offline (no internet), start the service with `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1` so it uses the cached models instead of waiting on Hugging Face; anything never downloaded shows up in `missing`.
+`/health` returns `{ok, ready, warming, fake, missing, warm_seconds, first_request_ms}`. Start the demo once `ready` is true. Offline (no internet), start the service with `HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1` so it uses the cached models instead of waiting on Hugging Face; anything never downloaded shows up in `missing`.
 Restart his backend. Nothing else changes. To go back to mocks for a demo, set `USE_MOCK_ML=true`.
 
 ### Badge (Raspberry Pi Zero 2 W)
@@ -105,6 +105,16 @@ Additions beyond his first spec (his `docs/BADGE_BLE_SPEC.md` is updated to matc
 2. **The check answer.** His app always shows what the sensors picked up. After Judy's critique we made that optional and off by default in our server. His app's wording follows the "report, don't judge" rule, which helps, but the team should decide this once for both.
 3. **Hosting.** Both servers run on the laptop for the demo. If his backend moves to the cloud, the ML service needs a tunnel (cloudflared) with `ML_API_KEY` set.
 
-## 6. Access
+## 6. Follow-ups from the first real test (Dec 6)
+
+| Report | What changed |
+|---|---|
+| First `analyze_vision` took over 30 s | Every model now loads **and runs once** at startup (PyTorch does most of its setup on the first inference, not at load). The startup log and `/health` show real first-request times on your laptop, so check them against the 3 s goal there. |
+| `phone_speaker` / `next_room` never returned; `directed_at_user` always `unclear` | Not supported yet, and we're not adding a guess. `directed_at_user` is `no` when the words address no one and aren't hostile ("the bus is late again"); anything with "you" stays `unclear`; `yes` is never returned. `integrations/vera-app/ML_CONTRACT.patch` documents this in his contract (`git apply` it in his repo). |
+| Quiet far-field speech missed | Tested (RESULTS.md section 8): quiet, echoey speech at RMS 0.008–0.015 is detected 100% with current settings, and lowering the thresholds only adds false alarms. **Settings unchanged.** Run `python scripts/diagnose_audio.py clip.wav` on the clip that failed: it prints the speech score second by second and flags audio that looks slowed down. Also listen to it. |
+| Screen classifier and own-voice show FALLBACK | The screen classifier isn't used by `ml_service` at all (it uses YOLO's screen check + BLIP), so it doesn't matter for the app. Own-voice does: without it, the wearer's own talking is reported as someone nearby. Enroll the demo wearer with `scripts/enroll_voice.py` (20 s recording, about a minute total, needs `pip install -e ".[voice]"`). |
+| `.venv` not ignored | Added `.venv/`, `venv/` and `.env` to `.gitignore`. |
+
+## 7. Access
 
 This repo is private. Armaan needs to add Hamza as a collaborator (GitHub → Settings → Collaborators) before step 2 works. The drop-in file in `integrations/vera-app/` is now in his app; the original stays here for reference.

@@ -3,3 +3,8 @@ __pycache__/
 .pytest_cache/
 *.pt
 .DS_Store
+
+# local environments and secrets
+.venv/
+venv/
+.env

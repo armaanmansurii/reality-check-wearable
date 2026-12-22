@@ -265,3 +265,29 @@ def test_service_coach_and_voice(client):
     bad = client.post("/v1/analyze_audio", headers=AUTH, json={"audio_b64": b64(wav(tone(4))), "voiceprint": ["x"]})
     assert bad.status_code == 422
     assert "warming" in client.get("/health").json()
+
+
+def test_service_warms_up_at_startup(monkeypatch):
+    pytest.importorskip("httpx")
+    monkeypatch.setenv("USE_FAKE_MODELS", "1")
+    monkeypatch.delenv("WARMUP", raising=False)
+    import importlib
+    import ml_service
+    importlib.reload(ml_service)
+    from fastapi.testclient import TestClient
+    with TestClient(ml_service.app) as c:        # the context manager runs startup, like uvicorn does
+        h = c.get("/health").json()
+    assert h["ready"] and set(h["first_request_ms"]) == {"analyze_audio", "analyze_vision", "transcribe_15s"}
+    assert all(isinstance(v, int) for v in h["first_request_ms"].values())
+
+
+def test_context_no_is_reachable_without_second_person():
+    r = vc.analyze_context("the bus is running late again today")
+    assert r["directed_at_user"] == "no" and r["threat"] == "none"
+
+
+def test_audio_never_returns_reserved_labels():
+    for tagger in (None, Tagger(), Tagger(tv=0.6), Tagger(music=0.8)):
+        for x in (tone(4), tone(0.6), np.zeros(SR * 3, np.float32)):
+            r = vc.analyze_audio(wav(x), "audio/wav", FakeVAD(), tagger=tagger)
+            assert r["source_label"] not in {"phone_speaker", "next_room"}

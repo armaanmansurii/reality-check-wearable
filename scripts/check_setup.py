@@ -37,9 +37,11 @@ def main():
         line("AST (TV / music vs. live voice)", sound.tagger is not None,
              "" if sound.tagger is not None else "torch/transformers missing: speech only, no TV/music detection")
     clf = ScreenClassifier.load()
-    line("Trained screen classifier", clf is not None, "" if clf else "not trained yet: the vision model gives the second opinion instead")
+    line("Trained screen classifier", clf is not None, "" if clf else "not trained yet: the vision model gives the second opinion instead. "
+         "Not used by ml_service (the Vera app), which uses YOLO's screen check + BLIP")
     vp = Path(os.environ.get("VERA_DATA_DIR", Path.home() / ".vera")).expanduser() / "voiceprint.json"
-    line("Own-voice filter", vp.exists(), "" if vp.exists() else "no voiceprint yet (optional: Settings > Teach Vera my voice)")
+    line("Own-voice filter", vp.exists(), "" if vp.exists() else "no voiceprint yet: the wearer's own talking counts as someone nearby. "
+         "Fix: python scripts/enroll_voice.py me.wav (see that file)")
 
     checker = RealityChecker(s, sound=sound, screen_classifier=clf)
     img = Image.new("RGB", (640, 480), (120, 120, 120))
