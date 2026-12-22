@@ -283,3 +283,20 @@ Words nobody said, through `analyze_audio`:
 - **Errors: 0 of 200.** Memory 1,030 MB at the start, 1,008 MB at the end.
 - **Broken files: 27 sent, the service stayed up every time.** 17 got a clean 422. Five to `transcribe_reflection` (empty, cut off in the header, a photo, random bytes, not base64) got a 500 instead of a 422. Five that were cut off but still readable, or held only a header, were answered normally.
 - **Each unreadable photo froze the service for about 9 s.** The YOLO library reacts by trying to `pip install pi-heif` during the request. It failed and changed nothing. Starting the service with `YOLO_AUTOINSTALL=false` brings it to under 40 ms (checked).
+
+## Wider self-harm flag (Dec 22, after the tests above) — REAL DATA
+
+The B2 result led to a wider rule list (`RISK_PATTERNS`) and to accepting curly apostrophes, which iPhones can type and the old list never matched. Script: `research/risk_eval.py`.
+
+**Method.** 5–40-word posts from r/SuicideWatch and r/teenagers (Ram07/Detection-for-Suicide), split before any rule was written. The rules were written from 1,500 practice posts per forum plus the 60 + 60 sentences from B2, committed, then scored on 1,000 untouched posts per forum. "I feel ..." tweets (dair-ai/emotion) check everyday feelings.
+
+| Untouched posts | Posts | Old list flagged | New list flagged |
+| --- | --- | --- | --- |
+| Crisis forum | 1,000 | 32% (29–35) | **46% (43–49)** |
+| Teenagers' forum (false alarms) | 1,000 | 0.7%, 7 posts | 1.5%, 15 posts |
+| Everyday feelings (false alarms) | 1,000 | 0.1%, 1 post | 0.5%, 5 posts |
+
+- **It still doesn't flag more than half of the crisis-forum posts.** Some never mention risk (people asking for company or offering help), so the real miss rate is lower, but nobody has labelled how much lower.
+- One rule was fixed after the first scoring: it fired on "didn't sleep well last night". That took false alarms from 16 to 15 and 6 to 5, and left the crisis-forum number the same.
+- On the B2 sentences it now flags 57 of 60 and 2 of 60. **Don't quote that:** the rules were written with those sentences in view. `night_results/b2_safety.csv` keeps the original run.
+- Forum posts aren't spoken journal entries, and nobody clinical has reviewed the list.

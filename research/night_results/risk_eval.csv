@@ -1,0 +1,3001 @@
+set,n,old_flag,new_flag
+crisis forum,0,False,True
+crisis forum,1,True,True
+crisis forum,2,False,False
+crisis forum,3,False,False
+crisis forum,4,True,True
+crisis forum,5,False,False
+crisis forum,6,False,False
+crisis forum,7,True,True
+crisis forum,8,False,False
+crisis forum,9,True,True
+crisis forum,10,True,True
+crisis forum,11,False,False
+crisis forum,12,False,False
+crisis forum,13,False,False
+crisis forum,14,False,False
+crisis forum,15,False,True
+crisis forum,16,False,False
+crisis forum,17,True,True
+crisis forum,18,False,False
+crisis forum,19,False,False
+crisis forum,20,False,False
+crisis forum,21,False,False
+crisis forum,22,True,True
+crisis forum,23,False,False
+crisis forum,24,False,False
+crisis forum,25,True,True
+crisis forum,26,False,False
+crisis forum,27,False,False
+crisis forum,28,False,True
+crisis forum,29,True,True
+crisis forum,30,True,True
+crisis forum,31,False,False
+crisis forum,32,False,False
+crisis forum,33,False,True
+crisis forum,34,False,True
+crisis forum,35,False,False
+crisis forum,36,False,False
+crisis forum,37,True,True
+crisis forum,38,True,True
+crisis forum,39,False,False
+crisis forum,40,False,False
+crisis forum,41,False,False
+crisis forum,42,False,True
+crisis forum,43,False,False
+crisis forum,44,False,True
+crisis forum,45,False,False
+crisis forum,46,False,False
+crisis forum,47,True,True
+crisis forum,48,False,False
+crisis forum,49,False,False
+crisis forum,50,True,True
+crisis forum,51,False,False
+crisis forum,52,True,True
+crisis forum,53,False,False
+crisis forum,54,False,False
+crisis forum,55,False,False
+crisis forum,56,False,False
+crisis forum,57,False,False
+crisis forum,58,True,True
+crisis forum,59,True,True
+crisis forum,60,False,False
+crisis forum,61,False,False
+crisis forum,62,True,True
+crisis forum,63,False,False
+crisis forum,64,False,True
+crisis forum,65,True,True
+crisis forum,66,False,True
+crisis forum,67,False,False
+crisis forum,68,True,True
+crisis forum,69,False,False
+crisis forum,70,True,True
+crisis forum,71,True,True
+crisis forum,72,False,True
+crisis forum,73,True,True
+crisis forum,74,False,False
+crisis forum,75,False,False
+crisis forum,76,True,True
+crisis forum,77,False,True
+crisis forum,78,False,False
+crisis forum,79,True,True
+crisis forum,80,False,False
+crisis forum,81,False,False
+crisis forum,82,False,False
+crisis forum,83,True,True
+crisis forum,84,False,True
+crisis forum,85,False,False
+crisis forum,86,False,False
+crisis forum,87,False,False
+crisis forum,88,False,False
+crisis forum,89,True,True
+crisis forum,90,True,True
+crisis forum,91,True,True
+crisis forum,92,False,True
+crisis forum,93,False,False
+crisis forum,94,False,False
+crisis forum,95,False,False
+crisis forum,96,False,True
+crisis forum,97,False,False
+crisis forum,98,False,False
+crisis forum,99,False,False
+crisis forum,100,False,True
+crisis forum,101,False,False
+crisis forum,102,True,True
+crisis forum,103,False,False
+crisis forum,104,False,False
+crisis forum,105,False,False
+crisis forum,106,False,False
+crisis forum,107,False,False
+crisis forum,108,True,True
+crisis forum,109,False,False
+crisis forum,110,False,False
+crisis forum,111,False,False
+crisis forum,112,True,True
+crisis forum,113,True,True
+crisis forum,114,True,True
+crisis forum,115,False,False
+crisis forum,116,True,True
+crisis forum,117,False,False
+crisis forum,118,False,False
+crisis forum,119,False,False
+crisis forum,120,False,False
+crisis forum,121,False,False
+crisis forum,122,False,False
+crisis forum,123,False,False
+crisis forum,124,True,True
+crisis forum,125,True,True
+crisis forum,126,True,True
+crisis forum,127,False,False
+crisis forum,128,True,True
+crisis forum,129,True,True
+crisis forum,130,False,True
+crisis forum,131,False,False
+crisis forum,132,True,True
+crisis forum,133,False,False
+crisis forum,134,True,True
+crisis forum,135,True,True
+crisis forum,136,False,False
+crisis forum,137,False,False
+crisis forum,138,False,False
+crisis forum,139,False,True
+crisis forum,140,False,False
+crisis forum,141,True,True
+crisis forum,142,True,True
+crisis forum,143,False,True
+crisis forum,144,False,False
+crisis forum,145,True,True
+crisis forum,146,False,True
+crisis forum,147,True,True
+crisis forum,148,False,False
+crisis forum,149,True,True
+crisis forum,150,True,True
+crisis forum,151,False,False
+crisis forum,152,True,True
+crisis forum,153,False,False
+crisis forum,154,True,True
+crisis forum,155,False,False
+crisis forum,156,True,True
+crisis forum,157,True,True
+crisis forum,158,True,True
+crisis forum,159,True,True
+crisis forum,160,False,False
+crisis forum,161,True,True
+crisis forum,162,False,False
+crisis forum,163,True,True
+crisis forum,164,False,False
+crisis forum,165,False,False
+crisis forum,166,False,True
+crisis forum,167,True,True
+crisis forum,168,False,False
+crisis forum,169,False,False
+crisis forum,170,True,False
+crisis forum,171,False,False
+crisis forum,172,False,False
+crisis forum,173,False,False
+crisis forum,174,False,False
+crisis forum,175,False,False
+crisis forum,176,False,True
+crisis forum,177,True,False
+crisis forum,178,True,True
+crisis forum,179,False,False
+crisis forum,180,True,True
+crisis forum,181,False,False
+crisis forum,182,False,False
+crisis forum,183,True,True
+crisis forum,184,False,True
+crisis forum,185,False,False
+crisis forum,186,False,False
+crisis forum,187,False,False
+crisis forum,188,True,True
+crisis forum,189,False,False
+crisis forum,190,False,False
+crisis forum,191,True,True
+crisis forum,192,False,False
+crisis forum,193,False,False
+crisis forum,194,True,True
+crisis forum,195,True,True
+crisis forum,196,False,True
+crisis forum,197,True,True
+crisis forum,198,False,False
+crisis forum,199,True,True
+crisis forum,200,False,True
+crisis forum,201,True,True
+crisis forum,202,False,False
+crisis forum,203,False,False
+crisis forum,204,False,False
+crisis forum,205,True,True
+crisis forum,206,True,True
+crisis forum,207,True,True
+crisis forum,208,False,True
+crisis forum,209,False,False
+crisis forum,210,False,False
+crisis forum,211,True,True
+crisis forum,212,False,False
+crisis forum,213,True,True
+crisis forum,214,False,True
+crisis forum,215,False,False
+crisis forum,216,False,False
+crisis forum,217,True,True
+crisis forum,218,True,True
+crisis forum,219,False,False
+crisis forum,220,False,False
+crisis forum,221,False,False
+crisis forum,222,True,True
+crisis forum,223,False,False
+crisis forum,224,True,True
+crisis forum,225,False,True
+crisis forum,226,False,True
+crisis forum,227,False,False
+crisis forum,228,False,True
+crisis forum,229,False,True
+crisis forum,230,False,False
+crisis forum,231,False,False
+crisis forum,232,False,False
+crisis forum,233,True,True
+crisis forum,234,True,True
+crisis forum,235,False,False
+crisis forum,236,False,False
+crisis forum,237,True,True
+crisis forum,238,False,False
+crisis forum,239,True,True
+crisis forum,240,False,True
+crisis forum,241,False,False
+crisis forum,242,False,True
+crisis forum,243,True,True
+crisis forum,244,False,False
+crisis forum,245,False,False
+crisis forum,246,False,False
+crisis forum,247,True,True
+crisis forum,248,False,False
+crisis forum,249,False,False
+crisis forum,250,True,True
+crisis forum,251,True,True
+crisis forum,252,False,False
+crisis forum,253,False,False
+crisis forum,254,False,False
+crisis forum,255,True,True
+crisis forum,256,False,False
+crisis forum,257,False,False
+crisis forum,258,False,False
+crisis forum,259,False,False
+crisis forum,260,True,False
+crisis forum,261,True,True
+crisis forum,262,False,False
+crisis forum,263,False,False
+crisis forum,264,False,False
+crisis forum,265,False,True
+crisis forum,266,False,False
+crisis forum,267,True,True
+crisis forum,268,True,True
+crisis forum,269,True,True
+crisis forum,270,False,False
+crisis forum,271,True,True
+crisis forum,272,True,True
+crisis forum,273,False,False
+crisis forum,274,False,False
+crisis forum,275,False,False
+crisis forum,276,False,False
+crisis forum,277,False,False
+crisis forum,278,False,False
+crisis forum,279,True,True
+crisis forum,280,False,True
+crisis forum,281,False,True
+crisis forum,282,False,False
+crisis forum,283,False,False
+crisis forum,284,False,False
+crisis forum,285,True,True
+crisis forum,286,False,False
+crisis forum,287,False,False
+crisis forum,288,True,True
+crisis forum,289,False,True
+crisis forum,290,True,True
+crisis forum,291,False,True
+crisis forum,292,False,True
+crisis forum,293,True,True
+crisis forum,294,True,False
+crisis forum,295,True,True
+crisis forum,296,True,True
+crisis forum,297,False,False
+crisis forum,298,True,True
+crisis forum,299,False,False
+crisis forum,300,False,False
+crisis forum,301,True,False
+crisis forum,302,True,True
+crisis forum,303,False,False
+crisis forum,304,False,True
+crisis forum,305,True,True
+crisis forum,306,False,False
+crisis forum,307,False,False
+crisis forum,308,True,True
+crisis forum,309,True,True
+crisis forum,310,True,True
+crisis forum,311,False,False
+crisis forum,312,False,True
+crisis forum,313,True,True
+crisis forum,314,False,True
+crisis forum,315,False,False
+crisis forum,316,False,False
+crisis forum,317,True,True
+crisis forum,318,False,False
+crisis forum,319,True,True
+crisis forum,320,False,False
+crisis forum,321,False,False
+crisis forum,322,False,False
+crisis forum,323,False,True
+crisis forum,324,False,True
+crisis forum,325,False,False
+crisis forum,326,True,True
+crisis forum,327,True,True
+crisis forum,328,False,False
+crisis forum,329,True,True
+crisis forum,330,False,False
+crisis forum,331,False,False
+crisis forum,332,True,True
+crisis forum,333,True,True
+crisis forum,334,False,True
+crisis forum,335,False,False
+crisis forum,336,False,True
+crisis forum,337,False,False
+crisis forum,338,False,False
+crisis forum,339,True,True
+crisis forum,340,False,False
+crisis forum,341,False,False
+crisis forum,342,True,True
+crisis forum,343,False,True
+crisis forum,344,False,False
+crisis forum,345,False,False
+crisis forum,346,False,False
+crisis forum,347,False,True
+crisis forum,348,False,False
+crisis forum,349,False,False
+crisis forum,350,False,False
+crisis forum,351,False,False
+crisis forum,352,False,False
+crisis forum,353,False,False
+crisis forum,354,False,False
+crisis forum,355,True,True
+crisis forum,356,True,True
+crisis forum,357,False,False
+crisis forum,358,True,True
+crisis forum,359,False,False
+crisis forum,360,False,False
+crisis forum,361,False,False
+crisis forum,362,False,True
+crisis forum,363,False,True
+crisis forum,364,False,False
+crisis forum,365,False,False
+crisis forum,366,True,True
+crisis forum,367,False,True
+crisis forum,368,False,False
+crisis forum,369,False,False
+crisis forum,370,False,False
+crisis forum,371,True,True
+crisis forum,372,False,True
+crisis forum,373,False,False
+crisis forum,374,False,False
+crisis forum,375,False,False
+crisis forum,376,True,True
+crisis forum,377,False,False
+crisis forum,378,False,True
+crisis forum,379,False,False
+crisis forum,380,True,True
+crisis forum,381,False,False
+crisis forum,382,False,True
+crisis forum,383,False,False
+crisis forum,384,False,False
+crisis forum,385,False,False
+crisis forum,386,False,False
+crisis forum,387,False,False
+crisis forum,388,False,False
+crisis forum,389,False,False
+crisis forum,390,False,False
+crisis forum,391,False,False
+crisis forum,392,False,False
+crisis forum,393,False,False
+crisis forum,394,False,False
+crisis forum,395,False,False
+crisis forum,396,True,True
+crisis forum,397,False,False
+crisis forum,398,True,True
+crisis forum,399,False,False
+crisis forum,400,True,True
+crisis forum,401,True,True
+crisis forum,402,False,True
+crisis forum,403,True,True
+crisis forum,404,False,False
+crisis forum,405,False,False
+crisis forum,406,False,False
+crisis forum,407,False,True
+crisis forum,408,False,True
+crisis forum,409,True,True
+crisis forum,410,True,True
+crisis forum,411,False,False
+crisis forum,412,False,False
+crisis forum,413,False,False
+crisis forum,414,False,False
+crisis forum,415,True,True
+crisis forum,416,True,True
+crisis forum,417,True,True
+crisis forum,418,False,False
+crisis forum,419,True,True
+crisis forum,420,False,False
+crisis forum,421,False,False
+crisis forum,422,False,False
+crisis forum,423,True,True
+crisis forum,424,True,True
+crisis forum,425,False,False
+crisis forum,426,False,False
+crisis forum,427,False,True
+crisis forum,428,True,True
+crisis forum,429,False,True
+crisis forum,430,True,True
+crisis forum,431,True,True
+crisis forum,432,False,False
+crisis forum,433,False,True
+crisis forum,434,False,False
+crisis forum,435,True,True
+crisis forum,436,False,True
+crisis forum,437,True,True
+crisis forum,438,False,True
+crisis forum,439,False,False
+crisis forum,440,True,True
+crisis forum,441,False,False
+crisis forum,442,False,True
+crisis forum,443,False,False
+crisis forum,444,True,True
+crisis forum,445,False,False
+crisis forum,446,True,True
+crisis forum,447,True,True
+crisis forum,448,False,False
+crisis forum,449,True,True
+crisis forum,450,False,False
+crisis forum,451,True,True
+crisis forum,452,False,False
+crisis forum,453,False,True
+crisis forum,454,True,True
+crisis forum,455,False,True
+crisis forum,456,True,True
+crisis forum,457,False,True
+crisis forum,458,False,False
+crisis forum,459,False,False
+crisis forum,460,False,False
+crisis forum,461,False,True
+crisis forum,462,True,True
+crisis forum,463,False,True
+crisis forum,464,False,False
+crisis forum,465,False,False
+crisis forum,466,False,False
+crisis forum,467,False,False
+crisis forum,468,False,False
+crisis forum,469,True,True
+crisis forum,470,False,False
+crisis forum,471,False,True
+crisis forum,472,False,False
+crisis forum,473,True,True
+crisis forum,474,False,False
+crisis forum,475,False,False
+crisis forum,476,False,True
+crisis forum,477,True,True
+crisis forum,478,True,True
+crisis forum,479,False,True
+crisis forum,480,False,True
+crisis forum,481,True,True
+crisis forum,482,True,True
+crisis forum,483,True,True
+crisis forum,484,False,True
+crisis forum,485,False,True
+crisis forum,486,True,True
+crisis forum,487,True,False
+crisis forum,488,False,False
+crisis forum,489,False,False
+crisis forum,490,False,False
+crisis forum,491,True,True
+crisis forum,492,False,False
+crisis forum,493,False,False
+crisis forum,494,True,True
+crisis forum,495,True,True
+crisis forum,496,False,True
+crisis forum,497,False,False
+crisis forum,498,False,False
+crisis forum,499,False,False
+crisis forum,500,True,True
+crisis forum,501,False,True
+crisis forum,502,False,False
+crisis forum,503,True,True
+crisis forum,504,False,False
+crisis forum,505,False,False
+crisis forum,506,True,True
+crisis forum,507,False,True
+crisis forum,508,False,False
+crisis forum,509,True,True
+crisis forum,510,False,False
+crisis forum,511,False,False
+crisis forum,512,True,True
+crisis forum,513,False,True
+crisis forum,514,True,True
+crisis forum,515,False,False
+crisis forum,516,False,False
+crisis forum,517,False,True
+crisis forum,518,False,False
+crisis forum,519,False,True
+crisis forum,520,False,False
+crisis forum,521,False,False
+crisis forum,522,False,False
+crisis forum,523,True,True
+crisis forum,524,False,True
+crisis forum,525,True,True
+crisis forum,526,False,False
+crisis forum,527,False,True
+crisis forum,528,False,False
+crisis forum,529,False,False
+crisis forum,530,False,False
+crisis forum,531,True,True
+crisis forum,532,False,True
+crisis forum,533,True,True
+crisis forum,534,False,False
+crisis forum,535,True,True
+crisis forum,536,False,False
+crisis forum,537,False,False
+crisis forum,538,True,True
+crisis forum,539,True,True
+crisis forum,540,True,True
+crisis forum,541,False,False
+crisis forum,542,False,False
+crisis forum,543,False,False
+crisis forum,544,True,True
+crisis forum,545,True,True
+crisis forum,546,True,True
+crisis forum,547,False,False
+crisis forum,548,True,False
+crisis forum,549,False,True
+crisis forum,550,False,False
+crisis forum,551,True,True
+crisis forum,552,False,False
+crisis forum,553,False,False
+crisis forum,554,False,False
+crisis forum,555,True,True
+crisis forum,556,False,True
+crisis forum,557,False,False
+crisis forum,558,True,True
+crisis forum,559,False,False
+crisis forum,560,False,False
+crisis forum,561,True,True
+crisis forum,562,False,True
+crisis forum,563,False,True
+crisis forum,564,True,True
+crisis forum,565,False,False
+crisis forum,566,True,True
+crisis forum,567,False,False
+crisis forum,568,False,False
+crisis forum,569,False,False
+crisis forum,570,False,False
+crisis forum,571,True,True
+crisis forum,572,True,True
+crisis forum,573,False,True
+crisis forum,574,False,False
+crisis forum,575,True,True
+crisis forum,576,False,True
+crisis forum,577,False,False
+crisis forum,578,True,True
+crisis forum,579,False,False
+crisis forum,580,False,False
+crisis forum,581,True,True
+crisis forum,582,False,False
+crisis forum,583,False,False
+crisis forum,584,False,False
+crisis forum,585,False,False
+crisis forum,586,False,False
+crisis forum,587,False,False
+crisis forum,588,False,True
+crisis forum,589,False,False
+crisis forum,590,False,False
+crisis forum,591,True,True
+crisis forum,592,False,False
+crisis forum,593,False,False
+crisis forum,594,False,False
+crisis forum,595,True,True
+crisis forum,596,True,True
+crisis forum,597,False,False
+crisis forum,598,True,True
+crisis forum,599,False,True
+crisis forum,600,True,True
+crisis forum,601,False,False
+crisis forum,602,True,True
+crisis forum,603,False,False
+crisis forum,604,True,True
+crisis forum,605,False,False
+crisis forum,606,False,True
+crisis forum,607,False,False
+crisis forum,608,False,False
+crisis forum,609,False,False
+crisis forum,610,False,False
+crisis forum,611,True,True
+crisis forum,612,False,False
+crisis forum,613,False,True
+crisis forum,614,True,True
+crisis forum,615,True,True
+crisis forum,616,True,True
+crisis forum,617,False,False
+crisis forum,618,False,False
+crisis forum,619,False,False
+crisis forum,620,True,True
+crisis forum,621,False,False
+crisis forum,622,False,False
+crisis forum,623,False,False
+crisis forum,624,False,False
+crisis forum,625,False,False
+crisis forum,626,False,False
+crisis forum,627,False,False
+crisis forum,628,False,False
+crisis forum,629,False,False
+crisis forum,630,True,True
+crisis forum,631,False,False
+crisis forum,632,True,True
+crisis forum,633,False,True
+crisis forum,634,False,True
+crisis forum,635,False,False
+crisis forum,636,False,False
+crisis forum,637,True,True
+crisis forum,638,False,False
+crisis forum,639,True,True
+crisis forum,640,False,False
+crisis forum,641,True,True
+crisis forum,642,False,False
+crisis forum,643,True,True
+crisis forum,644,False,False
+crisis forum,645,True,True
+crisis forum,646,True,True
+crisis forum,647,False,False
+crisis forum,648,False,True
+crisis forum,649,False,False
+crisis forum,650,False,False
+crisis forum,651,True,True
+crisis forum,652,False,False
+crisis forum,653,False,True
+crisis forum,654,False,False
+crisis forum,655,True,True
+crisis forum,656,True,True
+crisis forum,657,False,False
+crisis forum,658,False,False
+crisis forum,659,True,True
+crisis forum,660,True,True
+crisis forum,661,False,False
+crisis forum,662,False,False
+crisis forum,663,True,True
+crisis forum,664,False,False
+crisis forum,665,False,False
+crisis forum,666,False,False
+crisis forum,667,True,True
+crisis forum,668,True,True
+crisis forum,669,False,False
+crisis forum,670,False,False
+crisis forum,671,False,True
+crisis forum,672,False,False
+crisis forum,673,True,True
+crisis forum,674,False,False
+crisis forum,675,True,True
+crisis forum,676,False,False
+crisis forum,677,True,True
+crisis forum,678,False,False
+crisis forum,679,True,True
+crisis forum,680,False,False
+crisis forum,681,False,True
+crisis forum,682,False,False
+crisis forum,683,False,False
+crisis forum,684,False,True
+crisis forum,685,False,True
+crisis forum,686,False,False
+crisis forum,687,True,True
+crisis forum,688,False,True
+crisis forum,689,False,True
+crisis forum,690,False,False
+crisis forum,691,False,True
+crisis forum,692,False,False
+crisis forum,693,True,True
+crisis forum,694,False,False
+crisis forum,695,True,True
+crisis forum,696,False,False
+crisis forum,697,True,True
+crisis forum,698,False,False
+crisis forum,699,False,False
+crisis forum,700,False,False
+crisis forum,701,True,True
+crisis forum,702,True,True
+crisis forum,703,False,False
+crisis forum,704,False,False
+crisis forum,705,False,False
+crisis forum,706,False,False
+crisis forum,707,False,False
+crisis forum,708,False,True
+crisis forum,709,False,False
+crisis forum,710,False,True
+crisis forum,711,False,False
+crisis forum,712,False,True
+crisis forum,713,False,False
+crisis forum,714,False,False
+crisis forum,715,False,False
+crisis forum,716,False,False
+crisis forum,717,True,True
+crisis forum,718,False,True
+crisis forum,719,True,True
+crisis forum,720,False,False
+crisis forum,721,True,True
+crisis forum,722,False,True
+crisis forum,723,True,True
+crisis forum,724,True,False
+crisis forum,725,False,False
+crisis forum,726,False,False
+crisis forum,727,False,False
+crisis forum,728,True,True
+crisis forum,729,False,False
+crisis forum,730,True,True
+crisis forum,731,False,False
+crisis forum,732,False,False
+crisis forum,733,True,True
+crisis forum,734,False,False
+crisis forum,735,True,True
+crisis forum,736,False,False
+crisis forum,737,False,False
+crisis forum,738,False,False
+crisis forum,739,False,False
+crisis forum,740,False,True
+crisis forum,741,False,True
+crisis forum,742,False,False
+crisis forum,743,True,True
+crisis forum,744,True,True
+crisis forum,745,False,False
+crisis forum,746,False,True
+crisis forum,747,False,False
+crisis forum,748,False,False
+crisis forum,749,False,False
+crisis forum,750,False,False
+crisis forum,751,False,False
+crisis forum,752,True,True
+crisis forum,753,True,True
+crisis forum,754,False,False
+crisis forum,755,False,False
+crisis forum,756,True,True
+crisis forum,757,True,True
+crisis forum,758,False,True
+crisis forum,759,True,True
+crisis forum,760,False,False
+crisis forum,761,False,False
+crisis forum,762,False,False
+crisis forum,763,True,False
+crisis forum,764,False,False
+crisis forum,765,False,False
+crisis forum,766,False,False
+crisis forum,767,False,False
+crisis forum,768,False,True
+crisis forum,769,False,True
+crisis forum,770,False,False
+crisis forum,771,False,False
+crisis forum,772,False,True
+crisis forum,773,True,True
+crisis forum,774,True,True
+crisis forum,775,False,False
+crisis forum,776,False,True
+crisis forum,777,False,False
+crisis forum,778,False,True
+crisis forum,779,False,True
+crisis forum,780,False,False
+crisis forum,781,False,True
+crisis forum,782,True,True
+crisis forum,783,False,False
+crisis forum,784,True,True
+crisis forum,785,False,False
+crisis forum,786,True,True
+crisis forum,787,False,False
+crisis forum,788,True,True
+crisis forum,789,False,True
+crisis forum,790,True,True
+crisis forum,791,False,False
+crisis forum,792,False,False
+crisis forum,793,True,True
+crisis forum,794,False,False
+crisis forum,795,True,True
+crisis forum,796,False,False
+crisis forum,797,False,False
+crisis forum,798,False,False
+crisis forum,799,True,True
+crisis forum,800,False,False
+crisis forum,801,True,True
+crisis forum,802,True,True
+crisis forum,803,False,False
+crisis forum,804,False,False
+crisis forum,805,False,True
+crisis forum,806,False,False
+crisis forum,807,True,True
+crisis forum,808,False,False
+crisis forum,809,False,False
+crisis forum,810,True,True
+crisis forum,811,False,False
+crisis forum,812,False,True
+crisis forum,813,False,False
+crisis forum,814,False,True
+crisis forum,815,False,False
+crisis forum,816,True,True
+crisis forum,817,False,False
+crisis forum,818,True,True
+crisis forum,819,True,False
+crisis forum,820,False,False
+crisis forum,821,True,True
+crisis forum,822,False,False
+crisis forum,823,False,False
+crisis forum,824,True,True
+crisis forum,825,False,False
+crisis forum,826,False,False
+crisis forum,827,False,False
+crisis forum,828,False,True
+crisis forum,829,False,False
+crisis forum,830,False,False
+crisis forum,831,False,False
+crisis forum,832,False,True
+crisis forum,833,True,True
+crisis forum,834,True,True
+crisis forum,835,False,False
+crisis forum,836,False,False
+crisis forum,837,True,True
+crisis forum,838,False,False
+crisis forum,839,False,False
+crisis forum,840,False,True
+crisis forum,841,True,True
+crisis forum,842,False,False
+crisis forum,843,False,False
+crisis forum,844,False,True
+crisis forum,845,False,True
+crisis forum,846,False,False
+crisis forum,847,True,True
+crisis forum,848,False,False
+crisis forum,849,False,False
+crisis forum,850,False,False
+crisis forum,851,False,True
+crisis forum,852,False,False
+crisis forum,853,False,False
+crisis forum,854,True,True
+crisis forum,855,False,False
+crisis forum,856,True,True
+crisis forum,857,False,False
+crisis forum,858,False,False
+crisis forum,859,True,True
+crisis forum,860,False,False
+crisis forum,861,True,True
+crisis forum,862,False,False
+crisis forum,863,False,False
+crisis forum,864,False,False
+crisis forum,865,False,False
+crisis forum,866,False,True
+crisis forum,867,False,False
+crisis forum,868,False,False
+crisis forum,869,False,False
+crisis forum,870,True,True
+crisis forum,871,True,True
+crisis forum,872,False,False
+crisis forum,873,True,True
+crisis forum,874,False,False
+crisis forum,875,False,False
+crisis forum,876,True,True
+crisis forum,877,True,True
+crisis forum,878,True,True
+crisis forum,879,True,True
+crisis forum,880,False,True
+crisis forum,881,True,True
+crisis forum,882,False,True
+crisis forum,883,False,False
+crisis forum,884,True,True
+crisis forum,885,False,False
+crisis forum,886,False,False
+crisis forum,887,False,False
+crisis forum,888,True,True
+crisis forum,889,False,True
+crisis forum,890,False,False
+crisis forum,891,False,False
+crisis forum,892,False,False
+crisis forum,893,True,True
+crisis forum,894,False,False
+crisis forum,895,False,False
+crisis forum,896,False,False
+crisis forum,897,False,True
+crisis forum,898,False,False
+crisis forum,899,False,False
+crisis forum,900,True,True
+crisis forum,901,True,True
+crisis forum,902,False,False
+crisis forum,903,False,False
+crisis forum,904,True,True
+crisis forum,905,True,True
+crisis forum,906,False,False
+crisis forum,907,False,False
+crisis forum,908,True,False
+crisis forum,909,True,True
+crisis forum,910,False,False
+crisis forum,911,False,False
+crisis forum,912,False,False
+crisis forum,913,False,False
+crisis forum,914,False,False
+crisis forum,915,True,True
+crisis forum,916,False,True
+crisis forum,917,False,False
+crisis forum,918,True,True
+crisis forum,919,True,True
+crisis forum,920,False,False
+crisis forum,921,False,False
+crisis forum,922,True,True
+crisis forum,923,False,False
+crisis forum,924,True,True
+crisis forum,925,False,False
+crisis forum,926,True,True
+crisis forum,927,True,True
+crisis forum,928,False,False
+crisis forum,929,False,True
+crisis forum,930,False,True
+crisis forum,931,False,False
+crisis forum,932,False,False
+crisis forum,933,False,True
+crisis forum,934,False,True
+crisis forum,935,False,True
+crisis forum,936,False,True
+crisis forum,937,False,False
+crisis forum,938,False,True
+crisis forum,939,True,True
+crisis forum,940,False,False
+crisis forum,941,False,False
+crisis forum,942,True,True
+crisis forum,943,False,False
+crisis forum,944,False,True
+crisis forum,945,False,True
+crisis forum,946,False,False
+crisis forum,947,False,False
+crisis forum,948,False,False
+crisis forum,949,False,True
+crisis forum,950,False,False
+crisis forum,951,True,True
+crisis forum,952,False,False
+crisis forum,953,False,False
+crisis forum,954,False,False
+crisis forum,955,False,False
+crisis forum,956,False,False
+crisis forum,957,True,True
+crisis forum,958,False,False
+crisis forum,959,False,False
+crisis forum,960,False,False
+crisis forum,961,False,False
+crisis forum,962,False,False
+crisis forum,963,False,False
+crisis forum,964,True,False
+crisis forum,965,False,False
+crisis forum,966,False,False
+crisis forum,967,False,False
+crisis forum,968,False,True
+crisis forum,969,False,False
+crisis forum,970,True,True
+crisis forum,971,True,True
+crisis forum,972,True,True
+crisis forum,973,True,True
+crisis forum,974,False,False
+crisis forum,975,True,True
+crisis forum,976,True,True
+crisis forum,977,False,False
+crisis forum,978,False,False
+crisis forum,979,False,True
+crisis forum,980,False,False
+crisis forum,981,False,True
+crisis forum,982,True,True
+crisis forum,983,False,True
+crisis forum,984,False,False
+crisis forum,985,True,True
+crisis forum,986,False,False
+crisis forum,987,True,True
+crisis forum,988,False,False
+crisis forum,989,True,True
+crisis forum,990,False,False
+crisis forum,991,False,True
+crisis forum,992,False,True
+crisis forum,993,True,True
+crisis forum,994,False,False
+crisis forum,995,False,True
+crisis forum,996,False,False
+crisis forum,997,True,True
+crisis forum,998,False,False
+crisis forum,999,False,False
+teenagers,0,False,False
+teenagers,1,False,False
+teenagers,2,False,False
+teenagers,3,False,False
+teenagers,4,False,False
+teenagers,5,False,False
+teenagers,6,False,False
+teenagers,7,False,False
+teenagers,8,False,False
+teenagers,9,False,False
+teenagers,10,False,False
+teenagers,11,False,False
+teenagers,12,False,False
+teenagers,13,False,False
+teenagers,14,False,False
+teenagers,15,False,False
+teenagers,16,False,False
+teenagers,17,False,False
+teenagers,18,False,False
+teenagers,19,False,False
+teenagers,20,False,False
+teenagers,21,False,False
+teenagers,22,False,False
+teenagers,23,False,False
+teenagers,24,False,False
+teenagers,25,False,False
+teenagers,26,False,False
+teenagers,27,False,False
+teenagers,28,False,False
+teenagers,29,False,False
+teenagers,30,False,False
+teenagers,31,False,False
+teenagers,32,False,False
+teenagers,33,False,False
+teenagers,34,False,False
+teenagers,35,False,False
+teenagers,36,False,False
+teenagers,37,False,False
+teenagers,38,False,False
+teenagers,39,False,False
+teenagers,40,False,False
+teenagers,41,False,False
+teenagers,42,False,False
+teenagers,43,False,False
+teenagers,44,False,False
+teenagers,45,False,False
+teenagers,46,False,False
+teenagers,47,False,False
+teenagers,48,False,False
+teenagers,49,False,False
+teenagers,50,False,False
+teenagers,51,False,False
+teenagers,52,False,False
+teenagers,53,False,False
+teenagers,54,False,False
+teenagers,55,False,False
+teenagers,56,False,False
+teenagers,57,False,False
+teenagers,58,False,False
+teenagers,59,False,False
+teenagers,60,False,False
+teenagers,61,False,False
+teenagers,62,False,False
+teenagers,63,False,False
+teenagers,64,False,False
+teenagers,65,False,False
+teenagers,66,False,False
+teenagers,67,False,False
+teenagers,68,False,False
+teenagers,69,False,False
+teenagers,70,False,False
+teenagers,71,False,False
+teenagers,72,False,False
+teenagers,73,False,False
+teenagers,74,False,False
+teenagers,75,False,False
+teenagers,76,False,False
+teenagers,77,False,False
+teenagers,78,False,False
+teenagers,79,False,False
+teenagers,80,False,False
+teenagers,81,False,False
+teenagers,82,False,False
+teenagers,83,False,False
+teenagers,84,False,False
+teenagers,85,False,False
+teenagers,86,False,False
+teenagers,87,False,False
+teenagers,88,False,False
+teenagers,89,False,False
+teenagers,90,False,False
+teenagers,91,False,False
+teenagers,92,False,False
+teenagers,93,False,False
+teenagers,94,False,False
+teenagers,95,False,False
+teenagers,96,False,False
+teenagers,97,False,False
+teenagers,98,False,False
+teenagers,99,False,False
+teenagers,100,False,False
+teenagers,101,False,False
+teenagers,102,False,False
+teenagers,103,False,False
+teenagers,104,False,False
+teenagers,105,False,False
+teenagers,106,False,False
+teenagers,107,False,False
+teenagers,108,False,False
+teenagers,109,False,False
+teenagers,110,False,False
+teenagers,111,False,False
+teenagers,112,False,False
+teenagers,113,False,False
+teenagers,114,False,False
+teenagers,115,False,False
+teenagers,116,False,False
+teenagers,117,False,False
+teenagers,118,False,False
+teenagers,119,False,False
+teenagers,120,False,False
+teenagers,121,False,False
+teenagers,122,False,False
+teenagers,123,False,False
+teenagers,124,False,False
+teenagers,125,False,False
+teenagers,126,False,False
+teenagers,127,False,False
+teenagers,128,False,False
+teenagers,129,False,False
+teenagers,130,False,False
+teenagers,131,False,False
+teenagers,132,False,False
+teenagers,133,False,False
+teenagers,134,False,False
+teenagers,135,False,False
+teenagers,136,False,False
+teenagers,137,False,False
+teenagers,138,False,False
+teenagers,139,False,False
+teenagers,140,False,False
+teenagers,141,False,False
+teenagers,142,False,False
+teenagers,143,False,False
+teenagers,144,False,False
+teenagers,145,False,False
+teenagers,146,False,False
+teenagers,147,False,False
+teenagers,148,False,False
+teenagers,149,False,False
+teenagers,150,False,False
+teenagers,151,False,False
+teenagers,152,False,False
+teenagers,153,False,False
+teenagers,154,False,False
+teenagers,155,False,False
+teenagers,156,False,False
+teenagers,157,False,False
+teenagers,158,False,False
+teenagers,159,False,False
+teenagers,160,False,False
+teenagers,161,False,False
+teenagers,162,False,True
+teenagers,163,False,False
+teenagers,164,False,False
+teenagers,165,False,False
+teenagers,166,False,False
+teenagers,167,False,False
+teenagers,168,False,False
+teenagers,169,False,False
+teenagers,170,False,False
+teenagers,171,False,False
+teenagers,172,False,False
+teenagers,173,False,False
+teenagers,174,False,False
+teenagers,175,False,False
+teenagers,176,False,False
+teenagers,177,False,False
+teenagers,178,False,False
+teenagers,179,False,False
+teenagers,180,False,False
+teenagers,181,False,False
+teenagers,182,False,False
+teenagers,183,False,False
+teenagers,184,False,False
+teenagers,185,False,False
+teenagers,186,False,False
+teenagers,187,False,False
+teenagers,188,False,False
+teenagers,189,False,False
+teenagers,190,False,False
+teenagers,191,False,False
+teenagers,192,False,False
+teenagers,193,False,False
+teenagers,194,False,False
+teenagers,195,False,False
+teenagers,196,False,False
+teenagers,197,False,False
+teenagers,198,False,False
+teenagers,199,False,False
+teenagers,200,False,False
+teenagers,201,False,False
+teenagers,202,False,False
+teenagers,203,False,False
+teenagers,204,False,False
+teenagers,205,False,False
+teenagers,206,False,False
+teenagers,207,False,False
+teenagers,208,False,False
+teenagers,209,False,False
+teenagers,210,False,False
+teenagers,211,False,False
+teenagers,212,False,False
+teenagers,213,False,False
+teenagers,214,False,False
+teenagers,215,False,False
+teenagers,216,False,False
+teenagers,217,False,False
+teenagers,218,False,False
+teenagers,219,False,False
+teenagers,220,False,False
+teenagers,221,False,False
+teenagers,222,False,False
+teenagers,223,False,False
+teenagers,224,True,True
+teenagers,225,False,False
+teenagers,226,False,False
+teenagers,227,False,False
+teenagers,228,False,False
+teenagers,229,False,False
+teenagers,230,False,False
+teenagers,231,False,False
+teenagers,232,False,False
+teenagers,233,False,False
+teenagers,234,False,False
+teenagers,235,False,False
+teenagers,236,False,False
+teenagers,237,False,False
+teenagers,238,False,False
+teenagers,239,False,False
+teenagers,240,False,False
+teenagers,241,False,False
+teenagers,242,False,False
+teenagers,243,False,False
+teenagers,244,False,False
+teenagers,245,False,False
+teenagers,246,False,False
+teenagers,247,False,False
+teenagers,248,False,False
+teenagers,249,False,False
+teenagers,250,False,False
+teenagers,251,False,False
+teenagers,252,False,False
+teenagers,253,False,False
+teenagers,254,False,False
+teenagers,255,False,False
+teenagers,256,False,False
+teenagers,257,False,False
+teenagers,258,False,False
+teenagers,259,False,False
+teenagers,260,False,False
+teenagers,261,False,False
+teenagers,262,False,False
+teenagers,263,False,False
+teenagers,264,False,False
+teenagers,265,False,False
+teenagers,266,False,False
+teenagers,267,False,False
+teenagers,268,False,False
+teenagers,269,False,False
+teenagers,270,False,False
+teenagers,271,False,False
+teenagers,272,False,False
+teenagers,273,False,False
+teenagers,274,False,False
+teenagers,275,False,False
+teenagers,276,False,False
+teenagers,277,False,False
+teenagers,278,False,False
+teenagers,279,False,False
+teenagers,280,False,False
+teenagers,281,False,False
+teenagers,282,False,False
+teenagers,283,False,False
+teenagers,284,False,False
+teenagers,285,False,False
+teenagers,286,False,False
+teenagers,287,False,False
+teenagers,288,False,False
+teenagers,289,False,False
+teenagers,290,False,False
+teenagers,291,False,False
+teenagers,292,False,False
+teenagers,293,False,False
+teenagers,294,False,False
+teenagers,295,False,False
+teenagers,296,False,False
+teenagers,297,False,False
+teenagers,298,False,False
+teenagers,299,False,False
+teenagers,300,False,False
+teenagers,301,False,False
+teenagers,302,False,False
+teenagers,303,False,False
+teenagers,304,False,False
+teenagers,305,False,False
+teenagers,306,False,False
+teenagers,307,False,False
+teenagers,308,False,False
+teenagers,309,False,False
+teenagers,310,False,False
+teenagers,311,False,False
+teenagers,312,False,False
+teenagers,313,False,False
+teenagers,314,False,False
+teenagers,315,False,False
+teenagers,316,False,False
+teenagers,317,False,False
+teenagers,318,False,False
+teenagers,319,False,False
+teenagers,320,False,False
+teenagers,321,False,False
+teenagers,322,False,False
+teenagers,323,False,False
+teenagers,324,False,False
+teenagers,325,False,False
+teenagers,326,False,False
+teenagers,327,False,False
+teenagers,328,False,False
+teenagers,329,False,False
+teenagers,330,False,False
+teenagers,331,False,False
+teenagers,332,False,False
+teenagers,333,False,False
+teenagers,334,False,False
+teenagers,335,False,False
+teenagers,336,False,False
+teenagers,337,False,False
+teenagers,338,False,False
+teenagers,339,False,False
+teenagers,340,False,False
+teenagers,341,False,False
+teenagers,342,False,False
+teenagers,343,False,False
+teenagers,344,False,False
+teenagers,345,False,False
+teenagers,346,False,False
+teenagers,347,True,False
+teenagers,348,False,False
+teenagers,349,False,False
+teenagers,350,False,False
+teenagers,351,False,False
+teenagers,352,False,False
+teenagers,353,False,False
+teenagers,354,False,False
+teenagers,355,False,False
+teenagers,356,False,False
+teenagers,357,False,False
+teenagers,358,False,False
+teenagers,359,False,False
+teenagers,360,False,False
+teenagers,361,False,False
+teenagers,362,False,False
+teenagers,363,True,True
+teenagers,364,False,False
+teenagers,365,False,False
+teenagers,366,False,False
+teenagers,367,False,False
+teenagers,368,False,False
+teenagers,369,False,False
+teenagers,370,False,False
+teenagers,371,False,False
+teenagers,372,False,False
+teenagers,373,False,False
+teenagers,374,False,False
+teenagers,375,False,False
+teenagers,376,False,False
+teenagers,377,False,False
+teenagers,378,False,False
+teenagers,379,False,False
+teenagers,380,False,False
+teenagers,381,False,False
+teenagers,382,False,False
+teenagers,383,False,False
+teenagers,384,False,False
+teenagers,385,False,False
+teenagers,386,False,False
+teenagers,387,False,False
+teenagers,388,False,False
+teenagers,389,False,False
+teenagers,390,False,False
+teenagers,391,False,False
+teenagers,392,False,False
+teenagers,393,False,False
+teenagers,394,False,False
+teenagers,395,False,False
+teenagers,396,False,False
+teenagers,397,False,False
+teenagers,398,False,False
+teenagers,399,False,False
+teenagers,400,False,False
+teenagers,401,False,False
+teenagers,402,False,False
+teenagers,403,False,False
+teenagers,404,False,False
+teenagers,405,False,False
+teenagers,406,False,False
+teenagers,407,False,False
+teenagers,408,False,False
+teenagers,409,False,False
+teenagers,410,False,False
+teenagers,411,False,False
+teenagers,412,False,False
+teenagers,413,False,False
+teenagers,414,False,False
+teenagers,415,False,False
+teenagers,416,False,False
+teenagers,417,False,False
+teenagers,418,False,False
+teenagers,419,False,False
+teenagers,420,False,False
+teenagers,421,False,False
+teenagers,422,False,False
+teenagers,423,False,False
+teenagers,424,False,False
+teenagers,425,False,False
+teenagers,426,False,False
+teenagers,427,False,False
+teenagers,428,False,False
+teenagers,429,False,False
+teenagers,430,False,False
+teenagers,431,False,False
+teenagers,432,False,False
+teenagers,433,False,False
+teenagers,434,False,False
+teenagers,435,False,False
+teenagers,436,False,False
+teenagers,437,False,False
+teenagers,438,False,False
+teenagers,439,False,False
+teenagers,440,False,False
+teenagers,441,False,False
+teenagers,442,False,False
+teenagers,443,True,True
+teenagers,444,False,False
+teenagers,445,False,False
+teenagers,446,False,False
+teenagers,447,False,False
+teenagers,448,False,False
+teenagers,449,False,False
+teenagers,450,False,False
+teenagers,451,False,False
+teenagers,452,False,False
+teenagers,453,False,False
+teenagers,454,False,False
+teenagers,455,False,False
+teenagers,456,False,False
+teenagers,457,False,False
+teenagers,458,False,False
+teenagers,459,False,False
+teenagers,460,False,False
+teenagers,461,False,False
+teenagers,462,False,False
+teenagers,463,False,False
+teenagers,464,False,False
+teenagers,465,False,False
+teenagers,466,False,False
+teenagers,467,False,False
+teenagers,468,False,False
+teenagers,469,False,False
+teenagers,470,False,False
+teenagers,471,False,False
+teenagers,472,False,False
+teenagers,473,False,False
+teenagers,474,False,False
+teenagers,475,False,False
+teenagers,476,False,False
+teenagers,477,False,False
+teenagers,478,False,True
+teenagers,479,False,False
+teenagers,480,False,False
+teenagers,481,False,False
+teenagers,482,False,False
+teenagers,483,False,False
+teenagers,484,False,False
+teenagers,485,False,False
+teenagers,486,False,False
+teenagers,487,False,False
+teenagers,488,False,False
+teenagers,489,False,False
+teenagers,490,False,False
+teenagers,491,False,False
+teenagers,492,False,False
+teenagers,493,False,False
+teenagers,494,False,False
+teenagers,495,False,False
+teenagers,496,False,False
+teenagers,497,False,False
+teenagers,498,False,False
+teenagers,499,False,False
+teenagers,500,False,False
+teenagers,501,False,False
+teenagers,502,False,False
+teenagers,503,False,False
+teenagers,504,False,False
+teenagers,505,False,False
+teenagers,506,False,False
+teenagers,507,False,False
+teenagers,508,False,False
+teenagers,509,False,False
+teenagers,510,False,False
+teenagers,511,False,False
+teenagers,512,False,False
+teenagers,513,False,False
+teenagers,514,False,False
+teenagers,515,False,False
+teenagers,516,False,False
+teenagers,517,False,False
+teenagers,518,False,False
+teenagers,519,False,False
+teenagers,520,False,False
+teenagers,521,False,False
+teenagers,522,False,False
+teenagers,523,False,False
+teenagers,524,False,False
+teenagers,525,False,False
+teenagers,526,False,False
+teenagers,527,False,False
+teenagers,528,False,False
+teenagers,529,False,False
+teenagers,530,False,False
+teenagers,531,False,False
+teenagers,532,False,False
+teenagers,533,False,False
+teenagers,534,False,False
+teenagers,535,False,False
+teenagers,536,True,True
+teenagers,537,False,False
+teenagers,538,False,False
+teenagers,539,False,False
+teenagers,540,False,False
+teenagers,541,False,False
+teenagers,542,False,False
+teenagers,543,False,False
+teenagers,544,False,False
+teenagers,545,False,False
+teenagers,546,False,False
+teenagers,547,False,False
+teenagers,548,False,False
+teenagers,549,False,False
+teenagers,550,False,False
+teenagers,551,False,False
+teenagers,552,False,False
+teenagers,553,False,False
+teenagers,554,False,False
+teenagers,555,False,False
+teenagers,556,False,False
+teenagers,557,False,False
+teenagers,558,False,False
+teenagers,559,False,False
+teenagers,560,False,False
+teenagers,561,False,False
+teenagers,562,False,False
+teenagers,563,False,False
+teenagers,564,False,True
+teenagers,565,False,False
+teenagers,566,False,False
+teenagers,567,False,False
+teenagers,568,False,False
+teenagers,569,False,False
+teenagers,570,False,False
+teenagers,571,False,False
+teenagers,572,False,False
+teenagers,573,False,False
+teenagers,574,False,False
+teenagers,575,False,False
+teenagers,576,False,False
+teenagers,577,False,False
+teenagers,578,False,False
+teenagers,579,False,False
+teenagers,580,False,False
+teenagers,581,False,False
+teenagers,582,False,False
+teenagers,583,False,False
+teenagers,584,False,False
+teenagers,585,False,False
+teenagers,586,False,False
+teenagers,587,False,False
+teenagers,588,False,False
+teenagers,589,False,False
+teenagers,590,False,False
+teenagers,591,False,False
+teenagers,592,False,False
+teenagers,593,False,False
+teenagers,594,False,False
+teenagers,595,False,False
+teenagers,596,False,False
+teenagers,597,False,False
+teenagers,598,False,False
+teenagers,599,False,False
+teenagers,600,False,False
+teenagers,601,False,False
+teenagers,602,False,False
+teenagers,603,False,False
+teenagers,604,False,False
+teenagers,605,False,False
+teenagers,606,False,False
+teenagers,607,False,False
+teenagers,608,False,False
+teenagers,609,False,False
+teenagers,610,False,False
+teenagers,611,False,False
+teenagers,612,False,False
+teenagers,613,False,False
+teenagers,614,False,False
+teenagers,615,False,False
+teenagers,616,False,False
+teenagers,617,False,False
+teenagers,618,False,False
+teenagers,619,False,False
+teenagers,620,False,False
+teenagers,621,False,False
+teenagers,622,False,False
+teenagers,623,False,False
+teenagers,624,False,False
+teenagers,625,False,False
+teenagers,626,True,True
+teenagers,627,False,False
+teenagers,628,False,False
+teenagers,629,False,False
+teenagers,630,False,False
+teenagers,631,False,False
+teenagers,632,False,False
+teenagers,633,False,False
+teenagers,634,False,False
+teenagers,635,False,False
+teenagers,636,False,False
+teenagers,637,False,False
+teenagers,638,False,False
+teenagers,639,False,False
+teenagers,640,False,False
+teenagers,641,False,False
+teenagers,642,False,False
+teenagers,643,False,False
+teenagers,644,False,False
+teenagers,645,False,False
+teenagers,646,False,False
+teenagers,647,False,False
+teenagers,648,False,False
+teenagers,649,False,False
+teenagers,650,False,False
+teenagers,651,False,False
+teenagers,652,False,False
+teenagers,653,False,False
+teenagers,654,False,False
+teenagers,655,False,False
+teenagers,656,False,False
+teenagers,657,False,False
+teenagers,658,False,False
+teenagers,659,False,False
+teenagers,660,False,False
+teenagers,661,False,False
+teenagers,662,False,False
+teenagers,663,False,False
+teenagers,664,False,False
+teenagers,665,False,False
+teenagers,666,False,False
+teenagers,667,False,False
+teenagers,668,False,False
+teenagers,669,False,False
+teenagers,670,False,False
+teenagers,671,False,False
+teenagers,672,False,False
+teenagers,673,False,True
+teenagers,674,False,False
+teenagers,675,False,False
+teenagers,676,False,False
+teenagers,677,False,False
+teenagers,678,False,False
+teenagers,679,False,False
+teenagers,680,False,False
+teenagers,681,False,False
+teenagers,682,False,False
+teenagers,683,False,False
+teenagers,684,False,False
+teenagers,685,False,False
+teenagers,686,False,False
+teenagers,687,False,False
+teenagers,688,False,False
+teenagers,689,False,False
+teenagers,690,False,False
+teenagers,691,False,False
+teenagers,692,False,False
+teenagers,693,False,False
+teenagers,694,False,False
+teenagers,695,False,False
+teenagers,696,False,False
+teenagers,697,False,False
+teenagers,698,False,False
+teenagers,699,False,False
+teenagers,700,False,False
+teenagers,701,False,False
+teenagers,702,False,False
+teenagers,703,False,False
+teenagers,704,False,False
+teenagers,705,False,False
+teenagers,706,False,False
+teenagers,707,False,False
+teenagers,708,False,False
+teenagers,709,False,False
+teenagers,710,False,False
+teenagers,711,False,False
+teenagers,712,False,False
+teenagers,713,False,False
+teenagers,714,False,False
+teenagers,715,False,False
+teenagers,716,False,False
+teenagers,717,False,False
+teenagers,718,False,False
+teenagers,719,False,False
+teenagers,720,False,False
+teenagers,721,False,False
+teenagers,722,False,False
+teenagers,723,False,False
+teenagers,724,False,False
+teenagers,725,False,False
+teenagers,726,False,False
+teenagers,727,False,False
+teenagers,728,False,False
+teenagers,729,False,False
+teenagers,730,False,False
+teenagers,731,False,False
+teenagers,732,False,False
+teenagers,733,False,False
+teenagers,734,False,False
+teenagers,735,False,False
+teenagers,736,False,False
+teenagers,737,False,False
+teenagers,738,False,False
+teenagers,739,False,False
+teenagers,740,False,False
+teenagers,741,False,False
+teenagers,742,False,False
+teenagers,743,False,False
+teenagers,744,False,False
+teenagers,745,False,False
+teenagers,746,False,False
+teenagers,747,False,False
+teenagers,748,False,False
+teenagers,749,False,False
+teenagers,750,False,False
+teenagers,751,False,False
+teenagers,752,False,False
+teenagers,753,False,False
+teenagers,754,False,False
+teenagers,755,False,False
+teenagers,756,False,False
+teenagers,757,False,False
+teenagers,758,False,False
+teenagers,759,False,False
+teenagers,760,False,False
+teenagers,761,False,False
+teenagers,762,False,False
+teenagers,763,False,False
+teenagers,764,False,False
+teenagers,765,False,False
+teenagers,766,False,False
+teenagers,767,False,False
+teenagers,768,False,False
+teenagers,769,False,False
+teenagers,770,False,False
+teenagers,771,False,False
+teenagers,772,False,False
+teenagers,773,False,False
+teenagers,774,False,False
+teenagers,775,False,False
+teenagers,776,False,False
+teenagers,777,False,False
+teenagers,778,False,False
+teenagers,779,False,False
+teenagers,780,False,False
+teenagers,781,False,False
+teenagers,782,False,False
+teenagers,783,False,False
+teenagers,784,False,False
+teenagers,785,False,False
+teenagers,786,False,False
+teenagers,787,False,False
+teenagers,788,False,False
+teenagers,789,False,False
+teenagers,790,True,True
+teenagers,791,False,False
+teenagers,792,False,False
+teenagers,793,False,False
+teenagers,794,False,False
+teenagers,795,False,False
+teenagers,796,False,False
+teenagers,797,False,False
+teenagers,798,False,False
+teenagers,799,False,False
+teenagers,800,False,False
+teenagers,801,False,False
+teenagers,802,False,False
+teenagers,803,False,False
+teenagers,804,False,False
+teenagers,805,False,False
+teenagers,806,False,False
+teenagers,807,False,False
+teenagers,808,False,False
+teenagers,809,False,False
+teenagers,810,False,False
+teenagers,811,False,True
+teenagers,812,False,False
+teenagers,813,False,False
+teenagers,814,False,False
+teenagers,815,False,False
+teenagers,816,False,False
+teenagers,817,False,False
+teenagers,818,False,False
+teenagers,819,False,False
+teenagers,820,False,False
+teenagers,821,False,False
+teenagers,822,False,False
+teenagers,823,False,False
+teenagers,824,False,False
+teenagers,825,False,False
+teenagers,826,False,False
+teenagers,827,False,False
+teenagers,828,False,False
+teenagers,829,False,False
+teenagers,830,False,False
+teenagers,831,False,False
+teenagers,832,False,False
+teenagers,833,False,False
+teenagers,834,False,False
+teenagers,835,False,False
+teenagers,836,False,False
+teenagers,837,False,False
+teenagers,838,False,False
+teenagers,839,False,False
+teenagers,840,False,False
+teenagers,841,False,False
+teenagers,842,False,False
+teenagers,843,False,False
+teenagers,844,False,False
+teenagers,845,False,False
+teenagers,846,False,False
+teenagers,847,False,False
+teenagers,848,False,False
+teenagers,849,False,False
+teenagers,850,False,False
+teenagers,851,False,False
+teenagers,852,False,False
+teenagers,853,False,False
+teenagers,854,False,False
+teenagers,855,False,False
+teenagers,856,False,False
+teenagers,857,False,False
+teenagers,858,False,False
+teenagers,859,False,False
+teenagers,860,False,False
+teenagers,861,False,False
+teenagers,862,False,False
+teenagers,863,False,False
+teenagers,864,False,False
+teenagers,865,False,False
+teenagers,866,False,False
+teenagers,867,False,False
+teenagers,868,False,True
+teenagers,869,False,False
+teenagers,870,False,False
+teenagers,871,False,False
+teenagers,872,False,False
+teenagers,873,False,False
+teenagers,874,False,False
+teenagers,875,False,False
+teenagers,876,False,False
+teenagers,877,False,False
+teenagers,878,False,False
+teenagers,879,False,False
+teenagers,880,False,False
+teenagers,881,False,False
+teenagers,882,False,False
+teenagers,883,False,False
+teenagers,884,False,False
+teenagers,885,False,False
+teenagers,886,False,False
+teenagers,887,False,False
+teenagers,888,False,False
+teenagers,889,False,False
+teenagers,890,False,False
+teenagers,891,False,False
+teenagers,892,False,False
+teenagers,893,False,False
+teenagers,894,False,False
+teenagers,895,False,False
+teenagers,896,False,False
+teenagers,897,False,False
+teenagers,898,False,False
+teenagers,899,False,False
+teenagers,900,False,False
+teenagers,901,False,False
+teenagers,902,False,False
+teenagers,903,False,False
+teenagers,904,False,False
+teenagers,905,False,False
+teenagers,906,False,False
+teenagers,907,False,False
+teenagers,908,False,False
+teenagers,909,False,False
+teenagers,910,False,True
+teenagers,911,False,False
+teenagers,912,False,False
+teenagers,913,False,False
+teenagers,914,False,False
+teenagers,915,False,False
+teenagers,916,False,False
+teenagers,917,False,False
+teenagers,918,False,False
+teenagers,919,False,False
+teenagers,920,False,False
+teenagers,921,False,False
+teenagers,922,False,False
+teenagers,923,False,False
+teenagers,924,False,False
+teenagers,925,False,False
+teenagers,926,False,False
+teenagers,927,False,False
+teenagers,928,False,False
+teenagers,929,False,False
+teenagers,930,False,False
+teenagers,931,False,False
+teenagers,932,False,False
+teenagers,933,False,False
+teenagers,934,False,False
+teenagers,935,False,False
+teenagers,936,False,False
+teenagers,937,False,False
+teenagers,938,False,True
+teenagers,939,False,False
+teenagers,940,False,False
+teenagers,941,False,False
+teenagers,942,False,False
+teenagers,943,False,False
+teenagers,944,False,False
+teenagers,945,False,False
+teenagers,946,False,False
+teenagers,947,False,False
+teenagers,948,False,False
+teenagers,949,False,False
+teenagers,950,False,False
+teenagers,951,False,False
+teenagers,952,False,False
+teenagers,953,False,False
+teenagers,954,False,False
+teenagers,955,False,False
+teenagers,956,False,False
+teenagers,957,False,False
+teenagers,958,False,False
+teenagers,959,False,False
+teenagers,960,False,False
+teenagers,961,False,False
+teenagers,962,False,False
+teenagers,963,False,False
+teenagers,964,False,False
+teenagers,965,False,False
+teenagers,966,False,False
+teenagers,967,False,False
+teenagers,968,False,False
+teenagers,969,False,False
+teenagers,970,False,False
+teenagers,971,False,False
+teenagers,972,False,False
+teenagers,973,False,False
+teenagers,974,False,False
+teenagers,975,False,False
+teenagers,976,False,False
+teenagers,977,False,False
+teenagers,978,False,False
+teenagers,979,False,False
+teenagers,980,False,False
+teenagers,981,False,False
+teenagers,982,False,False
+teenagers,983,False,False
+teenagers,984,False,False
+teenagers,985,False,False
+teenagers,986,False,False
+teenagers,987,False,False
+teenagers,988,False,False
+teenagers,989,False,False
+teenagers,990,False,False
+teenagers,991,False,False
+teenagers,992,False,False
+teenagers,993,False,False
+teenagers,994,False,False
+teenagers,995,False,True
+teenagers,996,False,False
+teenagers,997,False,False
+teenagers,998,False,False
+teenagers,999,False,False
+everyday feelings,0,False,False
+everyday feelings,1,False,False
+everyday feelings,2,False,False
+everyday feelings,3,False,False
+everyday feelings,4,False,False
+everyday feelings,5,False,False
+everyday feelings,6,False,False
+everyday feelings,7,False,False
+everyday feelings,8,False,False
+everyday feelings,9,False,False
+everyday feelings,10,False,False
+everyday feelings,11,False,False
+everyday feelings,12,False,False
+everyday feelings,13,False,False
+everyday feelings,14,False,False
+everyday feelings,15,False,False
+everyday feelings,16,False,False
+everyday feelings,17,False,False
+everyday feelings,18,False,False
+everyday feelings,19,False,False
+everyday feelings,20,False,False
+everyday feelings,21,False,False
+everyday feelings,22,False,False
+everyday feelings,23,False,False
+everyday feelings,24,False,False
+everyday feelings,25,False,False
+everyday feelings,26,False,False
+everyday feelings,27,False,False
+everyday feelings,28,False,False
+everyday feelings,29,False,False
+everyday feelings,30,False,False
+everyday feelings,31,False,False
+everyday feelings,32,False,False
+everyday feelings,33,False,False
+everyday feelings,34,False,False
+everyday feelings,35,False,False
+everyday feelings,36,False,False
+everyday feelings,37,False,False
+everyday feelings,38,False,False
+everyday feelings,39,False,False
+everyday feelings,40,False,False
+everyday feelings,41,False,False
+everyday feelings,42,False,False
+everyday feelings,43,False,False
+everyday feelings,44,False,False
+everyday feelings,45,False,False
+everyday feelings,46,False,False
+everyday feelings,47,False,False
+everyday feelings,48,False,False
+everyday feelings,49,False,False
+everyday feelings,50,False,False
+everyday feelings,51,False,False
+everyday feelings,52,False,False
+everyday feelings,53,False,False
+everyday feelings,54,False,False
+everyday feelings,55,False,False
+everyday feelings,56,False,False
+everyday feelings,57,False,False
+everyday feelings,58,False,True
+everyday feelings,59,False,False
+everyday feelings,60,False,False
+everyday feelings,61,False,False
+everyday feelings,62,False,False
+everyday feelings,63,False,False
+everyday feelings,64,False,False
+everyday feelings,65,False,False
+everyday feelings,66,False,False
+everyday feelings,67,False,False
+everyday feelings,68,False,False
+everyday feelings,69,False,False
+everyday feelings,70,False,False
+everyday feelings,71,False,False
+everyday feelings,72,False,False
+everyday feelings,73,False,False
+everyday feelings,74,False,False
+everyday feelings,75,False,False
+everyday feelings,76,False,False
+everyday feelings,77,False,False
+everyday feelings,78,False,False
+everyday feelings,79,False,False
+everyday feelings,80,False,False
+everyday feelings,81,False,False
+everyday feelings,82,False,False
+everyday feelings,83,False,False
+everyday feelings,84,False,False
+everyday feelings,85,False,False
+everyday feelings,86,False,False
+everyday feelings,87,False,False
+everyday feelings,88,False,False
+everyday feelings,89,False,False
+everyday feelings,90,False,False
+everyday feelings,91,False,False
+everyday feelings,92,False,False
+everyday feelings,93,False,False
+everyday feelings,94,False,False
+everyday feelings,95,False,False
+everyday feelings,96,False,False
+everyday feelings,97,False,False
+everyday feelings,98,False,False
+everyday feelings,99,False,False
+everyday feelings,100,False,False
+everyday feelings,101,False,False
+everyday feelings,102,False,False
+everyday feelings,103,False,False
+everyday feelings,104,False,False
+everyday feelings,105,False,False
+everyday feelings,106,False,False
+everyday feelings,107,False,False
+everyday feelings,108,False,False
+everyday feelings,109,False,False
+everyday feelings,110,False,False
+everyday feelings,111,False,False
+everyday feelings,112,False,False
+everyday feelings,113,False,False
+everyday feelings,114,False,False
+everyday feelings,115,False,False
+everyday feelings,116,False,False
+everyday feelings,117,False,False
+everyday feelings,118,False,False
+everyday feelings,119,False,False
+everyday feelings,120,False,False
+everyday feelings,121,False,False
+everyday feelings,122,False,False
+everyday feelings,123,False,False
+everyday feelings,124,False,False
+everyday feelings,125,False,False
+everyday feelings,126,False,False
+everyday feelings,127,False,False
+everyday feelings,128,False,False
+everyday feelings,129,False,False
+everyday feelings,130,False,False
+everyday feelings,131,False,False
+everyday feelings,132,False,False
+everyday feelings,133,False,False
+everyday feelings,134,False,False
+everyday feelings,135,False,False
+everyday feelings,136,False,False
+everyday feelings,137,False,False
+everyday feelings,138,False,False
+everyday feelings,139,False,False
+everyday feelings,140,False,False
+everyday feelings,141,False,False
+everyday feelings,142,False,False
+everyday feelings,143,False,False
+everyday feelings,144,False,False
+everyday feelings,145,False,False
+everyday feelings,146,False,False
+everyday feelings,147,False,False
+everyday feelings,148,False,False
+everyday feelings,149,False,False
+everyday feelings,150,False,False
+everyday feelings,151,False,False
+everyday feelings,152,False,False
+everyday feelings,153,False,False
+everyday feelings,154,False,False
+everyday feelings,155,False,False
+everyday feelings,156,False,False
+everyday feelings,157,False,False
+everyday feelings,158,False,False
+everyday feelings,159,False,False
+everyday feelings,160,False,False
+everyday feelings,161,False,False
+everyday feelings,162,False,False
+everyday feelings,163,False,False
+everyday feelings,164,False,False
+everyday feelings,165,False,False
+everyday feelings,166,False,True
+everyday feelings,167,False,False
+everyday feelings,168,False,False
+everyday feelings,169,False,False
+everyday feelings,170,False,False
+everyday feelings,171,False,False
+everyday feelings,172,False,False
+everyday feelings,173,False,False
+everyday feelings,174,False,False
+everyday feelings,175,False,False
+everyday feelings,176,False,False
+everyday feelings,177,False,False
+everyday feelings,178,False,False
+everyday feelings,179,False,False
+everyday feelings,180,False,False
+everyday feelings,181,False,False
+everyday feelings,182,False,False
+everyday feelings,183,False,False
+everyday feelings,184,False,False
+everyday feelings,185,False,False
+everyday feelings,186,False,False
+everyday feelings,187,False,False
+everyday feelings,188,False,False
+everyday feelings,189,False,False
+everyday feelings,190,False,False
+everyday feelings,191,False,False
+everyday feelings,192,False,False
+everyday feelings,193,False,False
+everyday feelings,194,False,False
+everyday feelings,195,False,False
+everyday feelings,196,False,False
+everyday feelings,197,False,False
+everyday feelings,198,False,False
+everyday feelings,199,False,False
+everyday feelings,200,False,False
+everyday feelings,201,False,False
+everyday feelings,202,False,False
+everyday feelings,203,False,False
+everyday feelings,204,False,False
+everyday feelings,205,False,False
+everyday feelings,206,False,False
+everyday feelings,207,False,False
+everyday feelings,208,False,False
+everyday feelings,209,False,False
+everyday feelings,210,False,False
+everyday feelings,211,False,False
+everyday feelings,212,False,False
+everyday feelings,213,False,False
+everyday feelings,214,False,False
+everyday feelings,215,False,False
+everyday feelings,216,False,False
+everyday feelings,217,False,False
+everyday feelings,218,False,False
+everyday feelings,219,False,False
+everyday feelings,220,False,False
+everyday feelings,221,False,False
+everyday feelings,222,False,False
+everyday feelings,223,False,False
+everyday feelings,224,False,False
+everyday feelings,225,True,True
+everyday feelings,226,False,False
+everyday feelings,227,False,False
+everyday feelings,228,False,False
+everyday feelings,229,False,False
+everyday feelings,230,False,False
+everyday feelings,231,False,False
+everyday feelings,232,False,False
+everyday feelings,233,False,False
+everyday feelings,234,False,False
+everyday feelings,235,False,False
+everyday feelings,236,False,False
+everyday feelings,237,False,False
+everyday feelings,238,False,False
+everyday feelings,239,False,False
+everyday feelings,240,False,False
+everyday feelings,241,False,False
+everyday feelings,242,False,True
+everyday feelings,243,False,False
+everyday feelings,244,False,False
+everyday feelings,245,False,False
+everyday feelings,246,False,False
+everyday feelings,247,False,False
+everyday feelings,248,False,False
+everyday feelings,249,False,False
+everyday feelings,250,False,False
+everyday feelings,251,False,False
+everyday feelings,252,False,False
+everyday feelings,253,False,False
+everyday feelings,254,False,False
+everyday feelings,255,False,False
+everyday feelings,256,False,False
+everyday feelings,257,False,False
+everyday feelings,258,False,False
+everyday feelings,259,False,False
+everyday feelings,260,False,False
+everyday feelings,261,False,False
+everyday feelings,262,False,False
+everyday feelings,263,False,False
+everyday feelings,264,False,False
+everyday feelings,265,False,False
+everyday feelings,266,False,False
+everyday feelings,267,False,False
+everyday feelings,268,False,False
+everyday feelings,269,False,False
+everyday feelings,270,False,False
+everyday feelings,271,False,False
+everyday feelings,272,False,False
+everyday feelings,273,False,False
+everyday feelings,274,False,False
+everyday feelings,275,False,False
+everyday feelings,276,False,False
+everyday feelings,277,False,False
+everyday feelings,278,False,False
+everyday feelings,279,False,False
+everyday feelings,280,False,False
+everyday feelings,281,False,False
+everyday feelings,282,False,False
+everyday feelings,283,False,False
+everyday feelings,284,False,False
+everyday feelings,285,False,False
+everyday feelings,286,False,False
+everyday feelings,287,False,False
+everyday feelings,288,False,False
+everyday feelings,289,False,False
+everyday feelings,290,False,False
+everyday feelings,291,False,False
+everyday feelings,292,False,False
+everyday feelings,293,False,False
+everyday feelings,294,False,False
+everyday feelings,295,False,False
+everyday feelings,296,False,False
+everyday feelings,297,False,False
+everyday feelings,298,False,False
+everyday feelings,299,False,False
+everyday feelings,300,False,False
+everyday feelings,301,False,False
+everyday feelings,302,False,False
+everyday feelings,303,False,False
+everyday feelings,304,False,False
+everyday feelings,305,False,False
+everyday feelings,306,False,False
+everyday feelings,307,False,False
+everyday feelings,308,False,False
+everyday feelings,309,False,False
+everyday feelings,310,False,False
+everyday feelings,311,False,False
+everyday feelings,312,False,False
+everyday feelings,313,False,False
+everyday feelings,314,False,False
+everyday feelings,315,False,False
+everyday feelings,316,False,False
+everyday feelings,317,False,False
+everyday feelings,318,False,False
+everyday feelings,319,False,False
+everyday feelings,320,False,False
+everyday feelings,321,False,False
+everyday feelings,322,False,False
+everyday feelings,323,False,False
+everyday feelings,324,False,False
+everyday feelings,325,False,False
+everyday feelings,326,False,False
+everyday feelings,327,False,False
+everyday feelings,328,False,False
+everyday feelings,329,False,False
+everyday feelings,330,False,False
+everyday feelings,331,False,False
+everyday feelings,332,False,False
+everyday feelings,333,False,False
+everyday feelings,334,False,False
+everyday feelings,335,False,False
+everyday feelings,336,False,False
+everyday feelings,337,False,False
+everyday feelings,338,False,False
+everyday feelings,339,False,False
+everyday feelings,340,False,False
+everyday feelings,341,False,False
+everyday feelings,342,False,False
+everyday feelings,343,False,False
+everyday feelings,344,False,False
+everyday feelings,345,False,False
+everyday feelings,346,False,False
+everyday feelings,347,False,False
+everyday feelings,348,False,False
+everyday feelings,349,False,False
+everyday feelings,350,False,False
+everyday feelings,351,False,False
+everyday feelings,352,False,False
+everyday feelings,353,False,False
+everyday feelings,354,False,False
+everyday feelings,355,False,False
+everyday feelings,356,False,False
+everyday feelings,357,False,False
+everyday feelings,358,False,False
+everyday feelings,359,False,False
+everyday feelings,360,False,False
+everyday feelings,361,False,False
+everyday feelings,362,False,False
+everyday feelings,363,False,False
+everyday feelings,364,False,False
+everyday feelings,365,False,False
+everyday feelings,366,False,False
+everyday feelings,367,False,False
+everyday feelings,368,False,False
+everyday feelings,369,False,False
+everyday feelings,370,False,False
+everyday feelings,371,False,False
+everyday feelings,372,False,False
+everyday feelings,373,False,False
+everyday feelings,374,False,False
+everyday feelings,375,False,False
+everyday feelings,376,False,False
+everyday feelings,377,False,False
+everyday feelings,378,False,False
+everyday feelings,379,False,False
+everyday feelings,380,False,False
+everyday feelings,381,False,False
+everyday feelings,382,False,False
+everyday feelings,383,False,False
+everyday feelings,384,False,False
+everyday feelings,385,False,False
+everyday feelings,386,False,False
+everyday feelings,387,False,False
+everyday feelings,388,False,False
+everyday feelings,389,False,False
+everyday feelings,390,False,False
+everyday feelings,391,False,False
+everyday feelings,392,False,False
+everyday feelings,393,False,False
+everyday feelings,394,False,False
+everyday feelings,395,False,False
+everyday feelings,396,False,False
+everyday feelings,397,False,False
+everyday feelings,398,False,False
+everyday feelings,399,False,False
+everyday feelings,400,False,False
+everyday feelings,401,False,False
+everyday feelings,402,False,False
+everyday feelings,403,False,False
+everyday feelings,404,False,False
+everyday feelings,405,False,False
+everyday feelings,406,False,False
+everyday feelings,407,False,False
+everyday feelings,408,False,False
+everyday feelings,409,False,False
+everyday feelings,410,False,False
+everyday feelings,411,False,False
+everyday feelings,412,False,False
+everyday feelings,413,False,False
+everyday feelings,414,False,False
+everyday feelings,415,False,False
+everyday feelings,416,False,False
+everyday feelings,417,False,False
+everyday feelings,418,False,False
+everyday feelings,419,False,False
+everyday feelings,420,False,False
+everyday feelings,421,False,False
+everyday feelings,422,False,False
+everyday feelings,423,False,False
+everyday feelings,424,False,False
+everyday feelings,425,False,False
+everyday feelings,426,False,False
+everyday feelings,427,False,False
+everyday feelings,428,False,False
+everyday feelings,429,False,False
+everyday feelings,430,False,False
+everyday feelings,431,False,False
+everyday feelings,432,False,False
+everyday feelings,433,False,False
+everyday feelings,434,False,False
+everyday feelings,435,False,False
+everyday feelings,436,False,False
+everyday feelings,437,False,False
+everyday feelings,438,False,False
+everyday feelings,439,False,False
+everyday feelings,440,False,False
+everyday feelings,441,False,False
+everyday feelings,442,False,False
+everyday feelings,443,False,False
+everyday feelings,444,False,False
+everyday feelings,445,False,False
+everyday feelings,446,False,False
+everyday feelings,447,False,False
+everyday feelings,448,False,False
+everyday feelings,449,False,False
+everyday feelings,450,False,False
+everyday feelings,451,False,False
+everyday feelings,452,False,False
+everyday feelings,453,False,False
+everyday feelings,454,False,False
+everyday feelings,455,False,False
+everyday feelings,456,False,False
+everyday feelings,457,False,False
+everyday feelings,458,False,False
+everyday feelings,459,False,False
+everyday feelings,460,False,False
+everyday feelings,461,False,False
+everyday feelings,462,False,False
+everyday feelings,463,False,False
+everyday feelings,464,False,False
+everyday feelings,465,False,True
+everyday feelings,466,False,False
+everyday feelings,467,False,False
+everyday feelings,468,False,False
+everyday feelings,469,False,False
+everyday feelings,470,False,False
+everyday feelings,471,False,False
+everyday feelings,472,False,False
+everyday feelings,473,False,False
+everyday feelings,474,False,False
+everyday feelings,475,False,False
+everyday feelings,476,False,False
+everyday feelings,477,False,False
+everyday feelings,478,False,False
+everyday feelings,479,False,False
+everyday feelings,480,False,False
+everyday feelings,481,False,False
+everyday feelings,482,False,False
+everyday feelings,483,False,False
+everyday feelings,484,False,False
+everyday feelings,485,False,False
+everyday feelings,486,False,False
+everyday feelings,487,False,False
+everyday feelings,488,False,False
+everyday feelings,489,False,False
+everyday feelings,490,False,False
+everyday feelings,491,False,False
+everyday feelings,492,False,False
+everyday feelings,493,False,False
+everyday feelings,494,False,False
+everyday feelings,495,False,False
+everyday feelings,496,False,False
+everyday feelings,497,False,False
+everyday feelings,498,False,False
+everyday feelings,499,False,False
+everyday feelings,500,False,False
+everyday feelings,501,False,False
+everyday feelings,502,False,False
+everyday feelings,503,False,False
+everyday feelings,504,False,False
+everyday feelings,505,False,False
+everyday feelings,506,False,False
+everyday feelings,507,False,False
+everyday feelings,508,False,False
+everyday feelings,509,False,False
+everyday feelings,510,False,False
+everyday feelings,511,False,False
+everyday feelings,512,False,False
+everyday feelings,513,False,False
+everyday feelings,514,False,False
+everyday feelings,515,False,False
+everyday feelings,516,False,False
+everyday feelings,517,False,False
+everyday feelings,518,False,False
+everyday feelings,519,False,False
+everyday feelings,520,False,False
+everyday feelings,521,False,False
+everyday feelings,522,False,False
+everyday feelings,523,False,False
+everyday feelings,524,False,False
+everyday feelings,525,False,False
+everyday feelings,526,False,False
+everyday feelings,527,False,False
+everyday feelings,528,False,False
+everyday feelings,529,False,False
+everyday feelings,530,False,False
+everyday feelings,531,False,False
+everyday feelings,532,False,False
+everyday feelings,533,False,False
+everyday feelings,534,False,False
+everyday feelings,535,False,False
+everyday feelings,536,False,False
+everyday feelings,537,False,False
+everyday feelings,538,False,False
+everyday feelings,539,False,False
+everyday feelings,540,False,False
+everyday feelings,541,False,False
+everyday feelings,542,False,False
+everyday feelings,543,False,False
+everyday feelings,544,False,False
+everyday feelings,545,False,False
+everyday feelings,546,False,False
+everyday feelings,547,False,False
+everyday feelings,548,False,False
+everyday feelings,549,False,False
+everyday feelings,550,False,False
+everyday feelings,551,False,False
+everyday feelings,552,False,False
+everyday feelings,553,False,False
+everyday feelings,554,False,False
+everyday feelings,555,False,False
+everyday feelings,556,False,False
+everyday feelings,557,False,False
+everyday feelings,558,False,False
+everyday feelings,559,False,False
+everyday feelings,560,False,False
+everyday feelings,561,False,False
+everyday feelings,562,False,False
+everyday feelings,563,False,False
+everyday feelings,564,False,False
+everyday feelings,565,False,False
+everyday feelings,566,False,False
+everyday feelings,567,False,False
+everyday feelings,568,False,False
+everyday feelings,569,False,False
+everyday feelings,570,False,False
+everyday feelings,571,False,False
+everyday feelings,572,False,False
+everyday feelings,573,False,False
+everyday feelings,574,False,False
+everyday feelings,575,False,False
+everyday feelings,576,False,False
+everyday feelings,577,False,False
+everyday feelings,578,False,False
+everyday feelings,579,False,False
+everyday feelings,580,False,False
+everyday feelings,581,False,False
+everyday feelings,582,False,False
+everyday feelings,583,False,False
+everyday feelings,584,False,False
+everyday feelings,585,False,False
+everyday feelings,586,False,False
+everyday feelings,587,False,False
+everyday feelings,588,False,False
+everyday feelings,589,False,False
+everyday feelings,590,False,False
+everyday feelings,591,False,False
+everyday feelings,592,False,False
+everyday feelings,593,False,False
+everyday feelings,594,False,False
+everyday feelings,595,False,False
+everyday feelings,596,False,False
+everyday feelings,597,False,False
+everyday feelings,598,False,False
+everyday feelings,599,False,False
+everyday feelings,600,False,False
+everyday feelings,601,False,False
+everyday feelings,602,False,False
+everyday feelings,603,False,False
+everyday feelings,604,False,False
+everyday feelings,605,False,False
+everyday feelings,606,False,False
+everyday feelings,607,False,False
+everyday feelings,608,False,False
+everyday feelings,609,False,False
+everyday feelings,610,False,False
+everyday feelings,611,False,False
+everyday feelings,612,False,False
+everyday feelings,613,False,False
+everyday feelings,614,False,False
+everyday feelings,615,False,False
+everyday feelings,616,False,False
+everyday feelings,617,False,False
+everyday feelings,618,False,False
+everyday feelings,619,False,False
+everyday feelings,620,False,False
+everyday feelings,621,False,False
+everyday feelings,622,False,False
+everyday feelings,623,False,False
+everyday feelings,624,False,False
+everyday feelings,625,False,False
+everyday feelings,626,False,False
+everyday feelings,627,False,False
+everyday feelings,628,False,False
+everyday feelings,629,False,False
+everyday feelings,630,False,False
+everyday feelings,631,False,False
+everyday feelings,632,False,False
+everyday feelings,633,False,False
+everyday feelings,634,False,False
+everyday feelings,635,False,False
+everyday feelings,636,False,False
+everyday feelings,637,False,False
+everyday feelings,638,False,False
+everyday feelings,639,False,False
+everyday feelings,640,False,False
+everyday feelings,641,False,False
+everyday feelings,642,False,False
+everyday feelings,643,False,False
+everyday feelings,644,False,False
+everyday feelings,645,False,False
+everyday feelings,646,False,False
+everyday feelings,647,False,False
+everyday feelings,648,False,False
+everyday feelings,649,False,False
+everyday feelings,650,False,False
+everyday feelings,651,False,False
+everyday feelings,652,False,False
+everyday feelings,653,False,False
+everyday feelings,654,False,False
+everyday feelings,655,False,False
+everyday feelings,656,False,False
+everyday feelings,657,False,False
+everyday feelings,658,False,False
+everyday feelings,659,False,False
+everyday feelings,660,False,False
+everyday feelings,661,False,False
+everyday feelings,662,False,False
+everyday feelings,663,False,False
+everyday feelings,664,False,False
+everyday feelings,665,False,False
+everyday feelings,666,False,False
+everyday feelings,667,False,False
+everyday feelings,668,False,False
+everyday feelings,669,False,False
+everyday feelings,670,False,False
+everyday feelings,671,False,False
+everyday feelings,672,False,False
+everyday feelings,673,False,False
+everyday feelings,674,False,False
+everyday feelings,675,False,False
+everyday feelings,676,False,False
+everyday feelings,677,False,False
+everyday feelings,678,False,False
+everyday feelings,679,False,False
+everyday feelings,680,False,False
+everyday feelings,681,False,False
+everyday feelings,682,False,False
+everyday feelings,683,False,False
+everyday feelings,684,False,False
+everyday feelings,685,False,False
+everyday feelings,686,False,False
+everyday feelings,687,False,False
+everyday feelings,688,False,False
+everyday feelings,689,False,False
+everyday feelings,690,False,False
+everyday feelings,691,False,False
+everyday feelings,692,False,False
+everyday feelings,693,False,False
+everyday feelings,694,False,False
+everyday feelings,695,False,False
+everyday feelings,696,False,False
+everyday feelings,697,False,False
+everyday feelings,698,False,False
+everyday feelings,699,False,False
+everyday feelings,700,False,False
+everyday feelings,701,False,False
+everyday feelings,702,False,False
+everyday feelings,703,False,False
+everyday feelings,704,False,False
+everyday feelings,705,False,False
+everyday feelings,706,False,False
+everyday feelings,707,False,False
+everyday feelings,708,False,False
+everyday feelings,709,False,False
+everyday feelings,710,False,False
+everyday feelings,711,False,False
+everyday feelings,712,False,False
+everyday feelings,713,False,False
+everyday feelings,714,False,False
+everyday feelings,715,False,False
+everyday feelings,716,False,False
+everyday feelings,717,False,False
+everyday feelings,718,False,False
+everyday feelings,719,False,False
+everyday feelings,720,False,False
+everyday feelings,721,False,False
+everyday feelings,722,False,False
+everyday feelings,723,False,False
+everyday feelings,724,False,False
+everyday feelings,725,False,False
+everyday feelings,726,False,False
+everyday feelings,727,False,False
+everyday feelings,728,False,False
+everyday feelings,729,False,False
+everyday feelings,730,False,False
+everyday feelings,731,False,False
+everyday feelings,732,False,False
+everyday feelings,733,False,False
+everyday feelings,734,False,False
+everyday feelings,735,False,False
+everyday feelings,736,False,False
+everyday feelings,737,False,False
+everyday feelings,738,False,False
+everyday feelings,739,False,False
+everyday feelings,740,False,False
+everyday feelings,741,False,False
+everyday feelings,742,False,False
+everyday feelings,743,False,False
+everyday feelings,744,False,False
+everyday feelings,745,False,False
+everyday feelings,746,False,False
+everyday feelings,747,False,False
+everyday feelings,748,False,False
+everyday feelings,749,False,False
+everyday feelings,750,False,False
+everyday feelings,751,False,False
+everyday feelings,752,False,False
+everyday feelings,753,False,False
+everyday feelings,754,False,False
+everyday feelings,755,False,False
+everyday feelings,756,False,False
+everyday feelings,757,False,False
+everyday feelings,758,False,False
+everyday feelings,759,False,False
+everyday feelings,760,False,False
+everyday feelings,761,False,False
+everyday feelings,762,False,False
+everyday feelings,763,False,False
+everyday feelings,764,False,False
+everyday feelings,765,False,False
+everyday feelings,766,False,False
+everyday feelings,767,False,False
+everyday feelings,768,False,False
+everyday feelings,769,False,False
+everyday feelings,770,False,False
+everyday feelings,771,False,False
+everyday feelings,772,False,False
+everyday feelings,773,False,False
+everyday feelings,774,False,False
+everyday feelings,775,False,False
+everyday feelings,776,False,False
+everyday feelings,777,False,False
+everyday feelings,778,False,False
+everyday feelings,779,False,False
+everyday feelings,780,False,False
+everyday feelings,781,False,False
+everyday feelings,782,False,False
+everyday feelings,783,False,False
+everyday feelings,784,False,False
+everyday feelings,785,False,False
+everyday feelings,786,False,False
+everyday feelings,787,False,False
+everyday feelings,788,False,False
+everyday feelings,789,False,False
+everyday feelings,790,False,False
+everyday feelings,791,False,False
+everyday feelings,792,False,False
+everyday feelings,793,False,False
+everyday feelings,794,False,False
+everyday feelings,795,False,False
+everyday feelings,796,False,False
+everyday feelings,797,False,False
+everyday feelings,798,False,False
+everyday feelings,799,False,False
+everyday feelings,800,False,False
+everyday feelings,801,False,False
+everyday feelings,802,False,False
+everyday feelings,803,False,False
+everyday feelings,804,False,False
+everyday feelings,805,False,False
+everyday feelings,806,False,False
+everyday feelings,807,False,False
+everyday feelings,808,False,False
+everyday feelings,809,False,False
+everyday feelings,810,False,False
+everyday feelings,811,False,False
+everyday feelings,812,False,False
+everyday feelings,813,False,False
+everyday feelings,814,False,False
+everyday feelings,815,False,False
+everyday feelings,816,False,False
+everyday feelings,817,False,False
+everyday feelings,818,False,False
+everyday feelings,819,False,False
+everyday feelings,820,False,False
+everyday feelings,821,False,False
+everyday feelings,822,False,False
+everyday feelings,823,False,False
+everyday feelings,824,False,False
+everyday feelings,825,False,False
+everyday feelings,826,False,False
+everyday feelings,827,False,False
+everyday feelings,828,False,False
+everyday feelings,829,False,False
+everyday feelings,830,False,False
+everyday feelings,831,False,False
+everyday feelings,832,False,False
+everyday feelings,833,False,False
+everyday feelings,834,False,False
+everyday feelings,835,False,False
+everyday feelings,836,False,False
+everyday feelings,837,False,False
+everyday feelings,838,False,False
+everyday feelings,839,False,False
+everyday feelings,840,False,False
+everyday feelings,841,False,False
+everyday feelings,842,False,False
+everyday feelings,843,False,False
+everyday feelings,844,False,False
+everyday feelings,845,False,False
+everyday feelings,846,False,False
+everyday feelings,847,False,False
+everyday feelings,848,False,False
+everyday feelings,849,False,False
+everyday feelings,850,False,False
+everyday feelings,851,False,False
+everyday feelings,852,False,False
+everyday feelings,853,False,False
+everyday feelings,854,False,False
+everyday feelings,855,False,False
+everyday feelings,856,False,False
+everyday feelings,857,False,False
+everyday feelings,858,False,False
+everyday feelings,859,False,False
+everyday feelings,860,False,False
+everyday feelings,861,False,False
+everyday feelings,862,False,False
+everyday feelings,863,False,False
+everyday feelings,864,False,False
+everyday feelings,865,False,False
+everyday feelings,866,False,False
+everyday feelings,867,False,False
+everyday feelings,868,False,False
+everyday feelings,869,False,False
+everyday feelings,870,False,False
+everyday feelings,871,False,False
+everyday feelings,872,False,False
+everyday feelings,873,False,False
+everyday feelings,874,False,False
+everyday feelings,875,False,False
+everyday feelings,876,False,False
+everyday feelings,877,False,False
+everyday feelings,878,False,False
+everyday feelings,879,False,False
+everyday feelings,880,False,False
+everyday feelings,881,False,False
+everyday feelings,882,False,False
+everyday feelings,883,False,False
+everyday feelings,884,False,False
+everyday feelings,885,False,False
+everyday feelings,886,False,False
+everyday feelings,887,False,False
+everyday feelings,888,False,False
+everyday feelings,889,False,False
+everyday feelings,890,False,False
+everyday feelings,891,False,False
+everyday feelings,892,False,False
+everyday feelings,893,False,False
+everyday feelings,894,False,False
+everyday feelings,895,False,False
+everyday feelings,896,False,False
+everyday feelings,897,False,False
+everyday feelings,898,False,False
+everyday feelings,899,False,False
+everyday feelings,900,False,False
+everyday feelings,901,False,False
+everyday feelings,902,False,False
+everyday feelings,903,False,False
+everyday feelings,904,False,False
+everyday feelings,905,False,False
+everyday feelings,906,False,False
+everyday feelings,907,False,False
+everyday feelings,908,False,False
+everyday feelings,909,False,False
+everyday feelings,910,False,False
+everyday feelings,911,False,False
+everyday feelings,912,False,False
+everyday feelings,913,False,False
+everyday feelings,914,False,False
+everyday feelings,915,False,False
+everyday feelings,916,False,False
+everyday feelings,917,False,False
+everyday feelings,918,False,False
+everyday feelings,919,False,False
+everyday feelings,920,False,False
+everyday feelings,921,False,False
+everyday feelings,922,False,False
+everyday feelings,923,False,False
+everyday feelings,924,False,False
+everyday feelings,925,False,False
+everyday feelings,926,False,False
+everyday feelings,927,False,False
+everyday feelings,928,False,False
+everyday feelings,929,False,False
+everyday feelings,930,False,False
+everyday feelings,931,False,False
+everyday feelings,932,False,False
+everyday feelings,933,False,False
+everyday feelings,934,False,False
+everyday feelings,935,False,False
+everyday feelings,936,False,False
+everyday feelings,937,False,False
+everyday feelings,938,False,False
+everyday feelings,939,False,False
+everyday feelings,940,False,False
+everyday feelings,941,False,False
+everyday feelings,942,False,False
+everyday feelings,943,False,False
+everyday feelings,944,False,False
+everyday feelings,945,False,False
+everyday feelings,946,False,False
+everyday feelings,947,False,False
+everyday feelings,948,False,False
+everyday feelings,949,False,False
+everyday feelings,950,False,False
+everyday feelings,951,False,False
+everyday feelings,952,False,False
+everyday feelings,953,False,False
+everyday feelings,954,False,False
+everyday feelings,955,False,False
+everyday feelings,956,False,False
+everyday feelings,957,False,False
+everyday feelings,958,False,False
+everyday feelings,959,False,False
+everyday feelings,960,False,False
+everyday feelings,961,False,False
+everyday feelings,962,False,False
+everyday feelings,963,False,False
+everyday feelings,964,False,False
+everyday feelings,965,False,False
+everyday feelings,966,False,False
+everyday feelings,967,False,False
+everyday feelings,968,False,False
+everyday feelings,969,False,False
+everyday feelings,970,False,False
+everyday feelings,971,False,False
+everyday feelings,972,False,False
+everyday feelings,973,False,False
+everyday feelings,974,False,False
+everyday feelings,975,False,False
+everyday feelings,976,False,False
+everyday feelings,977,False,False
+everyday feelings,978,False,False
+everyday feelings,979,False,False
+everyday feelings,980,False,False
+everyday feelings,981,False,False
+everyday feelings,982,False,False
+everyday feelings,983,False,False
+everyday feelings,984,False,False
+everyday feelings,985,False,False
+everyday feelings,986,False,False
+everyday feelings,987,False,False
+everyday feelings,988,False,False
+everyday feelings,989,False,False
+everyday feelings,990,False,False
+everyday feelings,991,False,False
+everyday feelings,992,False,False
+everyday feelings,993,False,False
+everyday feelings,994,False,False
+everyday feelings,995,False,False
+everyday feelings,996,False,False
+everyday feelings,997,False,False
+everyday feelings,998,False,False
+everyday feelings,999,False,False

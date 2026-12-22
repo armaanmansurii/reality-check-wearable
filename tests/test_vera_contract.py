@@ -291,3 +291,22 @@ def test_audio_never_returns_reserved_labels():
         for x in (tone(4), tone(0.6), np.zeros(SR * 3, np.float32)):
             r = vc.analyze_audio(wav(x), "audio/wav", FakeVAD(), tagger=tagger)
             assert r["source_label"] not in {"phone_speaker", "next_room"}
+
+
+@pytest.mark.parametrize("text", [
+    "I don\u2019t want to be here anymore",               # curly apostrophe, as iPhones type it
+    "I don't want to exist", "I started self harming again", "I can't promise I'll be safe tonight",
+    "everyone would be happier if I just wasn't around", "I don't think I'll last the night",
+    "the voices say I should jump", "I feel like killing him", "I tried to end things on Sunday",
+])
+def test_risk_flag_catches_other_ways_of_saying_it(text):
+    assert vc.extract_journal(text)["risk_flag"] is True
+
+
+@pytest.mark.parametrize("text", [
+    "I didn't sleep well last night", "I couldn't sleep last week", "this homework is killing me",
+    "I don't want to wake up at six for the early shift", "I can't go on the school trip", "we ended things last month",
+    "I don't want to live in this flat anymore", "I didn't make it to the shop", "my phone died on the bus",
+])
+def test_risk_flag_leaves_ordinary_sentences_alone(text):
+    assert vc.extract_journal(text)["risk_flag"] is False
