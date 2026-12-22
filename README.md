@@ -127,7 +127,7 @@ Patterns and their meanings live only in `reality_check/haptics.py`. Two endpoin
 - `GET /api/haptics` returns the legend (`feel`, `meaning`, `ms` for each pattern) for the app's "Learn the buzzes" screen.
 - `POST /api/practice` with `{"pattern": "yes"}` plays that pattern on the badge. It runs no checks. Use it for practice and for the blind feel test in the Hardware Guide; run that test before changing any pattern.
 
-Badge wiring for a vibration motor module with a built-in driver: VCC → pin 1 (3.3 V), GND → pin 6, IN → pin 12 (GPIO 18).
+Badge wiring for a vibration motor module with a built-in driver: VCC → pin 4 (5 V), GND → pin 6, IN → pin 16 (GPIO 23).
 
 ## Vera: Calm and Cope
 

@@ -5,7 +5,7 @@ one camera frame plus that sound when the laptop asks. Nothing is recorded or sa
 It also drives a small vibration motor, so the user can feel the answer without anyone noticing.
 
 Wiring the vibration motor module (one with a built-in driver: pins VCC, GND, IN or SIG):
-    VCC -> Pi pin 1 (3.3 V)    GND -> Pi pin 6 (GND)    IN -> Pi pin 12 (GPIO 18)
+    VCC -> Pi pin 4 (5 V)    GND -> Pi pin 6 (GND)    IN -> Pi pin 16 (GPIO 23)
 Change the pin with HAPTIC_PIN if you wire it elsewhere.
 
 Setup on the Pi (Raspberry Pi OS Lite, 64-bit):
@@ -42,7 +42,7 @@ MEDIA_KEY = bytes.fromhex(os.environ.get("BADGE_MEDIA_KEY", "")) or os.urandom(3
 if len(MEDIA_KEY) != 32:
     raise SystemExit("BADGE_MEDIA_KEY must be 64 hex characters (32 bytes)")
 MIC_NAME = os.environ.get("MIC_NAME", "USB")
-HAPTIC_PIN = int(os.environ.get("HAPTIC_PIN", "18"))
+HAPTIC_PIN = int(os.environ.get("HAPTIC_PIN", "23"))
 FAKE = os.environ.get("BADGE_FAKE") == "1"
 MAX_PATTERN_MS = 2000   # matches reality_check/haptics.py
 

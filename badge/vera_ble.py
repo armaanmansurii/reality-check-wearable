@@ -18,8 +18,8 @@ By default this also runs badge_server.py's Wi-Fi endpoints in the same process,
 mic are opened once. Use --ble-only for button + motor only (no camera or mic needed).
 
 Wiring:
-    Button:  one leg -> Pi pin 11 (GPIO 17), other leg -> Pi pin 9 (GND). Internal pull-up; change with BUTTON_PIN.
-    Motor:   as in badge_server.py (IN -> pin 12, GPIO 18).
+    Button:  one leg -> Pi pin 22 (GPIO 25), other leg -> Pi pin 20 (GND). Internal pull-up; change with BUTTON_PIN.
+    Motor:   as in badge_server.py (IN -> pin 16, GPIO 23).
 
 Setup on the Pi (after badge_server.py's setup):
     pip install bless --break-system-packages
@@ -51,7 +51,7 @@ BATTERY_SERVICE = "0000180f-0000-1000-8000-00805f9b34fb"
 BATTERY_LEVEL = "00002a19-0000-1000-8000-00805f9b34fb"
 
 FIRMWARE = (0, 1)
-BUTTON_PIN = int(os.environ.get("BUTTON_PIN", "17"))
+BUTTON_PIN = int(os.environ.get("BUTTON_PIN", "25"))
 BATTERY_PERCENT = int(os.environ.get("BATTERY_PERCENT", "100"))
 
 SINGLE, DOUBLE, TRIPLE, LONG = 0x01, 0x02, 0x03, 0x04

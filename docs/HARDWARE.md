@@ -33,16 +33,17 @@ Pin numbers are the physical pins on the 2×20 header (pin 1 is the square pad, 
 
 | Part | Wire | Pi pin |
 |---|---|---|
-| Button | one leg | pin 11 (GPIO 17) |
-| Button | other leg | pin 9 (GND) |
-| Motor module | VCC | pin 2 (5 V) |
-| Motor module | GND | pin 6 (GND) |
-| Motor module | IN / SIG | pin 12 (GPIO 18) |
+| Button | one leg, through its resistor (orange) | pin 22 (GPIO 25) |
+| Button | other leg (yellow) | pin 20 (GND) |
+| Motor module | VCC (white) | pin 4 (5 V) |
+| Motor module | GND (black) | pin 6 (GND) |
+| Motor module | IN / SIG (grey) | pin 16 (GPIO 23) |
+| Screen (0.96" OLED) | purple, blue, green, yellow | pins 2 (5 V), 9 (GND), 11 (GPIO 17), 13 (GPIO 27). No code drives it yet |
 | Camera | ribbon | camera connector (contacts face the board) |
 | Microphone | USB | OTG adapter into the port marked **USB**, not PWR |
-| X306 UPS | | mounts under the Zero and powers it; battery in its holder |
+| Power | micro-USB | a USB power bank into the port marked **PWR**. This build does not use the X306 |
 
-The motor module is rated 5 V, so power it from pin 2. Its own driver accepts the Pi's 3.3 V signal on IN.
+The motor module is rated 5 V, so power it from pin 4. Its own driver accepts the Pi's 3.3 V signal on IN.
 On 3.3 V power it may only buzz weakly.
 
 Change the pins with `BUTTON_PIN` and `HAPTIC_PIN` in `/etc/vera-badge.env` if you wire them elsewhere.

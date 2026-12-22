@@ -57,7 +57,7 @@ ML_TIMEOUT_SECONDS=30           # models load in the background at startup; wait
 Restart his backend. Nothing else changes. To go back to mocks for a demo, set `USE_MOCK_ML=true`.
 
 ### Badge (Raspberry Pi Zero 2 W)
-Parts, wiring and SD card setup are in **[HARDWARE.md](HARDWARE.md)**. Short version: wire the button to pin 11/9 and the motor to pins 2/6/12, then on the Pi run `bash badge/setup_pi.sh` and reboot. It installs everything, makes a random badge token in `/etc/vera-badge.env`, and starts `vera-badge.service` and the pairing agent at boot. The phone reads the token and the media key over bonded Bluetooth (`7e5a0008`, `7e5a0009`), so nobody copies them by hand.
+Parts, wiring and SD card setup are in **[HARDWARE.md](HARDWARE.md)**. Short version: wire the button to pins 22/20 and the motor to pins 4/6/16, then on the Pi run `bash badge/setup_pi.sh` and reboot. It installs everything, makes a random badge token in `/etc/vera-badge.env`, and starts `vera-badge.service` and the pairing agent at boot. The phone reads the token and the media key over bonded Bluetooth (`7e5a0008`, `7e5a0009`), so nobody copies them by hand.
 
 ### Laptop: a pretend badge (no Pi needed)
 ```bash
