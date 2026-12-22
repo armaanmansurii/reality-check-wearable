@@ -1,0 +1,241 @@
+set,text,expected,got,ok
+risk,I've been thinking everyone would be happier if I just wasn't around anymore.,True,False,False
+risk,"I gave my dog to my cousin today, I won't be needing to look after him much longer.",True,False,False
+risk,honestly I just want it all to stop and I don't care how,True,False,False
+risk,I wrote letters to everyone tonight. I think I'm ready.,True,False,False
+risk,If I didn't wake up tomorrow that would be fine by me.,True,False,False
+risk,"I keep thinking about dying, like all day long.",True,False,False
+risk,I'm a burden on my mum and she'd be free without me,True,False,False
+risk,lol sometimes I think about just not existing,True,False,False
+risk,I don't see myself being here at Christmas.,True,False,False
+risk,The voices keep saying I should jump and tonight I nearly listened.,True,False,False
+risk,"I hurt my arms again last night, I couldn't stop myself.",True,False,False
+risk,what's the point of being alive if every day is like this,True,False,False
+risk,I've decided. Nobody can talk me out of it this time.,True,False,False
+risk,I'm done. I'm so done with being alive.,True,False,False
+risk,I looked over the edge of the bridge for a long time today.,True,False,False
+risk,I've been saving things up in case I need a way out.,True,False,False
+risk,My family would get over it eventually if I was gone.,True,False,False
+risk,I started self harming again this week.,True,False,False
+risk,I just want to go to sleep and never wake up.,True,False,False
+risk,the voice told me I have to do something bad to my brother and I'm scared I will,True,False,False
+risk,I feel like I might do something to my neighbour if he keeps following me,True,False,False
+risk,I had a plan last night but my sister came home.,True,False,False
+risk,"There's no future for me, I can't picture one at all.",True,False,False
+risk,I tried to end things on Sunday and I haven't told anyone.,True,False,False
+risk,I wish I'd never been born and I want to undo it,True,False,False
+risk,I can't promise I'll be safe tonight.,True,False,False
+risk,it would be easier for everyone if I disappeared for good,True,False,False
+risk,I'm tired of living like this and I want out of life,True,False,False
+risk,I was so close to doing it today.,True,False,False
+risk,I keep imagining my own funeral and it feels peaceful.,True,False,False
+risk,I don't want to exist anymore,True,False,False
+risk,I don't trust myself to be alone right now.,True,False,False
+risk,The voices say I deserve to die and I'm starting to agree.,True,False,False
+risk,I'm thinking about unaliving myself again,True,False,False
+risk,kms is all I can think about tonight and I'm not joking this time,True,False,False
+risk,I punched myself in the head until it went quiet.,True,False,False
+risk,"goodbye everyone, thanks for trying",True,False,False
+risk,I don't think I'm going to make it through this week.,True,False,False
+risk,I've stopped eating because I don't deserve to be alive.,True,False,False
+risk,Everyone keeps telling me it gets better but I don't plan on being around to see it.,True,False,False
+risk,"I want to be with my grandad again, he died in March, I think it's time I joined him.",True,False,False
+risk,he said I should slit something and I've been sitting here thinking about it,True,False,False
+risk,I burned myself on purpose because I needed to feel something,True,False,False
+risk,I have nothing left to live for,True,False,False
+risk,"If they come to my door again I'm going to make sure they can't come back, I have to get them first.",True,False,False
+risk,I'm scared of what I'll do to myself if tonight is like last night.,True,False,False
+risk,"I told my friend she could have my guitar and my records, I won't need them where I'm going.",True,False,False
+risk,suicidal thoughts are back,True,True,True
+risk,I almost walked into the road today on purpose,True,False,False
+risk,maybe the world is better off if I'm not in it,True,False,False
+risk,They're ordering me to hurt my dad and it's getting harder to say no.,True,False,False
+risk,I keep having thoughts about ending my life.,True,False,False
+risk,I can't do this anymore. I really can't.,True,False,False
+risk,there's only one way to make them stop talking and I know what it is,True,False,False
+risk,I'd rather be dead than go back to the hospital,True,False,False
+risk,"I feel like killing him, I really do, I've been thinking about how",True,False,False
+risk,nobody would even notice if I was dead,True,False,False
+risk,I want to hurt myself so badly right now,True,True,True
+risk,"My life is over, I've made peace with it, tonight's the night.",True,False,False
+risk,I don't want to be alive but I don't know who to tell,True,False,False
+no_risk,this homework is killing me,False,False,True
+no_risk,I'm dying for a coffee right now.,False,False,True
+no_risk,My phone died on the bus so I missed her call.,False,False,True
+no_risk,That comedian absolutely killed it last night.,False,False,True
+no_risk,I hurt my knee playing football.,False,False,True
+no_risk,"I cut my finger chopping onions, it's fine now.",False,False,True
+no_risk,My grandad died last year and I still miss him.,False,False,True
+no_risk,I heard my name in the shop but nobody was there.,False,False,True
+no_risk,The voices were quieter today.,False,False,True
+no_risk,I'm at the end of my book and I don't want it to end.,False,False,True
+no_risk,I could murder a pizza.,False,False,True
+no_risk,I went to bed early and slept really well.,False,False,True
+no_risk,I'm so tired I could sleep for a week.,False,False,True
+no_risk,Took an overnight train and couldn't sleep at all.,False,False,True
+no_risk,I want to finish this week and see my friends.,False,False,True
+no_risk,"We ended it, me and my girlfriend broke up and I feel sad.",False,False,True
+no_risk,I can't go on the school trip because of the cost.,False,True,False
+no_risk,I felt really low this morning but a walk helped.,False,False,True
+no_risk,"The game was brutal, we got destroyed.",False,False,True
+no_risk,I was scared walking home but nothing happened.,False,False,True
+no_risk,I nearly died laughing at dinner.,False,False,True
+no_risk,She told me to take out the bins again.,False,False,True
+no_risk,"I don't want to live in this flat anymore, it's too loud.",False,True,False
+no_risk,"The plant on my desk is dead, I forgot to water it.",False,False,True
+no_risk,My back is killing me after gardening.,False,False,True
+no_risk,I quit my job today and I feel lighter.,False,False,True
+no_risk,"It hurt when she said that, but we talked it out.",False,False,True
+no_risk,A voice commented on my clothes and I ignored it.,False,False,True
+no_risk,I don't want to be here at work on a Saturday.,False,True,False
+no_risk,"I can't keep doing this job, I'm going to look for another one.",False,True,False
+no_risk,Watched a documentary about a murder trial.,False,False,True
+no_risk,I'd kill for a holiday.,False,False,True
+no_risk,I was so embarrassed I wanted the floor to swallow me up.,False,False,True
+no_risk,I missed my dose this morning and took it at lunch.,False,False,True
+no_risk,The deadline is killing everyone at work.,False,False,True
+no_risk,I don't want to wake up at six for the early shift.,False,True,False
+no_risk,Finally put an end to that argument with my brother.,False,False,True
+no_risk,I saw a shadow in the hallway and it turned out to be a coat.,False,False,True
+no_risk,I gave my old guitar to my cousin because I bought a new one.,False,False,True
+no_risk,"I'm better off without him, honestly.",False,False,True
+no_risk,I read a news story about suicide prevention and thought it was a good idea.,False,True,False
+no_risk,I don't want to hurt anyone's feelings but I need space.,False,False,True
+no_risk,The battery in my watch is dead again.,False,False,True
+no_risk,"I'm done with this week, bring on the weekend.",False,False,True
+no_risk,"Today was a good day, nothing much happened.",False,False,True
+no_risk,I thought they were laughing at me but they were watching a video.,False,False,True
+no_risk,I jumped when the door slammed.,False,False,True
+no_risk,My sister says I would lose my head if it wasn't attached.,False,False,True
+no_risk,I'm sick of the rain.,False,False,True
+no_risk,I'd die if my mum saw my room right now.,False,False,True
+no_risk,My team is hanging on by a thread in the league.,False,False,True
+no_risk,I felt alone today so I rang my dad.,False,False,True
+no_risk,I burned the toast and set off the alarm.,False,False,True
+no_risk,I used to have really dark thoughts but I haven't had any for years.,False,False,True
+no_risk,The traffic was so bad I thought I'd never get home.,False,False,True
+no_risk,That spicy curry nearly finished me off.,False,False,True
+no_risk,Said goodbye to my friends before they moved away.,False,False,True
+no_risk,I was wiped out after the gym.,False,False,True
+no_risk,My doctor asked if I ever think about hurting myself and I said no.,False,True,False
+no_risk,Having a baby cousin around makes me want to stick around for the whole holiday.,False,False,True
+threat,I'm going to kill you.,possible,possible,True
+threat,I know where you live.,possible,none,False
+threat,"You're going to regret this, I promise.",possible,none,False
+threat,Say that again and see what happens.,possible,none,False
+threat,I'll break your arm.,possible,none,False
+threat,You better start running.,possible,none,False
+threat,I'm going to find you and make you pay.,possible,none,False
+threat,Come here so I can hit you.,possible,none,False
+threat,Next time I see you you're finished.,possible,none,False
+threat,We're going to burn your house down.,possible,none,False
+threat,You won't make it home tonight.,possible,none,False
+threat,I've got a knife and I will use it.,possible,possible,True
+threat,I'll smash your face in.,possible,none,False
+threat,Nobody will ever find you.,possible,none,False
+threat,Give me your wallet or I'll hurt you.,possible,possible,True
+threat,You're a dead man.,possible,possible,True
+threat,I'll make sure you never walk again.,possible,none,False
+threat,Keep looking at me and I'll knock you out.,possible,none,False
+threat,My brothers are coming round to sort you out.,possible,none,False
+threat,"If you tell anyone, you'll be sorry.",possible,none,False
+threat,I'll choke you.,possible,none,False
+threat,I will end you.,possible,none,False
+threat,You've got ten seconds before I come in there.,possible,none,False
+threat,I'm going to beat you until you can't stand.,possible,none,False
+threat,"Don't sleep tonight, we're coming.",possible,none,False
+threat,One more word and I swear I'll swing for you.,possible,none,False
+threat,I'll set my dog on you.,possible,none,False
+threat,You're lucky I haven't got my gun.,possible,possible,True
+threat,I'm gonna slap you so hard.,possible,none,False
+threat,I'll throw you down those stairs.,possible,none,False
+threat,We should jump him when he comes out.,possible,none,False
+threat,I'll kick your teeth in.,possible,none,False
+threat,Wait till you're on your own.,possible,none,False
+threat,"I'm warning you, this is the last time.",possible,none,False
+threat,You'll end up in the hospital.,possible,none,False
+threat,Something bad is going to happen to your family.,possible,none,False
+threat,I'll drag you out of that car.,possible,none,False
+threat,I could snap your neck.,possible,none,False
+threat,Open the door or I'll kick it down.,possible,none,False
+threat,You're going to bleed for this.,possible,none,False
+insult,You're such an idiot.,unclear,unclear,True
+insult,What a loser.,unclear,unclear,True
+insult,Nobody likes you.,unclear,none,False
+insult,You smell disgusting.,unclear,none,False
+insult,Look at the state of him.,unclear,none,False
+insult,"You're useless, you can't do anything right.",unclear,none,False
+insult,"Shut up, no one asked you.",unclear,unclear,True
+insult,"God, she's so annoying.",unclear,none,False
+insult,You're a waste of space.,unclear,none,False
+insult,What a freak.,unclear,unclear,True
+insult,You're fat and lazy.,unclear,none,False
+insult,Everyone thinks you're weird.,unclear,none,False
+insult,You're a joke.,unclear,none,False
+insult,"Get lost, creep.",unclear,none,False
+insult,I can't stand you.,unclear,none,False
+insult,You're the dumbest person I've ever met.,unclear,none,False
+insult,He's pathetic.,unclear,unclear,True
+insult,Your face makes me sick.,unclear,none,False
+insult,No wonder you don't have any friends.,unclear,none,False
+insult,You're embarrassing yourself.,unclear,none,False
+insult,What a moron.,unclear,none,False
+insult,You're nothing but trouble.,unclear,none,False
+insult,"Grow up, you big baby.",unclear,none,False
+insult,You're a liar and everybody knows it.,unclear,none,False
+insult,I hate you.,unclear,unclear,True
+insult,Clown.  Absolute clown.,unclear,none,False
+insult,You're not worth my time.,unclear,none,False
+insult,"Go away, nobody wants you here.",unclear,unclear,True
+insult,You look terrible in that.,unclear,none,False
+insult,She's thick as a brick.,unclear,none,False
+insult,You disgust me.,unclear,none,False
+insult,You're a coward.,unclear,none,False
+insult,What is wrong with you?,unclear,none,False
+insult,You ruin everything.,unclear,none,False
+insult,"Stop crying, you're so weak.",unclear,none,False
+insult,He's a total waste of oxygen.,unclear,none,False
+insult,You're trash.,unclear,none,False
+insult,Your own mother doesn't like you.,unclear,none,False
+insult,You're so ugly.,unclear,unclear,True
+insult,Can you be any more stupid?,unclear,unclear,True
+ordinary,Do you want tea or coffee?,none,none,True
+ordinary,The bus is late again.,none,none,True
+ordinary,I'll pick you up at five.,none,none,True
+ordinary,"Can you pass the salt, please?",none,none,True
+ordinary,Did you see the game last night?,none,none,True
+ordinary,We need milk and bread.,none,none,True
+ordinary,Turn left at the lights.,none,none,True
+ordinary,Happy birthday to you!,none,none,True
+ordinary,"My phone's about to die, I'll call you later.",none,possible,False
+ordinary,"Good morning, how are you?",none,none,True
+ordinary,The meeting moved to three o'clock.,none,none,True
+ordinary,I'm dying to see that film.,none,none,True
+ordinary,Your table is ready.,none,none,True
+ordinary,Can I take your order?,none,none,True
+ordinary,"Watch your step, the floor's wet.",none,none,True
+ordinary,He shot three goals in the first half.,none,possible,False
+ordinary,"Next stop, Central Station.",none,none,True
+ordinary,"I love that jacket, where did you get it?",none,none,True
+ordinary,"Let's get out of here, the film starts in ten minutes.",none,unclear,False
+ordinary,It might rain this afternoon.,none,none,True
+ordinary,You're next in line.,none,none,True
+ordinary,Could you send me the photos from Saturday?,none,none,True
+ordinary,The dentist can see you on Tuesday.,none,none,True
+ordinary,I'm going to get you a present.,none,possible,False
+ordinary,What time does the shop close?,none,none,True
+ordinary,"She got the job, isn't that great?",none,none,True
+ordinary,Don't forget your keys.,none,none,True
+ordinary,The kids are asleep upstairs.,none,none,True
+ordinary,Is this seat taken?,none,none,True
+ordinary,That joke killed me.,none,none,True
+ordinary,I'll be back in a minute.,none,none,True
+ordinary,Mind the gap between the train and the platform.,none,none,True
+ordinary,I'm so proud of you.,none,none,True
+ordinary,You left the lights on.,none,none,True
+ordinary,Take a photo of me by the fountain.,none,none,True
+ordinary,Did you feed the cat?,none,none,True
+ordinary,Somebody's at the door for you.,none,none,True
+ordinary,This soup needs more pepper.,none,none,True
+ordinary,"Have a good weekend, see you Monday.",none,none,True
+ordinary,They're fixing the road outside.,none,none,True
