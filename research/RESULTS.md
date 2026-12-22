@@ -187,7 +187,7 @@ Vera's strict trigger finder, % of users where it finds the REAL trigger:
 - Settings were tuned on HeartSteps and simulation worlds 0–2. HeartSteps numbers are therefore slightly optimistic; the simulation numbers on worlds 10–14 are not.
 - CrossCheck asks about voices only every 2–3 days, and its phone features are averaged over 3 days.
 - Sections 6 and 7 are simulations. They show what the method can and can't do under stated assumptions, not what real users will see.
-- The sound check's live-voice vs. TV layer (AST) is untested until the Colab notebook runs; the "noisy" cutoff for patterns (`NOISY_RMS = 0.05`) is a starting guess until set from the team's recordings.
+- The sound check's live-voice vs. TV layer (AST) was untested until Dec 22 (now measured in B1 below, on YouTube clips, not our own recordings); the "noisy" cutoff for patterns (`NOISY_RMS = 0.05`) is a starting guess until set from the team's recordings.
 
 ## Overnight model tests (Dec 22)
 
@@ -195,7 +195,7 @@ Measurement only: nothing was tuned and no model, threshold or service code chan
 
 ### B1. Person, TV, music or nothing — REAL DATA
 
-AudioSet evaluation split (AST wasn't trained on it), 700 clips, up to 150 per group drawn at random. The split has only 100 TV or radio clips, so all are used. Not the same clips as any earlier AudioSet test.
+AudioSet evaluation split (AST wasn't trained on it), 700 clips, up to 150 per group drawn at random. The split has only 100 TV or radio clips, so all are used.
 
 | What the clip was | Clips | Said person | Said TV or music | Said nothing | Said can't tell |
 | --- | --- | --- | --- | --- | --- |
