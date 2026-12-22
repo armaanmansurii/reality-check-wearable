@@ -1,0 +1,201 @@
+n,endpoint,kind,status,ms,memory_mb
+0,transcribe_reflection,speech,200,917,989
+1,analyze_audio,no speech,200,338,1007
+2,analyze_vision,photo,200,1253,619
+3,transcribe_reflection,speech,200,1060,931
+4,transcribe_reflection,speech,200,933,928
+5,transcribe_reflection,speech,200,1029,854
+6,analyze_vision,photo,200,321,906
+7,analyze_audio,no speech,200,558,967
+8,analyze_audio,speech,200,1811,885
+9,analyze_audio,speech,200,1249,890
+10,analyze_vision,photo,200,257,981
+11,analyze_vision,photo,200,176,1014
+12,transcribe_reflection,speech,200,946,913
+13,transcribe_reflection,speech,200,1019,975
+14,analyze_vision,photo,200,230,1000
+15,analyze_audio,speech,200,1069,1016
+16,analyze_audio,no speech,200,1068,1011
+17,analyze_audio,speech,200,1355,1011
+18,analyze_vision,photo,200,237,1048
+19,transcribe_reflection,speech,200,861,1047
+20,analyze_audio,speech,200,1348,1045
+21,analyze_vision,photo,200,227,1047
+22,analyze_vision,photo,200,154,1048
+23,transcribe_reflection,speech,200,965,1048
+24,transcribe_reflection,speech,200,763,1049
+25,analyze_audio,speech,200,1148,1045
+26,analyze_audio,speech,200,1177,1043
+27,analyze_audio,no speech,200,3320,1041
+28,transcribe_reflection,speech,200,991,1041
+29,analyze_audio,no speech,200,279,1041
+30,transcribe_reflection,speech,200,758,1041
+31,transcribe_reflection,speech,200,791,1041
+32,analyze_audio,speech,200,1388,1039
+33,analyze_vision,photo,200,396,938
+34,analyze_audio,no speech,200,310,938
+35,analyze_audio,no speech,200,275,938
+36,analyze_audio,speech,200,1259,1034
+37,analyze_vision,photo,200,224,1043
+38,transcribe_reflection,speech,200,840,1042
+39,analyze_audio,no speech,200,284,1042
+40,analyze_audio,no speech,200,285,1042
+41,analyze_vision,photo,200,220,1044
+42,analyze_vision,photo,200,157,1044
+43,analyze_audio,speech,200,1269,1035
+44,analyze_audio,speech,200,1199,1032
+45,transcribe_reflection,speech,200,755,1032
+46,analyze_vision,photo,200,231,974
+47,analyze_audio,no speech,200,307,981
+48,analyze_vision,photo,200,161,995
+49,transcribe_reflection,speech,200,880,1012
+50,transcribe_reflection,speech,200,825,1012
+51,analyze_audio,speech,200,1233,1008
+52,analyze_audio,no speech,200,298,1009
+53,analyze_audio,no speech,200,273,1009
+54,analyze_vision,photo,200,211,1017
+55,analyze_audio,no speech,200,276,1017
+56,analyze_audio,no speech,200,1095,1018
+57,analyze_audio,no speech,200,276,1018
+58,analyze_audio,speech,200,1196,1013
+59,analyze_audio,speech,200,1143,1013
+60,analyze_audio,speech,200,1239,1009
+61,analyze_audio,speech,200,2832,1012
+62,transcribe_reflection,speech,200,1167,1012
+63,analyze_vision,photo,200,794,1020
+64,analyze_audio,no speech,200,288,1020
+65,transcribe_reflection,speech,200,942,1020
+66,analyze_vision,photo,200,222,1022
+67,analyze_audio,no speech,200,304,1022
+68,analyze_audio,no speech,200,280,1022
+69,analyze_vision,photo,200,153,1022
+70,analyze_audio,no speech,200,275,1022
+71,analyze_audio,no speech,200,273,1022
+72,transcribe_reflection,speech,200,965,1021
+73,analyze_vision,photo,200,225,1023
+74,analyze_vision,photo,200,169,1023
+75,transcribe_reflection,speech,200,863,1020
+76,transcribe_reflection,speech,200,726,1015
+77,transcribe_reflection,speech,200,842,1011
+78,analyze_audio,speech,200,1243,1017
+79,analyze_audio,speech,200,1333,1012
+80,transcribe_reflection,speech,200,982,1013
+81,analyze_vision,photo,200,225,1021
+82,analyze_audio,no speech,200,290,1021
+83,analyze_audio,speech,200,1150,1021
+84,analyze_vision,photo,200,220,1021
+85,analyze_audio,speech,200,960,1021
+86,analyze_audio,no speech,200,2100,1016
+87,analyze_audio,no speech,200,305,1015
+88,analyze_vision,photo,200,217,1020
+89,analyze_audio,no speech,200,308,1020
+90,analyze_vision,photo,200,325,804
+91,analyze_audio,speech,200,1380,998
+92,analyze_audio,speech,200,3924,983
+93,analyze_audio,speech,200,1258,984
+94,analyze_vision,photo,200,850,1011
+95,analyze_audio,no speech,200,439,1012
+96,analyze_vision,photo,200,201,1024
+97,transcribe_reflection,speech,200,1136,1023
+98,analyze_audio,speech,200,1375,1018
+99,transcribe_reflection,speech,200,1032,1016
+100,analyze_audio,no speech,200,403,1015
+101,analyze_vision,photo,200,644,821
+102,transcribe_reflection,speech,200,962,1011
+103,analyze_vision,photo,200,249,1004
+104,analyze_audio,no speech,200,352,1033
+105,transcribe_reflection,speech,200,778,1031
+106,analyze_audio,speech,200,1339,1026
+107,analyze_audio,no speech,200,5127,942
+108,transcribe_reflection,speech,200,771,943
+109,analyze_audio,no speech,200,1066,943
+110,analyze_audio,speech,200,1187,943
+111,analyze_audio,no speech,200,275,943
+112,analyze_audio,no speech,200,290,943
+113,transcribe_reflection,speech,200,780,943
+114,analyze_audio,speech,200,1396,943
+115,analyze_audio,speech,200,1078,943
+116,transcribe_reflection,speech,200,973,944
+117,transcribe_reflection,speech,200,937,944
+118,analyze_audio,no speech,200,831,944
+119,transcribe_reflection,speech,200,807,945
+120,transcribe_reflection,speech,200,944,945
+121,analyze_audio,no speech,200,1075,945
+122,transcribe_reflection,speech,200,853,945
+123,analyze_audio,no speech,200,1004,945
+124,transcribe_reflection,speech,200,830,945
+125,analyze_audio,speech,200,1321,945
+126,transcribe_reflection,speech,200,819,945
+127,analyze_vision,photo,200,1022,730
+128,analyze_vision,photo,200,200,806
+129,analyze_audio,no speech,200,1113,1008
+130,analyze_audio,speech,200,1120,1003
+131,analyze_audio,no speech,200,308,1005
+132,analyze_vision,photo,200,243,1012
+133,analyze_vision,photo,200,174,1015
+134,analyze_audio,speech,200,1201,1015
+135,analyze_vision,photo,200,235,1018
+136,transcribe_reflection,speech,200,1068,1013
+137,analyze_audio,speech,200,1365,1008
+138,analyze_audio,no speech,200,329,1008
+139,analyze_audio,speech,200,1311,980
+140,analyze_audio,no speech,200,292,980
+141,analyze_audio,speech,200,985,977
+142,analyze_audio,speech,200,1535,976
+143,analyze_vision,photo,200,830,907
+144,analyze_vision,photo,200,177,917
+145,transcribe_reflection,speech,200,1108,1005
+146,analyze_audio,speech,200,1224,931
+147,analyze_audio,speech,200,1252,934
+148,transcribe_reflection,speech,200,892,934
+149,analyze_vision,photo,200,869,952
+150,transcribe_reflection,speech,200,1080,969
+151,analyze_vision,photo,200,236,975
+152,transcribe_reflection,speech,200,900,975
+153,analyze_audio,no speech,200,387,1008
+154,analyze_audio,speech,200,1295,1000
+155,analyze_audio,speech,200,1188,1000
+156,analyze_vision,photo,200,419,973
+157,transcribe_reflection,speech,200,877,949
+158,analyze_audio,speech,200,1416,934
+159,analyze_vision,photo,200,266,1009
+160,analyze_vision,photo,200,181,1035
+161,analyze_audio,speech,200,1007,1034
+162,analyze_audio,speech,200,1227,1027
+163,analyze_vision,photo,200,244,1033
+164,analyze_audio,no speech,200,298,1034
+165,analyze_audio,no speech,200,297,1034
+166,analyze_audio,speech,200,1022,1033
+167,analyze_vision,photo,200,237,1036
+168,analyze_audio,speech,200,1271,1036
+169,analyze_audio,speech,200,1469,1023
+170,analyze_vision,photo,200,290,1010
+171,analyze_audio,no speech,200,331,952
+172,transcribe_reflection,speech,200,1011,924
+173,analyze_vision,photo,200,253,1009
+174,analyze_audio,no speech,200,274,1009
+175,transcribe_reflection,speech,200,924,1009
+176,analyze_audio,speech,200,1153,1001
+177,analyze_audio,no speech,200,382,1001
+178,analyze_audio,no speech,200,559,979
+179,transcribe_reflection,speech,200,950,977
+180,transcribe_reflection,speech,200,956,977
+181,analyze_audio,no speech,200,289,977
+182,analyze_audio,speech,200,1360,978
+183,analyze_audio,speech,200,1108,979
+184,analyze_vision,photo,200,1031,767
+185,analyze_audio,speech,200,1471,976
+186,analyze_audio,no speech,200,309,971
+187,analyze_vision,photo,200,254,1003
+188,analyze_vision,photo,200,154,1006
+189,analyze_audio,no speech,200,2986,1003
+190,transcribe_reflection,speech,200,886,1003
+191,transcribe_reflection,speech,200,812,1003
+192,analyze_vision,photo,200,242,1008
+193,transcribe_reflection,speech,200,898,1008
+194,analyze_audio,no speech,200,282,1007
+195,analyze_audio,no speech,200,270,1007
+196,analyze_vision,photo,200,205,1008
+197,transcribe_reflection,speech,200,754,1009
+198,analyze_vision,photo,200,164,1009
+199,analyze_audio,speech,200,1185,1008

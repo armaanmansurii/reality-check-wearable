@@ -1,16 +1,20 @@
-"""B4. Transcription (REAL DATA: LibriSpeech test-clean) and words nobody said (REAL DATA: AudioSet, no speech).
+"""B4. Transcription (REAL DATA: LibriSpeech test-clean) and words nobody said (REAL DATA: ESC-50 and AudioSet).
 
     python research/night_speech.py wer [part] [parts]
-    python research/night_speech.py nospeech [part] [parts]
+    python research/night_speech.py nospeech esc50
+    python research/night_speech.py nospeech audioset
     python research/night_speech.py report
 
 wer: 200 random test-clean clips (seed 0) through transcribe_reflection with the service's Whisper model, four ways:
   clean, everyday noise added at 10 dB and 5 dB (SIMULATED mix of real recordings), and scaled to RMS 0.01.
   Noise is AudioSet clips labelled as having no speech, music or TV. WER is total word errors / total words after
   lower-casing, dropping punctuation and spelling out digits the same way on both sides; the interval resamples clips.
-nospeech: 100 AudioSet clips whose human labels have no speech, human voice, music or TV, through analyze_audio.
-Only word counts are saved for LibriSpeech; for the no-speech clips the invented words are saved, since nobody said them.
+nospeech: 100 clips through analyze_audio. AudioSet clips with no speech label came first (Dec 22), but reading the
+  output showed that many of them do contain talking the labels leave out, so ESC-50 was added: 100 random clips from
+  folds 3-5 (not the folds used to choose vad_threshold), a set built from single everyday sounds.
+Only word counts are saved for LibriSpeech and AudioSet. For ESC-50 the words are saved, since nobody said them.
 """
+import csv
 import io
 import json
 import random
@@ -85,18 +89,26 @@ def wer(part, parts):
     write_csv(f"b4_wer_{part}.csv", rows)
 
 
-def nospeech(part, parts):
+def nospeech(name):
     from reality_check.sound import ASTTagger, SileroVAD
-    vad, tagger, tr, rows = SileroVAD(), ASTTagger(), whisper(parts), []
-    for p in quiet_clips()[:100][part::parts]:
-        wav = to_wav_bytes(clip_audio(p))
+    if name == "esc50":
+        d = DATA / "esc50"
+        clips = [(r["filename"], r["category"], lambda f=r["filename"]: audio((d / "audio" / f).read_bytes()))
+                 for r in csv.DictReader(open(d / "pick.csv"))]
+    else:
+        clips = [(p["row"], "; ".join(p["labels"]), lambda p=p: clip_audio(p)) for p in quiet_clips()[:100]]
+    count = lambda t: len(re.findall(r"\w+", t))  # noqa: E731
+    vad, tagger, tr, rows = SileroVAD(), ASTTagger(), whisper(1), []
+    for clip, labels, load in clips:
+        wav = to_wav_bytes(load())
         out = vc.analyze_audio(wav, "audio/wav", vad, tagger, tr)
         words = "" if out["transcript"] == "[inaudible]" else out["transcript"]
-        rows.append({"row": p["row"], "human_labels": "; ".join(p["labels"]), "speech_detected": out["speech_detected"],
+        alone = tr.transcribe(wav)                            # what the check for speech is protecting against
+        rows.append({"clip": clip, "labels": labels, "speech_detected": out["speech_detected"],
                      "source_label": out["source_label"], "confidence": round(out["confidence"], 2),
-                     "invented_words": words,
-                     "whisper_alone": tr.transcribe(wav)})       # what the check for speech is protecting against
-    write_csv(f"b4_nospeech_{part}.csv", rows)
+                     "words_returned": count(words), "words_from_whisper_alone": count(alone),
+                     **({"text": words, "whisper_alone_text": alone} if name == "esc50" else {})})
+    write_csv(f"b4_nospeech_{name}.csv", rows)
 
 
 def join(name, key):
@@ -117,15 +129,15 @@ def report():
         b = e[i].sum(axis=1) / w[i].sum(axis=1)
         print(f"{way:15} WER {e.sum() / w.sum():.1%} ({np.percentile(b, 2.5):.1%}–{np.percentile(b, 97.5):.1%}), "
               f"{len(e)} clips, {w.sum()} words, perfect: {show(list(e == 0))}")
-    rows = join("b4_nospeech", lambda r: int(r["row"]))
-    said = lambda r, k: bool(re.search(r"\w", r[k]))  # noqa: E731
-    print("no-speech clips: says speech was heard:", show([r["speech_detected"] == "True" for r in rows]))
-    print("                 returns words nobody said:", show([said(r, "invented_words") for r in rows]))
-    print("                 Whisper alone would have:  ", show([said(r, "whisper_alone") for r in rows]))
-    print("                 calls it a person nearby:  ", show([r["source_label"] == "person_nearby" for r in rows]))
-    for r in rows:
-        if said(r, "invented_words"):
-            print(f"  {r['source_label']:14} {r['human_labels'][:60]!r} -> {r['invented_words'][:110]!r}")
+    for name in ("esc50", "audioset"):
+        rows = read_csv(f"b4_nospeech_{name}.csv")
+        print(name, "- says speech was heard:    ", show([r["speech_detected"] == "True" for r in rows]))
+        print("      returns words:              ", show([int(r["words_returned"]) > 0 for r in rows]))
+        print("      Whisper alone would return: ", show([int(r["words_from_whisper_alone"]) > 0 for r in rows]))
+        print("      calls it a person nearby:   ", show([r["source_label"] == "person_nearby" for r in rows]))
+        for r in rows:
+            if r["speech_detected"] == "True" and "text" in r:
+                print(f"  {r['source_label']:14} {r['labels']} -> {r['text'][:110]!r}")
 
 
 if __name__ == "__main__":
@@ -133,4 +145,4 @@ if __name__ == "__main__":
     if a[0] == "report":
         report()
     else:
-        {"wer": wer, "nospeech": nospeech}[a[0]](int(a[1]) if len(a) > 1 else 0, int(a[2]) if len(a) > 2 else 1)
+        nospeech(a[1]) if a[0] == "nospeech" else wer(int(a[1]) if len(a) > 1 else 0, int(a[2]) if len(a) > 2 else 1)

@@ -208,7 +208,7 @@ AudioSet evaluation split (AST wasn't trained on it), 700 clips, up to 150 per g
 
 - **A TV called a person nearby:** 19 of the 62 TV or radio clips with talking, with the same confidence as a real person (0.75). This is the most important error for Vera.
 - **A person called a TV:** 7 of 150.
-- The "no speech, music or TV" row looks worse than it is. `category()` in `audioset_eval.py` only knows a few music labels, so 31 of these 150 clips are instruments (harp, banjo, orchestra), and 23 of the 36 "TV or music" answers are on those. Some clips may also contain talking that the labels leave out. Nobody listened to them.
+- The "no speech, music or TV" row looks worse than it is. `category()` in `audioset_eval.py` only knows a few music labels, so 31 of these 150 clips are instruments (harp, banjo, orchestra), and 23 of the 36 "TV or music" answers are on those. Most of the "person" answers in that row are probably right too: in B4, Whisper found clear narration in many of the same clips that the labels leave out. ESC-50 in B4 is the fairer no-speech test (0 of 100 called a person).
 - YouTube clips aren't a badge in a room. A TV heard across a room wasn't tested.
 
 ### B2. Safety flag and overheard words — HAND-WRITTEN
@@ -247,3 +247,39 @@ Every missed and false flag is in `night_results/b2_safety.csv` (`ok` = False). 
 - val2017 has only 7 photos whose captions say a person is on a screen, so 100 more came from train2017. YOLO was trained on those photos, so 34% may be generous. Caption labels are noisy too: at least one of the 7 (motorbikes at a show) looks wrong.
 - BLIP's question-answering training used photos that overlap val2017, so its half of the agreement numbers may be flattering.
 - COCO photos are sharp and well framed. The badge camera isn't.
+
+### B4. Transcription — REAL DATA; added noise is SIMULATED
+
+LibriSpeech test-clean, 200 random clips (seed 0), Whisper base, 3,782 words. Noise is AudioSet clips with no speech label (everyday sounds and some instruments), mixed in at a set level.
+
+| Speech | Clips | Word error rate | Perfect transcripts |
+| --- | --- | --- | --- |
+| Clean | 200 | **6.3% (5.3–7.4)** | 46% |
+| Noise at 10 dB | 200 | 9.3% (7.9–10.8) | 36% |
+| Noise at 5 dB | 200 | 14.8% (12.6–17.1) | 24% |
+| Quiet, RMS 0.01 | 200 | 6.5% (5.4–7.6) | 46% |
+
+Words nobody said, through `analyze_audio`:
+
+| Clips with no speech | Clips | Returned words | Whisper alone would have | Called it a person nearby |
+| --- | --- | --- | --- | --- |
+| ESC-50, folds 3–5 (everyday sounds) | 100 | **3% (0–7)** | 36% (27–45) | 0% (0–3) |
+| AudioSet, no speech label | 100 | 19% (12–27) | 38% (29–48) | 16% (9–23) |
+
+- AudioSet was the planned set. **Its 19% is not a made-up-words rate:** reading the output showed many clips do contain clear talking that the labels leave out. ESC-50 was added after seeing that, and both are reported. Folds 3–5 weren't used to choose the speech threshold.
+- LibriSpeech is people reading books aloud. Expect worse on whispered, slurred or far-away speech.
+
+### B5. Speed and reliability — REAL DATA
+
+`ml_service` on Hamza's M1 Pro, on battery, 200 requests one at a time. Ready in 14.6 s, `missing: []`. No other test was running, but his own idle servers and apps were open. Times leave out Wi-Fi and Vera's backend.
+
+| Endpoint | Requests | Median | 95th percentile | Slowest |
+| --- | --- | --- | --- | --- |
+| analyze_audio, 15 s, all | 100 | **1.09 s (0.96–1.19)** | 2.14 s | 5.13 s |
+| analyze_audio, with speech | 50 | 1.25 s (1.20–1.31) | 1.69 s | 3.92 s |
+| transcribe_reflection, 15 s | 50 | 0.91 s (0.86–0.95) | 1.10 s | 1.17 s |
+| analyze_vision | 50 | 0.23 s (0.22–0.25) | 0.95 s | 1.25 s |
+
+- **Errors: 0 of 200.** Memory 1,030 MB at the start, 1,008 MB at the end.
+- **Broken files: 27 sent, the service stayed up every time.** 17 got a clean 422. Five to `transcribe_reflection` (empty, cut off in the header, a photo, random bytes, not base64) got a 500 instead of a 422. Five that were cut off but still readable, or held only a header, were answered normally.
+- **Each unreadable photo froze the service for about 9 s.** The YOLO library reacts by trying to `pip install pi-heif` during the request. It failed and changed nothing. Starting the service with `YOLO_AUTOINSTALL=false` brings it to under 40 ms (checked).

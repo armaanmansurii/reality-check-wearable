@@ -1,0 +1,101 @@
+clip,labels,speech_detected,source_label,confidence,words_returned,words_from_whisper_alone
+11,Reversing beeps; Truck; Vehicle,False,none,0.85,0,0
+229,"Engine knocking; Motorcycle; Biting; Accelerating, revving, vroom",False,none,0.85,0,0
+255,Harp; Pizzicato,False,radio_music,0.74,0,0
+620,"Marimba, xylophone; Glockenspiel; Mallet percussion",True,radio_music,0.67,7,7
+1000,Arrow,False,none,0.85,0,9
+1010,Eruption,False,none,0.85,0,0
+1059,Rain; Thunderstorm; Thunder,False,none,0.85,0,0
+1064,Computer keyboard; Typing,False,none,0.85,0,5
+1070,"Wail, moan",False,none,0.85,0,1
+1234,Vacuum cleaner,False,none,0.85,0,0
+1402,Static,False,none,0.85,0,0
+1437,Car passing by,False,radio_music,0.71,0,0
+1602,Cowbell,False,radio_music,0.71,0,0
+1615,Hammer,False,none,0.85,0,0
+1834,"Gunshot, gunfire; Artillery fire",True,person_nearby,0.75,11,11
+1836,"Aircraft engine; Vehicle; Fixed-wing aircraft, airplane; Aircraft",False,none,0.85,0,0
+1851,Heavy engine (low frequency),False,none,0.85,0,0
+1912,Singing bowl,False,none,0.85,0,0
+1930,Chopping (food),False,none,0.85,0,1
+1946,Chirp tone,False,none,0.85,0,3
+2129,Rustle,True,person_nearby,0.75,24,24
+2140,"Chuckle, chortle",True,person_nearby,0.6,2,5
+2230,Hammer,False,none,0.85,0,9
+2245,"Rodents, rats, mice",False,none,0.85,0,0
+2258,Banjo; Ukulele,False,radio_music,0.88,0,0
+2712,Clang,False,radio_music,0.69,0,1
+3554,Spray,False,none,0.85,0,0
+3557,Chirp tone,False,none,0.85,0,0
+3701,Crushing,True,person_nearby,0.75,6,5
+3726,Electronic tuner,False,radio_music,0.75,0,0
+3815,"Cat; Domestic animals, pets; Meow; Caterwaul; Animal; Inside, small room",False,none,0.85,0,3
+3855,Sidetone,False,none,0.85,0,0
+3868,Gong,False,none,0.85,0,0
+3934,Vehicle; Helicopter; Aircraft,False,none,0.85,0,0
+3966,Wood block; Drum; Drum roll; Percussion,False,radio_music,0.88,0,1
+3969,Door; Sliding door,False,none,0.85,0,12
+4105,Clicking,True,person_nearby,0.75,27,27
+4128,Siren; Civil defense siren,False,none,0.85,0,23
+4147,Snicker,True,person_nearby,0.75,28,28
+4523,Static,False,none,0.85,0,0
+4525,"Gunshot, gunfire; Cap gun",True,person_nearby,0.75,18,18
+4613,Wild animals; Roar; Animal,False,none,0.7,0,0
+4669,"Fire engine, fire truck (siren); Emergency vehicle; Siren",False,none,0.7,0,13
+4837,Brass instrument; French horn; Trombone; Trumpet,False,radio_music,0.76,0,0
+5170,Organ; Electronic organ,False,radio_music,0.78,0,0
+5190,"Railroad car, train wagon; Train horn; Rail transport; Train",False,none,0.85,0,16
+5453,Cello; Double bass; Bowed string instrument,False,radio_music,0.71,0,0
+5627,"Sliding door; Power windows, electric windows; Vehicle",False,none,0.85,0,0
+6120,Rain; Thunderstorm; Thunder; Rain on surface,False,none,0.85,0,0
+6124,Siren; Civil defense siren,False,none,0.85,0,0
+6126,"Bird; Bird vocalization, bird call, bird song; Insect; Chirp, tweet; Cricket",False,none,0.85,0,0
+6306,"Field recording; Inside, large room or hall",False,none,0.85,0,0
+6307,"Bird; Turkey; Bird vocalization, bird call, bird song; Fowl; Gobble",True,person_nearby,0.6,14,9
+6751,Snicker; Baby laughter,True,person_nearby,0.6,1,1
+6760,"Cat; Domestic animals, pets; Meow; Caterwaul; Animal",False,none,0.85,0,0
+6803,String section,False,radio_music,0.85,0,0
+7315,Grunt,False,none,0.85,0,0
+7341,Steam; Hiss,False,none,0.85,0,0
+7499,Orchestra,False,radio_music,0.8,0,0
+7500,Computer keyboard; Typing,False,none,0.85,0,0
+7716,Splinter; Wood,False,none,0.85,0,6
+7784,"Fire engine, fire truck (siren); Emergency vehicle; Siren",False,none,0.85,0,1
+7917,Dial tone,False,none,0.85,0,0
+7923,"Wind instrument, woodwind instrument; Flute",False,radio_music,0.89,0,0
+8002,Blender,True,person_nearby,0.6,7,7
+8038,Alarm,False,none,0.85,0,0
+8154,Church bell,True,person_nearby,0.6,3,3
+8604,Water; Car passing by,True,unknown,0.4,2,6
+8700,Environmental noise,False,radio_music,0.7,0,0
+8704,Skateboard,True,radio_music,0.73,22,22
+9726,Cacophony; White noise,False,none,0.85,0,1
+9747,Vehicle; Air brake; Car,False,none,0.85,0,0
+9775,Air conditioning,False,none,0.85,0,0
+10125,"Wind instrument, woodwind instrument; Flute",False,radio_music,0.87,0,0
+10155,Pig; Squeal; Animal; Oink,False,none,0.7,0,0
+10322,"Wind instrument, woodwind instrument; Shofar",False,none,0.85,0,0
+10419,Chop,True,person_nearby,0.6,18,18
+10705,Shuffling cards,False,none,0.85,0,2
+10841,Accordion,False,radio_music,0.89,0,0
+10862,Church bell,False,none,0.7,0,0
+11505,Coin (dropping),False,none,0.85,0,0
+11818,"Wind instrument, woodwind instrument; Shofar",False,none,0.85,0,0
+12411,Crowd; Cheering; Children shouting,True,person_nearby,0.75,24,24
+12419,Tabla; Drum; Percussion,True,unknown,0.4,0,0
+12422,Crushing,True,person_nearby,0.75,26,26
+12638,Crack,False,none,0.85,0,0
+12663,Organ; Electronic organ,False,radio_music,0.87,0,0
+13417,Crushing,False,none,0.85,0,1
+13429,"Insect; Mosquito; Fly, housefly",False,none,0.85,0,0
+13444,"Insect; Mosquito; Fly, housefly",False,none,0.85,0,0
+15301,Harpsichord; Keyboard (musical),False,radio_music,0.7,0,0
+15305,Tuning fork,False,none,0.7,0,0
+15330,Patter,True,person_nearby,0.75,23,23
+15356,"Motor vehicle (road); Vibration; Engine; Idling; Accelerating, revving, vroom; Vehicle",False,none,0.85,0,0
+15637,Brass instrument; Saxophone,False,radio_music,0.9,0,0
+15724,Accordion,False,radio_music,0.83,0,0
+15729,"Heart sounds, heartbeat; Throbbing",False,none,0.85,0,0
+15735,"Bird vocalization, bird call, bird song; Coo; Squawk; Pigeon, dove",False,none,0.85,0,0
+15772,Crowd; Cheering; Children shouting,False,radio_music,0.77,0,3
+15910,Purr,True,person_nearby,0.6,26,26

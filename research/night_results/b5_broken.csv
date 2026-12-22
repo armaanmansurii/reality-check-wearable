@@ -1,0 +1,28 @@
+endpoint,sent,status,ms,still_up,reply
+analyze_audio,empty,422,3,True,"{""detail"":""couldn't read the audio""}"
+analyze_audio,header only,200,1,True,"{""speech_detected"":false,""transcript"":"""",""source_label"":""unknown"",""own_voice"":false,""confidence"":0.2}"
+analyze_audio,cut inside the header,422,1,True,"{""detail"":""couldn't read the audio""}"
+analyze_audio,cut in half,200,751,True,"{""speech_detected"":true,""transcript"":""Anyone in the room could get out? Yes, sir. Yes, the character which your royal highness assumed..."",""source_label"":""perso"
+analyze_audio,cut mid-sample,422,2,True,"{""detail"":""couldn't read the audio""}"
+analyze_audio,a photo instead,422,3,True,"{""detail"":""couldn't read the audio""}"
+analyze_audio,a photo labelled m4a,422,53,True,"{""detail"":""couldn't decode audio/m4a (install ffmpeg, or send audio/wav)""}"
+analyze_audio,random bytes,422,2,True,"{""detail"":""couldn't read the audio""}"
+analyze_audio,not base64,422,1,True,"{""detail"":""couldn't read the audio""}"
+analyze_audio,no file at all,422,1,True,"{""detail"":""missing audio_b64""}"
+transcribe_reflection,empty,500,43,True,Internal Server Error
+transcribe_reflection,header only,200,51,True,"{""text"":""""}"
+transcribe_reflection,cut inside the header,500,44,True,Internal Server Error
+transcribe_reflection,cut in half,200,504,True,"{""text"":""Anyone in the room could get out? Yes, sir. Yes, the character which your royal highness assumed...""}"
+transcribe_reflection,cut mid-sample,200,508,True,"{""text"":""Anyone in the room could get out? Yes, sir. Yes, the character which your royal highness assumed...""}"
+transcribe_reflection,a photo instead,500,57,True,Internal Server Error
+transcribe_reflection,a photo labelled m4a,422,48,True,"{""detail"":""couldn't decode audio/m4a (install ffmpeg, or send audio/wav)""}"
+transcribe_reflection,random bytes,500,47,True,Internal Server Error
+transcribe_reflection,not base64,500,45,True,Internal Server Error
+transcribe_reflection,no file at all,422,1,True,"{""detail"":""missing audio_b64""}"
+analyze_vision,empty,422,9490,True,"{""detail"":""couldn't read the image""}"
+analyze_vision,cut in half,422,4,True,"{""detail"":""couldn't read the image""}"
+analyze_vision,cut inside the header,422,8774,True,"{""detail"":""couldn't read the image""}"
+analyze_vision,sound instead,422,8951,True,"{""detail"":""couldn't read the image""}"
+analyze_vision,random bytes,422,8970,True,"{""detail"":""couldn't read the image""}"
+analyze_vision,not base64,422,8881,True,"{""detail"":""couldn't read the image""}"
+analyze_vision,no file at all,422,3,True,"{""detail"":""missing image_b64""}"

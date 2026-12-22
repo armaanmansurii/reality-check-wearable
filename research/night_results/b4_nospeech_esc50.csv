@@ -1,0 +1,101 @@
+clip,labels,speech_detected,source_label,confidence,words_returned,words_from_whisper_alone,text,whisper_alone_text
+3-144259-A-29.wav,drinking_sipping,False,none,0.85,0,21,,I'm gonna have to eat it. I'm gonna have to eat it. I'm gonna have to eat it.
+4-117627-A-25.wav,footsteps,False,none,0.85,0,9,,I'm giving away all of thatHere I am!
+5-248341-B-6.wav,hen,True,unknown,0.4,0,0,,
+5-234879-B-1.wav,rooster,False,none,0.85,0,1,,schrummmmm
+5-194533-A-21.wav,sneezing,False,none,0.85,0,2,,Ko-zu
+5-160614-D-48.wav,fireworks,False,none,0.85,0,0,,
+5-117120-A-42.wav,siren,False,none,0.85,0,1,,Whaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaatchyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyhhhh
+3-51731-A-42.wav,siren,False,none,0.85,0,0,,
+4-156227-A-9.wav,crow,False,none,0.85,0,5,,Wee wee wee wee wee
+5-208810-A-11.wav,sea_waves,False,none,0.85,0,1,,BRAND
+3-124958-A-28.wav,snoring,False,none,0.85,0,0,,
+4-218199-D-35.wav,washing_machine,False,none,0.85,0,0,,
+5-188606-A-33.wav,door_wood_creaks,False,none,0.85,0,1,,Mm.
+5-194899-D-3.wav,cow,False,none,0.85,0,12,,Shaan Yaaaaahhhh The hundred-fifty How many sean 2 Still isอน Stź
+4-169726-A-24.wav,coughing,False,none,0.85,0,1,,Oh
+4-175845-A-43.wav,car_horn,False,none,0.85,0,2,,Bye bye!
+5-187201-A-4.wav,frog,False,none,0.85,0,0,,
+4-133895-A-7.wav,insects,True,unknown,0.4,4,6,"Thanks for the patience,",I'm the one who died.
+4-121532-A-42.wav,siren,False,none,0.85,0,0,,
+5-204352-A-13.wav,crickets,False,none,0.85,0,0,,
+5-253094-B-49.wav,hand_saw,False,none,0.85,0,0,,
+3-197435-A-22.wav,clapping,False,none,0.85,0,0,,
+3-158056-B-31.wav,mouse_click,False,none,0.85,0,0,,
+4-184434-A-21.wav,sneezing,False,none,0.7,0,2,,against these
+4-182314-B-7.wav,insects,False,none,0.85,0,0,,
+5-133989-A-42.wav,siren,False,none,0.85,0,0,,
+4-164064-C-1.wav,rooster,False,none,0.85,0,1,,income
+4-195707-A-13.wav,crickets,False,none,0.85,0,0,,
+3-144891-A-19.wav,thunderstorm,False,none,0.85,0,0,,
+5-156026-A-4.wav,frog,False,none,0.85,0,0,,
+3-127890-A-9.wav,crow,False,none,0.85,0,0,,
+5-223103-A-31.wav,mouse_click,False,none,0.85,0,0,,
+4-145081-A-9.wav,crow,False,none,0.85,0,0,,
+4-161105-B-47.wav,airplane,False,none,0.85,0,0,,
+5-160614-E-48.wav,fireworks,False,none,0.85,0,32,,"So often we often ride engine cars, so I can be done with an engine and say hi to people and feel the responsibility of doing a first round of pelo engine."
+4-181563-A-12.wav,crackling_fire,False,none,0.85,0,0,,
+3-181132-A-14.wav,chirping_birds,False,none,0.85,0,0,,
+3-51909-A-42.wav,siren,False,none,0.85,0,0,,
+5-103420-A-2.wav,pig,False,none,0.85,0,0,,
+3-166324-A-15.wav,water_drops,False,none,0.85,0,0,,
+3-152997-A-26.wav,laughing,False,none,0.85,0,4,,But I am Baideng
+4-99644-A-4.wav,frog,False,none,0.7,0,0,,
+4-210000-A-23.wav,breathing,False,none,0.85,0,0,,
+3-104958-A-12.wav,crackling_fire,False,none,0.85,0,0,,
+4-188293-A-15.wav,water_drops,False,none,0.85,0,0,,
+4-250869-B-2.wav,pig,False,none,0.85,0,0,,
+5-261433-A-15.wav,water_drops,False,none,0.85,0,0,,
+4-189832-A-22.wav,clapping,False,none,0.85,0,0,,
+5-200334-B-1.wav,rooster,False,none,0.85,0,1,,W牙!
+5-197121-B-45.wav,train,False,none,0.85,0,0,,
+3-164594-A-15.wav,water_drops,False,none,0.85,0,6,,And let's keep this going!
+5-61635-A-8.wav,sheep,False,none,0.7,0,0,,
+4-188703-D-8.wav,sheep,True,unknown,0.4,1,1,her,Berdoc!
+3-116135-A-1.wav,rooster,False,none,0.85,0,0,,
+4-171207-A-12.wav,crackling_fire,False,none,0.85,0,0,,
+4-165845-B-45.wav,train,False,none,0.85,0,0,,
+3-131943-A-37.wav,clock_alarm,False,none,0.85,0,0,,
+4-145006-A-18.wav,toilet_flush,False,none,0.7,0,0,,
+4-167642-A-21.wav,sneezing,False,none,0.85,0,1,,Ahhhh
+4-204121-A-39.wav,glass_breaking,False,none,0.85,0,4,,all of these are
+4-198360-B-49.wav,hand_saw,False,none,0.85,0,0,,
+4-132810-A-26.wav,laughing,False,none,0.85,0,1,,e!!!!!
+4-170247-A-12.wav,crackling_fire,False,none,0.85,0,0,,
+4-181955-B-3.wav,cow,False,none,0.85,0,0,,
+5-205090-A-32.wav,keyboard_typing,False,none,0.85,0,0,,
+5-233019-A-31.wav,mouse_click,False,none,0.85,0,0,,
+5-172299-A-5.wav,cat,False,none,0.85,0,3,,NOOOOO NOOOOO NOOOOO
+3-145774-A-12.wav,crackling_fire,False,none,0.85,0,0,,
+5-210540-A-13.wav,crickets,False,none,0.85,0,0,,
+3-159346-A-36.wav,vacuum_cleaner,False,none,0.85,0,0,,
+4-133047-B-5.wav,cat,False,none,0.85,0,4,,Ah! Ah! Ah! Ah!
+4-183992-A-0.wav,dog,False,none,0.85,0,5,,"No, no, no. No, no."
+4-192236-A-0.wav,dog,False,none,0.85,0,6,,Buh-buh-buh! Buh-buh-buh!
+3-98869-A-46.wav,church_bells,False,none,0.85,0,0,,
+3-148932-A-34.wav,can_opening,False,none,0.85,0,0,,
+5-263831-B-6.wav,hen,False,none,0.85,0,0,,
+3-70962-A-4.wav,frog,False,none,0.85,0,0,,
+3-163607-B-13.wav,crickets,False,none,0.85,0,0,,
+4-250864-A-8.wav,sheep,False,none,0.85,0,5,,Yeah! Yeah! Yeah! Yeah! Yeah!
+4-119648-D-48.wav,fireworks,False,none,0.85,0,1,,The
+4-164243-A-26.wav,laughing,True,unknown,0.4,1,2,wという,you feas
+3-135469-A-35.wav,washing_machine,False,none,0.85,0,0,,
+4-189828-A-22.wav,clapping,False,none,0.85,0,2,,Thank you.
+5-185579-A-41.wav,chainsaw,False,none,0.85,0,0,,
+4-175846-A-43.wav,car_horn,False,none,0.85,0,1,,by
+5-218196-A-27.wav,brushing_teeth,False,none,0.85,0,0,,
+4-181035-A-38.wav,clock_tick,False,none,0.85,0,1,,Leon
+4-161100-A-47.wav,airplane,False,none,0.85,0,0,,
+5-232802-A-31.wav,mouse_click,False,none,0.85,0,0,,...
+4-198962-A-25.wav,footsteps,False,none,0.85,0,0,,
+4-102844-C-49.wav,hand_saw,False,none,0.7,0,0,,
+3-102583-B-49.wav,hand_saw,False,none,0.85,0,0,,
+4-191015-A-43.wav,car_horn,False,none,0.85,0,0,,
+4-182395-A-0.wav,dog,False,none,0.7,0,1,,WAH!
+4-165791-A-45.wav,train,False,none,0.85,0,0,,
+5-237499-A-4.wav,frog,False,none,0.7,0,4,,Here. Here. Here. Here.
+5-220955-A-40.wav,helicopter,False,none,0.85,0,0,,
+3-124600-A-19.wav,thunderstorm,False,none,0.85,0,0,,
+3-146972-A-5.wav,cat,False,none,0.85,0,1,,̱iceswholeḎ
+4-169127-A-41.wav,chainsaw,False,none,0.85,0,1,,Oh
