@@ -38,7 +38,8 @@ Pin numbers are the physical pins on the 2×20 header (pin 1 is the square pad, 
 | Motor module | VCC (white) | pin 4 (5 V) |
 | Motor module | GND (black) | pin 6 (GND) |
 | Motor module | IN / SIG (grey) | pin 16 (GPIO 23) |
-| Screen (0.96" OLED) | purple, blue, green, yellow | pins 2 (5 V), 9 (GND), 11 (GPIO 17), 13 (GPIO 27). No code drives it yet |
+| Screen (0.96" OLED) | VCC | pin 1 (3.3 V). Wired to pin 2 (5 V) at first; some of these screens pass that on to the data pins, which only take 3.3 V |
+| Screen (0.96" OLED) | GND, SCL, SDA | pins 9 (GND), 11 (GPIO 17), 13 (GPIO 27). Driven by `badge/badge_screen.py` |
 | Camera | ribbon | camera connector (contacts face the board) |
 | Microphone | USB | OTG adapter into the port marked **USB**, not PWR |
 | Power | micro-USB | a USB power bank into the port marked **PWR**. This build does not use the X306 |

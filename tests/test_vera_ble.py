@@ -54,7 +54,7 @@ def test_seq_wraps():
 
 
 def test_haptic_presets_and_custom():
-    assert vb.parse_haptic(b"\x01") == [60]
+    assert vb.parse_haptic(b"\x01") == [200]
     assert vb.parse_haptic(b"\x04") == [150, 150, 150, 150, 150]
     assert vb.parse_haptic(bytes.fromhex("FF020F0F")) == [150, 150, 150]          # spec example
     assert vb.parse_haptic(bytes.fromhex("FF09FF01")) == [800, 30] * 4 + [800]      # clamped
@@ -100,7 +100,7 @@ def test_badge_glue_notifies_and_buzzes():
     b = vb.Badge(motor, has_mic=True, has_camera=True, media_url="http://10.0.0.5:8001")
     b.server, b.loop = FakeServer(), FakeLoop()
     b.fire([vb.SINGLE, vb.DOUBLE])
-    assert motor.played == [[60], [60]] and b.seq == 2
+    assert motor.played == [[200], [200]] and b.seq == 2
     assert b.values[vb.BUTTON_EVENT][:4] == bytes([1, vb.DOUBLE, 1, 0])
     assert b.server.updates == [(vb.SERVICE, vb.BUTTON_EVENT)] * 2
     b.on_write(Char(vb.HAPTIC_CMD), bytearray(b"\x03"))

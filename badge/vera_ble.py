@@ -20,6 +20,7 @@ mic are opened once. Use --ble-only for button + motor only (no camera or mic ne
 Wiring:
     Button:  one leg -> Pi pin 22 (GPIO 25), other leg -> Pi pin 20 (GND). Internal pull-up; change with BUTTON_PIN.
     Motor:   as in badge_server.py (IN -> pin 16, GPIO 23).
+    Screen:  optional, see badge_screen.py (SDA -> pin 13, SCL -> pin 11).
 
 Setup on the Pi (after badge_server.py's setup):
     pip install bless --break-system-packages
@@ -55,11 +56,12 @@ BUTTON_PIN = int(os.environ.get("BUTTON_PIN", "25"))
 BATTERY_PERCENT = int(os.environ.get("BATTERY_PERCENT", "100"))
 
 SINGLE, DOUBLE, TRIPLE, LONG = 0x01, 0x02, 0x03, 0x04
+SCREEN_KIND = {SINGLE: "single", DOUBLE: "double", TRIPLE: "triple", LONG: "long"}
 
 # Preset haptics from the spec, as [buzz, pause, buzz, ...] in ms
 HAPTIC_PRESETS = {
-    0x01: [60],                          # press acknowledged
-    0x02: [400],                         # check-in: nothing picked up
+    0x01: [200],                         # press acknowledged (60 ms barely got the motor spinning)
+    0x02: [200],                         # check-in: nothing picked up
     0x03: [150, 150, 150],               # speech picked up, source identified
     0x04: [150, 150, 150, 150, 150],     # unclear, look at the phone
     0x05: [80, 120, 80],                 # double tap confirmed
@@ -161,8 +163,10 @@ def local_ip():
 # ---------------------------------------------------------------- Bluetooth glue (Pi only)
 
 class Badge:
-    def __init__(self, motor, has_mic, has_camera, media_url="", media_token="", media_key=b"", media_port=None):
+    def __init__(self, motor, has_mic, has_camera, media_url="", media_token="", media_key=b"", media_port=None,
+                 screen=None):
         self.motor = motor
+        self.screen = screen
         # With a port, the Media URL is worked out at each read: at boot the Wi-Fi may not have an address yet,
         # and the router can hand out a new one later.
         self.media_port = media_port
@@ -192,6 +196,15 @@ class Badge:
             data = button_event(code, self.seq, self.now_ms())
             self.seq = (self.seq + 1) & 0xFFFF
             self.loop.call_soon_threadsafe(self.notify, BUTTON_EVENT, data)
+            if self.screen:
+                self.screen.show(SCREEN_KIND[code] if self.phone_listening() else "no_phone")
+
+    def phone_listening(self):
+        """True while a phone has asked to be told about presses. Without one, nothing happens after a press."""
+        try:
+            return any(str(u).lower() == BUTTON_EVENT for u in self.server.app.subscribed_characteristics)
+        except AttributeError:
+            return False
 
     def notify(self, uuid, data):
         self.values[uuid] = bytearray(data)
@@ -257,6 +270,7 @@ def main():
     args = ap.parse_args()
 
     import badge_server as bs
+    from badge_screen import BadgeScreen, Oled
     from gpiozero import Button, DigitalOutputDevice
 
     if args.ble_only:
@@ -272,7 +286,7 @@ def main():
 
     badge = Badge(motor, has_mic=has_media, has_camera=has_media,
                   media_token=bs.TOKEN if has_media else "", media_key=bs.MEDIA_KEY if has_media else b"",
-                  media_port=bs.PORT if has_media else None)
+                  media_port=bs.PORT if has_media else None, screen=BadgeScreen(Oled()).begin())
     button = Button(BUTTON_PIN, pull_up=True, bounce_time=0.03)
     button.when_pressed = badge.on_press
     button.when_released = badge.on_release
