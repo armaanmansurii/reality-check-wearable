@@ -14,7 +14,7 @@ Optional:
     ZERO_SHOT=1          also run a small zero-shot text model for analyze_context (on top of the word rules)
     VERA_DATA_DIR=...    where a single-user voiceprint lives (voiceprint.json). The Vera app sends each user's
                          voiceprint with the request instead, so this is only a fallback.
-    WHISPER_MODEL=base   Whisper size (tiny/base/small)
+    WHISPER_MODEL=small  Whisper size (tiny/base/small). Small is the default: fewer wrong words in echoey rooms
     WARMUP=0             (or ML_WARMUP=0) skip loading and warming every model at startup (on by default: the service only
                          starts answering once every model has run once, so no request pays the cold start)
 
@@ -31,6 +31,8 @@ import threading
 import time
 from contextlib import asynccontextmanager
 from pathlib import Path
+
+os.environ["YOLO_AUTOINSTALL"] = "false"   # never pip install anything while answering a request (see detector.py)
 
 import numpy as np
 
@@ -95,7 +97,7 @@ class Models:
             from reality_check.fakes import FakeTranscriber
             return FakeTranscriber("Do you want to grab lunch after this?")
         from reality_check.speech import Transcriber
-        return Transcriber(os.environ.get("WHISPER_MODEL", "base"))
+        return Transcriber(os.environ.get("WHISPER_MODEL", "small"))
 
     def _load_detector(self):
         if FAKE:

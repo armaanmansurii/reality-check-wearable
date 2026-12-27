@@ -180,3 +180,31 @@ def test_voice_endpoints(client):
     assert ok.status_code == 200 and client.get("/api/voice").json() == {"enrolled": True}
     client.delete("/api/my-data")
     assert client.get("/api/voice").json() == {"enrolled": False}
+
+
+# ---------------------------------------------------------------- 15 s clips: AST must hear the newest sound too
+
+def test_tagger_windows_cover_the_whole_clip_and_end_at_the_newest_sound():
+    from reality_check.sound import AST_WINDOW, tagger_windows
+    x = np.arange(15 * SR)
+    parts = tagger_windows(x)
+    assert len(parts) == 2 and all(len(p) == AST_WINDOW for p in parts)
+    assert parts[0][0] == 0 and parts[-1][-1] == x[-1]
+    assert set(np.concatenate(parts)) == set(x)
+    assert len(tagger_windows(x[:10 * SR])) == 1                       # short clips are scored once, as before
+    long = np.arange(40 * SR)
+    assert set(np.concatenate(tagger_windows(long))) == set(long)
+
+
+@pytest.mark.parametrize("start_s", [0, 4, 10])
+def test_a_tv_heard_in_only_part_of_the_clip_is_still_noticed(start_s):
+    from reality_check.sound import AST_WINDOW, ASTTagger
+    tagger = ASTTagger.__new__(ASTTagger)                              # no model: a loud part stands in for a TV
+
+    def one(x):
+        x = x[:AST_WINDOW]                                             # the real model drops the rest
+        return {"Television": 0.9 if np.abs(x).max() > 0.5 else 0.0, "Speech": 0.8}
+    tagger._scores_one = one
+    x = np.zeros(15 * SR, np.float32)
+    x[start_s * SR:(start_s + 5) * SR] = 1.0
+    assert group_scores(tagger.scores(x))["tv"] == 0.9

@@ -348,3 +348,16 @@ def test_fake_badge_serves_a_wav_file_and_a_frame(tmp_path, monkeypatch):
     with wave.open(io.BytesIO(audio.wav_bytes())) as w:
         assert w.getframerate() == 16000 and w.getnframes() == 16000 * 3
     motor.play([0])
+
+
+@pytest.mark.parametrize("rate", [44100, 48000])
+def test_mic_sound_is_filtered_before_it_is_converted(rate):
+    def level(freq):
+        a = badge_server.RollingAudio(sample_rate=16000, seconds=4)
+        x = (np.sin(2 * np.pi * freq * np.arange(rate * 2) / rate) * 10000).astype(np.int16)
+        for i in range(0, len(x), 512):                                # small blocks, the way the mic sends them
+            a.add(x[i:i + 512], from_rate=rate)
+        y = a.buf[-a.filled:].astype(float)[2000:]
+        return np.sqrt((y ** 2).mean()) / (10000 / np.sqrt(2))
+    assert level(11000) < 0.01 and level(9000) < 0.01                  # used to fold down onto speech
+    assert level(440) > 0.98 and level(3000) > 0.95 and level(5000) > 0.93

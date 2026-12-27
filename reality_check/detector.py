@@ -4,6 +4,7 @@ Finds every person and every screen (TV, laptop, phone). A person whose box sits
 screen's box is counted as "on a screen". Also reports how tall the tallest real person is as a
 share of the photo's height, for the distance check.
 """
+import os
 
 SCREEN_LABELS = {"tv", "laptop", "cell phone"}
 
@@ -31,6 +32,8 @@ def summarize(detections, image_height, screen_overlap):
 
 class PeopleScreenDetector:
     def __init__(self, weights="yolo11s.pt", confidence=0.35, screen_overlap=0.8):
+        # Without this, ultralytics answers an unreadable photo by trying to pip install a package mid-request (~9 s).
+        os.environ["YOLO_AUTOINSTALL"] = "false"  # read when ultralytics is first imported
         from ultralytics import YOLO
         self.model = YOLO(weights)
         self.confidence = confidence

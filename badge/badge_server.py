@@ -102,6 +102,14 @@ class HapticMotor:
                 self.off()
 
 
+def low_pass(from_rate, cutoff=6800, taps=63):
+    """A small filter that removes sound too high-pitched for a 16 kHz recording. Without it, that sound
+    folds down onto speech as noise. Voices up to about 5 kHz pass unchanged."""
+    n = np.arange(taps) - (taps - 1) / 2
+    h = np.sinc(2 * cutoff / from_rate * n) * np.hamming(taps)
+    return (h / h.sum()).astype(np.float32)
+
+
 class RollingAudio:
     """Last N seconds of mono 16-bit audio, kept in a fixed-size array in memory."""
 
@@ -110,14 +118,24 @@ class RollingAudio:
         self.buf = np.zeros(sample_rate * seconds, dtype=np.int16)
         self.filled = 0
         self.lock = threading.Lock()
+        self.filter_rate, self.filter, self.tail = None, None, None   # low-pass state, carried between mic blocks
+
+    def _filtered(self, samples, from_rate):
+        if self.filter_rate != from_rate:
+            self.filter_rate, self.filter = from_rate, low_pass(from_rate)
+            self.tail = np.zeros(len(self.filter) - 1, np.float32)
+        x = np.concatenate([self.tail, samples.astype(np.float32)])
+        self.tail = x[-(len(self.filter) - 1):]
+        return np.convolve(x, self.filter, mode="valid")              # same length as samples
 
     def add(self, samples, from_rate=None):
         """Adds int16 samples. If they were recorded at another rate, they're converted to this buffer's rate."""
         samples = np.asarray(samples, dtype=np.int16).ravel()
         if from_rate and from_rate != self.sample_rate and len(samples):
             n = max(1, int(round(len(samples) * self.sample_rate / from_rate)))
-            samples = np.interp(np.linspace(0, len(samples) - 1, n), np.arange(len(samples)),
-                                samples.astype(np.float32)).astype(np.int16)
+            x = self._filtered(samples, from_rate) if from_rate > self.sample_rate else samples.astype(np.float32)
+            x = np.interp(np.linspace(0, len(x) - 1, n), np.arange(len(x)), x)
+            samples = np.clip(np.round(x), -32768, 32767).astype(np.int16)
         with self.lock:
             n = len(samples)
             if n >= len(self.buf):

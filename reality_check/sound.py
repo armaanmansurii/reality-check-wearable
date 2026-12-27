@@ -124,8 +124,22 @@ def speech_segments(probs, threshold=0.5, min_speech_s=0.25, min_gap_s=0.1, fram
 
 
 # ---------------------------------------------------------------- layer 2: AST sound labels
+AST_WINDOW = int(10.24 * SR)      # the most sound AST can take at once; its feature extractor silently drops the rest
+
+
+def tagger_windows(x16k, size=AST_WINDOW):
+    """Splits a clip into overlapping parts AST can hear in full. The last part always ends at the newest sound."""
+    if len(x16k) <= size:
+        return [x16k]
+    last = len(x16k) - size
+    return [x16k[s:s + size] for s in [*range(0, last, size // 2), last]]
+
+
 class ASTTagger:
-    """AudioSet labels from MIT/ast-finetuned-audioset-10-10-0.4593 (86.6M parameters, 16 kHz input)."""
+    """AudioSet labels from MIT/ast-finetuned-audioset-10-10-0.4593 (86.6M parameters, 16 kHz input).
+
+    The badge sends 15 s with the newest sound last, but AST reads only 10.24 s, so longer clips are scored in
+    overlapping parts and each label keeps its highest score. A TV that just came on is then heard too."""
 
     def __init__(self, model_name="MIT/ast-finetuned-audioset-10-10-0.4593"):
         import torch
@@ -136,6 +150,10 @@ class ASTTagger:
         self.labels = self.model.config.id2label
 
     def scores(self, x16k):
+        parts = [self._scores_one(p) for p in tagger_windows(x16k)]
+        return {label: max(p[label] for p in parts) for label in parts[0]}
+
+    def _scores_one(self, x16k):
         with self.torch.no_grad():
             inputs = self.fx(x16k, sampling_rate=SR, return_tensors="pt")
             probs = self.torch.sigmoid(self.model(**inputs).logits)[0].numpy()

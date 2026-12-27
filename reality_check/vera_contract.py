@@ -237,7 +237,13 @@ def analyze_vision(image_bytes, detector, vision=None, settings=DEFAULT_SETTINGS
 # ---------------------------------------------------------------- 4. transcribe_reflection
 
 def transcribe_reflection(audio_bytes, mime, transcriber):
-    return {"text": transcriber.transcribe(to_wav(audio_bytes, mime)).strip()}
+    if not audio_bytes:
+        raise BadInput("couldn't read the audio")
+    wav = to_wav(audio_bytes, mime)
+    try:
+        return {"text": transcriber.transcribe(wav).strip()}
+    except ValueError as e:                       # the transcriber couldn't read the recording
+        raise BadInput("couldn't read the audio") from e
 
 
 # ---------------------------------------------------------------- 5. extract_journal

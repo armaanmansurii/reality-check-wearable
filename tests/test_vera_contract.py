@@ -310,3 +310,47 @@ def test_risk_flag_catches_other_ways_of_saying_it(text):
 ])
 def test_risk_flag_leaves_ordinary_sentences_alone(text):
     assert vc.extract_journal(text)["risk_flag"] is False
+
+
+# ---------------------------------------------------------------- recordings that can't be read
+
+class UnreadableTranscriber:
+    def transcribe(self, audio):
+        raise ValueError("couldn't read the audio")
+
+
+def test_an_empty_or_broken_recording_is_bad_input_not_a_server_error():
+    with pytest.raises(vc.BadInput):
+        vc.transcribe_reflection(b"", "audio/wav", FakeTranscriber("hi"))
+    with pytest.raises(vc.BadInput):
+        vc.transcribe_reflection(b"RIFFbroken", "audio/wav", UnreadableTranscriber())
+    with pytest.raises(vc.BadInput):
+        vc.analyze_audio(b"RIFFbroken", "audio/wav", FakeVAD())
+
+
+def test_transcriber_reports_unreadable_sound(monkeypatch):
+    import sys
+    import types
+    from reality_check.speech import Transcriber
+    fake = types.SimpleNamespace(load_model=lambda size: types.SimpleNamespace(
+        transcribe=lambda audio, **kw: {"text": f" {len(audio)} samples "}))
+    monkeypatch.setitem(sys.modules, "whisper", fake)
+    t = Transcriber()
+    fake.load_audio = lambda path: np.zeros(5, np.float32)
+    assert t.transcribe(b"sound") == "5 samples"
+    fake.load_audio = lambda path: np.zeros(0, np.float32)
+    with pytest.raises(ValueError):
+        t.transcribe(b"sound")
+
+    def broken(path):
+        raise RuntimeError("Failed to load audio")
+    fake.load_audio = broken
+    with pytest.raises(ValueError):
+        t.transcribe(b"sound")
+    with pytest.raises(ValueError):
+        t.transcribe(b"")
+
+
+def test_yolo_never_installs_packages_mid_request():
+    import ml_service  # noqa: F401
+    assert os.environ["YOLO_AUTOINSTALL"] == "false"
