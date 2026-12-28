@@ -31,6 +31,7 @@ import numpy as np
 from .coach.insights import Trigger, find_triggers
 from .config import DEFAULT_SETTINGS
 from .detector import summarize
+from .early_signs import early_signs
 from .images import load_image
 from .sound import SR, decode_wav, group_scores, rms, speech_segments, to_16k
 
@@ -412,6 +413,7 @@ def get_insights(data, now=None):
             "top_triggers": [{"trigger": k, "count": v} for k, v in triggers.most_common(5)],
             "distress_change": round(mean(deltas), 2) if deltas else None,
             "coping": coping,
+            "early_signs": early_signs(data, now),
             "generated_at": (now or datetime.now(timezone.utc)).isoformat()}
 
 
